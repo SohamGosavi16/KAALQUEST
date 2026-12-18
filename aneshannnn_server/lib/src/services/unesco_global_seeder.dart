@@ -61,8 +61,9 @@ class UnescoGlobalSeeder {
   static String _mapAppCategory(String? unescoCategory, String name) {
     final lowerName = name.toLowerCase();
     if (lowerName.contains('cave')) return 'cave';
-    if (lowerName.contains('fort') || lowerName.contains('citadel'))
+    if (lowerName.contains('fort') || lowerName.contains('citadel')) {
       return 'fort';
+    }
     if (lowerName.contains('temple') ||
         lowerName.contains('cathedral') ||
         lowerName.contains('mosque') ||
