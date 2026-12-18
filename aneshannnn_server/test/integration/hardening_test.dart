@@ -45,142 +45,153 @@ void main() {
       );
     }
 
-    test('leave and rejoin preserves score without duplicate member rows', () async {
-      final host = await createAuthedSession();
-      final guest = await createAuthedSession();
-      await endpoints.player.initializeProfile(
-        host,
-        username: 'rejoin_host',
-        displayName: 'Rejoin Host',
-        preferredLanguage: 'en',
-      );
-      await endpoints.player.initializeProfile(
-        guest,
-        username: 'rejoin_guest',
-        displayName: 'Rejoin Guest',
-        preferredLanguage: 'en',
-      );
+    test(
+      'leave and rejoin preserves score without duplicate member rows',
+      () async {
+        final host = await createAuthedSession();
+        final guest = await createAuthedSession();
+        await endpoints.player.initializeProfile(
+          host,
+          username: 'rejoin_host',
+          displayName: 'Rejoin Host',
+          preferredLanguage: 'en',
+        );
+        await endpoints.player.initializeProfile(
+          guest,
+          username: 'rejoin_guest',
+          displayName: 'Rejoin Guest',
+          preferredLanguage: 'en',
+        );
 
-      final site = await seedSite('rejoin-site');
-      final session = sessionBuilder.build();
-      final challenge = await Challenge.db.insertRow(
-        session,
-        Challenge(
+        final site = await seedSite('rejoin-site');
+        final session = sessionBuilder.build();
+        final challenge = await Challenge.db.insertRow(
+          session,
+          Challenge(
+            heritageSiteId: site.id!,
+            title: 'Rejoin Riddle',
+            prompt: 'River?',
+            type: ChallengeType.riddle,
+            xpReward: 75,
+            expectedAnswer: 'Yamuna',
+          ),
+        );
+
+        final created = await endpoints.expedition.createExpedition(
+          host,
           heritageSiteId: site.id!,
-          title: 'Rejoin Riddle',
-          prompt: 'River?',
-          type: ChallengeType.riddle,
-          xpReward: 75,
-          expectedAnswer: 'Yamuna',
-        ),
-      );
-
-      final created = await endpoints.expedition.createExpedition(
-        host,
-        heritageSiteId: site.id!,
-        title: 'Reconnect Room',
-        maxMembers: 4,
-        isPublic: false,
-      );
-      final expId = created.expedition.id!;
-      await endpoints.expedition.joinExpedition(guest, created.expedition.roomCode);
-      await endpoints.expedition.startExpedition(host, expId);
-
-      await endpoints.challenge.submitAnswer(
-        guest,
-        challengeId: challenge.id!,
-        answerText: 'Yamuna',
-        expeditionId: expId,
-      );
-
-      await endpoints.expedition.leaveExpedition(guest, expId);
-      final rejoined = await endpoints.expedition.joinExpedition(
-        guest,
-        created.expedition.roomCode,
-      );
-
-      expect(rejoined.members.length, 2);
-      final guestRow = rejoined.members.firstWhere((m) => m.username == 'rejoin_guest');
-      expect(guestRow.isActive, isTrue);
-      expect(guestRow.score, 75);
-    });
-
-    test('input sanitization rejects traversal, oversized answers, and bad coords', () async {
-      final user = await createAuthedSession();
-      await endpoints.player.initializeProfile(
-        user,
-        username: 'sec_user',
-        displayName: 'Sec User',
-        preferredLanguage: 'en',
-      );
-
-      final site = await seedSite('sec-site');
-      final session = sessionBuilder.build();
-      final challenge = await Challenge.db.insertRow(
-        session,
-        Challenge(
-          heritageSiteId: site.id!,
-          title: 'Sec Quiz',
-          prompt: 'Prompt',
-          type: ChallengeType.quiz,
-          xpReward: 50,
-          expectedAnswer: 'Ans',
-        ),
-      );
-
-      await expectLater(
-        () => endpoints.player.updateProfile(
-          user,
-          avatarStoragePath: '../etc/passwd',
-        ),
-        throwsA(isA<ArgumentError>()),
-      );
-      await expectLater(
-        () => endpoints.player.updateProfile(
-          user,
-          avatarStoragePath: 'data:image/png;base64,AAA',
-        ),
-        throwsA(isA<ArgumentError>()),
-      );
-      await expectLater(
-        () => endpoints.challenge.submitAnswer(
-          user,
-          challengeId: challenge.id!,
-          answerText: 'a' * 501,
-        ),
-        throwsA(isA<ArgumentError>()),
-      );
-      await expectLater(
-        () => endpoints.heritage.findNearby(
-          sessionBuilder,
-          latitude: 91.0,
-          longitude: 77.0,
-          radiusMeters: 1000,
-          limit: 10,
-        ),
-        throwsA(isA<ArgumentError>()),
-      );
-      await expectLater(
-        () => endpoints.heritage.findNearby(
-          sessionBuilder,
-          latitude: double.infinity,
-          longitude: 77.0,
-          radiusMeters: 1000,
-          limit: 10,
-        ),
-        throwsA(anything),
-      );
-      await expectLater(
-        () => endpoints.expedition.createExpedition(
-          user,
-          heritageSiteId: 0,
-          title: 'Invalid Site',
+          title: 'Reconnect Room',
           maxMembers: 4,
           isPublic: false,
-        ),
-        throwsA(isA<ArgumentError>()),
-      );
-    });
+        );
+        final expId = created.expedition.id!;
+        await endpoints.expedition.joinExpedition(
+          guest,
+          created.expedition.roomCode,
+        );
+        await endpoints.expedition.startExpedition(host, expId);
+
+        await endpoints.challenge.submitAnswer(
+          guest,
+          challengeId: challenge.id!,
+          answerText: 'Yamuna',
+          expeditionId: expId,
+        );
+
+        await endpoints.expedition.leaveExpedition(guest, expId);
+        final rejoined = await endpoints.expedition.joinExpedition(
+          guest,
+          created.expedition.roomCode,
+        );
+
+        expect(rejoined.members.length, 2);
+        final guestRow = rejoined.members.firstWhere(
+          (m) => m.username == 'rejoin_guest',
+        );
+        expect(guestRow.isActive, isTrue);
+        expect(guestRow.score, 75);
+      },
+    );
+
+    test(
+      'input sanitization rejects traversal, oversized answers, and bad coords',
+      () async {
+        final user = await createAuthedSession();
+        await endpoints.player.initializeProfile(
+          user,
+          username: 'sec_user',
+          displayName: 'Sec User',
+          preferredLanguage: 'en',
+        );
+
+        final site = await seedSite('sec-site');
+        final session = sessionBuilder.build();
+        final challenge = await Challenge.db.insertRow(
+          session,
+          Challenge(
+            heritageSiteId: site.id!,
+            title: 'Sec Quiz',
+            prompt: 'Prompt',
+            type: ChallengeType.quiz,
+            xpReward: 50,
+            expectedAnswer: 'Ans',
+          ),
+        );
+
+        await expectLater(
+          () => endpoints.player.updateProfile(
+            user,
+            avatarStoragePath: '../etc/passwd',
+          ),
+          throwsA(isA<ArgumentError>()),
+        );
+        await expectLater(
+          () => endpoints.player.updateProfile(
+            user,
+            avatarStoragePath: 'data:image/png;base64,AAA',
+          ),
+          throwsA(isA<ArgumentError>()),
+        );
+        await expectLater(
+          () => endpoints.challenge.submitAnswer(
+            user,
+            challengeId: challenge.id!,
+            answerText: 'a' * 501,
+          ),
+          throwsA(isA<ArgumentError>()),
+        );
+        await expectLater(
+          () => endpoints.heritage.findNearby(
+            sessionBuilder,
+            latitude: 91.0,
+            longitude: 77.0,
+            radiusMeters: 1000,
+            limit: 10,
+          ),
+          throwsA(isA<ArgumentError>()),
+        );
+        await expectLater(
+          () => endpoints.heritage.findNearby(
+            sessionBuilder,
+            latitude: double.infinity,
+            longitude: 77.0,
+            radiusMeters: 1000,
+            limit: 10,
+          ),
+          throwsA(anything),
+        );
+        await expectLater(
+          () => endpoints.expedition.createExpedition(
+            user,
+            heritageSiteId: 0,
+            title: 'Invalid Site',
+            maxMembers: 4,
+            isPublic: false,
+          ),
+          throwsA(isA<ArgumentError>()),
+        );
+      },
+    );
 
     test('cancelled expedition rejects watchExpedition subscription', () async {
       final host = await createAuthedSession();
@@ -293,7 +304,10 @@ void main() {
           ),
         ]);
 
-        final totalAwarded = submissions.fold<int>(0, (sum, s) => sum + s.xpAwarded);
+        final totalAwarded = submissions.fold<int>(
+          0,
+          (sum, s) => sum + s.xpAwarded,
+        );
         expect(totalAwarded, 100);
 
         final progress = await endpoints.player.getMyProgress(alice);
@@ -338,14 +352,20 @@ void main() {
         var successes = 0;
         var failures = 0;
         await Future.wait([
-          endpoints.expedition.joinExpedition(joinerA, code).then((_) => successes++).catchError((_) {
-            failures++;
-            return 0;
-          }),
-          endpoints.expedition.joinExpedition(joinerB, code).then((_) => successes++).catchError((_) {
-            failures++;
-            return 0;
-          }),
+          endpoints.expedition
+              .joinExpedition(joinerA, code)
+              .then((_) => successes++)
+              .catchError((_) {
+                failures++;
+                return 0;
+              }),
+          endpoints.expedition
+              .joinExpedition(joinerB, code)
+              .then((_) => successes++)
+              .catchError((_) {
+                failures++;
+                return 0;
+              }),
         ]);
 
         expect(successes, 1);

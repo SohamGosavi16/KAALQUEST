@@ -33,12 +33,14 @@ class MapillaryService {
   const MapillaryService();
 
   String? resolveAccessToken(Session session) {
-    final fromPasswords = (session.passwords['mapillaryAccessToken'] ??
-            session.serverpod.getPassword('mapillaryAccessToken'))
-        ?.trim();
-    final fromEnv = (Platform.environment['MAPILLARY_ACCESS_TOKEN'] ??
-            Platform.environment['SERVERPOD_PASSWORD_mapillaryAccessToken'])
-        ?.trim();
+    final fromPasswords =
+        (session.passwords['mapillaryAccessToken'] ??
+                session.serverpod.getPassword('mapillaryAccessToken'))
+            ?.trim();
+    final fromEnv =
+        (Platform.environment['MAPILLARY_ACCESS_TOKEN'] ??
+                Platform.environment['SERVERPOD_PASSWORD_mapillaryAccessToken'])
+            ?.trim();
     if (fromPasswords != null && fromPasswords.isNotEmpty) {
       return fromPasswords;
     }
@@ -50,7 +52,8 @@ class MapillaryService {
 
   /// Searches Mapillary Graph API v4 around ([latitude], [longitude]).
   /// Returns imagery items and a safe user-facing notice when unavailable.
-  Future<({List<StreetImageryItem> items, String? notice})> findImageryAroundSite(
+  Future<({List<StreetImageryItem> items, String? notice})>
+  findImageryAroundSite(
     Session session, {
     required double latitude,
     required double longitude,
@@ -97,8 +100,7 @@ class MapillaryService {
         );
         return (
           items: const <StreetImageryItem>[],
-          notice:
-              'Mapillary rate limit reached. Please try again shortly.',
+          notice: 'Mapillary rate limit reached. Please try again shortly.',
         );
       }
       if (res.statusCode != 200) {
@@ -129,7 +131,8 @@ class MapillaryService {
       );
       return (
         items: const <StreetImageryItem>[],
-        notice: 'Unable to reach Mapillary right now. Showing Wikimedia Commons gallery instead.',
+        notice:
+            'Unable to reach Mapillary right now. Showing Wikimedia Commons gallery instead.',
       );
     } finally {
       http.close(force: true);
@@ -178,61 +181,62 @@ class MapillaryService {
       final data = decoded['data'] as List?;
       if (data == null || data.isEmpty) return const [];
 
-    final panos = <StreetImageryItem>[];
-    final planar = <StreetImageryItem>[];
+      final panos = <StreetImageryItem>[];
+      final planar = <StreetImageryItem>[];
 
-    for (final raw in data) {
-      if (raw is! Map<String, dynamic>) continue;
-      final id = raw['id']?.toString();
-      final url = (raw['thumb_2048_url'] ?? raw['thumb_1024_url'])?.toString();
-      if (id == null || id.isEmpty || url == null || url.isEmpty) continue;
+      for (final raw in data) {
+        if (raw is! Map<String, dynamic>) continue;
+        final id = raw['id']?.toString();
+        final url = (raw['thumb_2048_url'] ?? raw['thumb_1024_url'])
+            ?.toString();
+        if (id == null || id.isEmpty || url == null || url.isEmpty) continue;
 
-      final isPano = raw['is_pano'] == true;
-      final geom = raw['computed_geometry'] as Map<String, dynamic>?;
-      final coords = geom?['coordinates'] as List?;
-      final imgLon = (coords != null && coords.length >= 2)
-          ? (coords[0] as num).toDouble()
-          : fallbackLon;
-      final imgLat = (coords != null && coords.length >= 2)
-          ? (coords[1] as num).toDouble()
-          : fallbackLat;
+        final isPano = raw['is_pano'] == true;
+        final geom = raw['computed_geometry'] as Map<String, dynamic>?;
+        final coords = geom?['coordinates'] as List?;
+        final imgLon = (coords != null && coords.length >= 2)
+            ? (coords[0] as num).toDouble()
+            : fallbackLon;
+        final imgLat = (coords != null && coords.length >= 2)
+            ? (coords[1] as num).toDouble()
+            : fallbackLat;
 
-      String? capturedAt;
-      final rawCaptured = raw['captured_at'];
-      if (rawCaptured is num) {
-        final dt = DateTime.fromMillisecondsSinceEpoch(
-          rawCaptured.toInt(),
-          isUtc: true,
+        String? capturedAt;
+        final rawCaptured = raw['captured_at'];
+        if (rawCaptured is num) {
+          final dt = DateTime.fromMillisecondsSinceEpoch(
+            rawCaptured.toInt(),
+            isUtc: true,
+          );
+          capturedAt =
+              '${dt.year.toString().padLeft(4, '0')}-${dt.month.toString().padLeft(2, '0')}';
+        }
+
+        final creator = raw['creator'] as Map<String, dynamic>?;
+        final username = creator?['username']?.toString();
+        final attribution = (username != null && username.isNotEmpty)
+            ? '© Mapillary • Imagery by $username'
+            : '© Mapillary';
+
+        final item = StreetImageryItem(
+          imageId: id,
+          imageUrl: url,
+          isPanoramic: isPano,
+          latitude: imgLat,
+          longitude: imgLon,
+          capturedAt: capturedAt,
+          creatorUsername: username,
+          attributionText: attribution,
         );
-        capturedAt =
-            '${dt.year.toString().padLeft(4, '0')}-${dt.month.toString().padLeft(2, '0')}';
+
+        if (isPano) {
+          panos.add(item);
+        } else {
+          planar.add(item);
+        }
       }
 
-      final creator = raw['creator'] as Map<String, dynamic>?;
-      final username = creator?['username']?.toString();
-      final attribution = (username != null && username.isNotEmpty)
-          ? '© Mapillary • Imagery by $username'
-          : '© Mapillary';
-
-      final item = StreetImageryItem(
-        imageId: id,
-        imageUrl: url,
-        isPanoramic: isPano,
-        latitude: imgLat,
-        longitude: imgLon,
-        capturedAt: capturedAt,
-        creatorUsername: username,
-        attributionText: attribution,
-      );
-
-      if (isPano) {
-        panos.add(item);
-      } else {
-        planar.add(item);
-      }
-    }
-
-    return [...panos, ...planar];
+      return [...panos, ...planar];
     } catch (_) {
       return const [];
     }

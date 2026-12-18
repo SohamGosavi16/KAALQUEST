@@ -26,20 +26,23 @@ void main() {
       );
     }
 
-    test('ensureMyProfile creates profile + progress once (idempotent)', () async {
-      final authed = await createAuthedSession();
+    test(
+      'ensureMyProfile creates profile + progress once (idempotent)',
+      () async {
+        final authed = await createAuthedSession();
 
-      final first = await endpoints.player.ensureMyProfile(authed);
-      final second = await endpoints.player.ensureMyProfile(authed);
+        final first = await endpoints.player.ensureMyProfile(authed);
+        final second = await endpoints.player.ensureMyProfile(authed);
 
-      expect(first.id, second.id);
-      expect(first.authUserId, second.authUserId);
+        expect(first.id, second.id);
+        expect(first.authUserId, second.authUserId);
 
-      final progress = await endpoints.player.getMyProgress(authed);
-      expect(progress.totalXp, 0);
-      expect(progress.level, 1);
-      expect(progress.rankTitle, 'Novice Explorer');
-    });
+        final progress = await endpoints.player.getMyProgress(authed);
+        expect(progress.totalXp, 0);
+        expect(progress.level, 1);
+        expect(progress.rankTitle, 'Novice Explorer');
+      },
+    );
 
     test('unauthenticated access to protected endpoints is rejected', () async {
       await expectLater(
@@ -129,52 +132,59 @@ void main() {
     'ANVESHAN real Argon2id email/password auth',
     rollbackDatabase: RollbackDatabase.disabled,
     (sessionBuilder, endpoints) {
-      test('real Argon2id email/password registration and login against PostgreSQL', () async {
-        final session = sessionBuilder.build();
-        AuthServices.set(
-          tokenManagerBuilders: [
-            JwtConfig(
-              refreshTokenHashPepper: 'test-refresh-pepper-0123456789abcdef',
-              algorithm: JwtAlgorithm.hmacSha512(
-                SecretKey('test-hmac-secret-0123456789abcdef0123456789abcdef'),
+      test(
+        'real Argon2id email/password registration and login against PostgreSQL',
+        () async {
+          final session = sessionBuilder.build();
+          AuthServices.set(
+            tokenManagerBuilders: [
+              JwtConfig(
+                refreshTokenHashPepper: 'test-refresh-pepper-0123456789abcdef',
+                algorithm: JwtAlgorithm.hmacSha512(
+                  SecretKey(
+                    'test-hmac-secret-0123456789abcdef0123456789abcdef',
+                  ),
+                ),
               ),
-            ),
-          ],
-          identityProviderBuilders: [
-            EmailIdpConfig(
-              secretHashPepper: 'test-email-pepper-0123456789abcdef',
-            ),
-          ],
-        );
+            ],
+            identityProviderBuilders: [
+              EmailIdpConfig(
+                secretHashPepper: 'test-email-pepper-0123456789abcdef',
+              ),
+            ],
+          );
 
-        final authUser = await AuthServices.instance.authUsers.create(session);
-        const email = 'argon2_real@anveshan.test';
-        const password = 'StrongPassword123!';
+          final authUser = await AuthServices.instance.authUsers.create(
+            session,
+          );
+          const email = 'argon2_real@anveshan.test';
+          const password = 'StrongPassword123!';
 
-        await AuthServices.instance.emailIdp.admin.createEmailAuthentication(
-          session,
-          authUserId: authUser.id,
-          email: email,
-          password: password,
-        );
+          await AuthServices.instance.emailIdp.admin.createEmailAuthentication(
+            session,
+            authUserId: authUser.id,
+            email: email,
+            password: password,
+          );
 
-        final loginResult = await endpoints.emailIdp.login(
-          sessionBuilder,
-          email: email,
-          password: password,
-        );
-        expect(loginResult.token, isNotEmpty);
-        expect(loginResult.authUserId, authUser.id);
-
-        await expectLater(
-          () => endpoints.emailIdp.login(
+          final loginResult = await endpoints.emailIdp.login(
             sessionBuilder,
             email: email,
-            password: 'WrongPassword!',
-          ),
-          throwsA(isA<EmailAccountLoginException>()),
-        );
-      });
+            password: password,
+          );
+          expect(loginResult.token, isNotEmpty);
+          expect(loginResult.authUserId, authUser.id);
+
+          await expectLater(
+            () => endpoints.emailIdp.login(
+              sessionBuilder,
+              email: email,
+              password: 'WrongPassword!',
+            ),
+            throwsA(isA<EmailAccountLoginException>()),
+          );
+        },
+      );
     },
   );
 }

@@ -39,10 +39,8 @@ class UnescoGlobalSeeder {
   static const String defaultAttribution =
       'UNESCO World Heritage Centre (data.unesco.org/whc001) • CC BY-SA 4.0';
 
-  static String _normalize(String value) => value
-      .toLowerCase()
-      .replaceAll(RegExp(r'[^a-z0-9]+'), ' ')
-      .trim();
+  static String _normalize(String value) =>
+      value.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), ' ').trim();
 
   static String _slugify(String value) {
     final s = value
@@ -63,7 +61,8 @@ class UnescoGlobalSeeder {
   static String _mapAppCategory(String? unescoCategory, String name) {
     final lowerName = name.toLowerCase();
     if (lowerName.contains('cave')) return 'cave';
-    if (lowerName.contains('fort') || lowerName.contains('citadel')) return 'fort';
+    if (lowerName.contains('fort') || lowerName.contains('citadel'))
+      return 'fort';
     if (lowerName.contains('temple') ||
         lowerName.contains('cathedral') ||
         lowerName.contains('mosque') ||
@@ -145,13 +144,15 @@ class UnescoGlobalSeeder {
         continue;
       }
 
-      final statesList = (item['states_names'] as List?)
+      final statesList =
+          (item['states_names'] as List?)
               ?.map((e) => e.toString().trim())
               .where((e) => e.isNotEmpty)
               .toList() ??
           const <String>[];
-      final countryStr =
-          statesList.isEmpty ? 'International' : statesList.join(', ');
+      final countryStr = statesList.isEmpty
+          ? 'International'
+          : statesList.join(', ');
       final primaryCity = statesList.isNotEmpty ? statesList.first : 'World';
       final region = item['region']?.toString().trim();
       final unescoCategory = item['category']?.toString().trim();
@@ -183,7 +184,9 @@ class UnescoGlobalSeeder {
           );
           if (dist < 5000.0 &&
               (_normalize(candidate.name).contains(normName.split(' ').first) ||
-                  normName.contains(_normalize(candidate.name).split(' ').first))) {
+                  normName.contains(
+                    _normalize(candidate.name).split(' ').first,
+                  ))) {
             existing = candidate;
             break;
           }
@@ -203,10 +206,9 @@ class UnescoGlobalSeeder {
             unescoUrl: unescoUrl,
             componentsJson: componentsRaw,
             attribution: attr,
-            externalImageUrl:
-                (mainImageUrl != null && mainImageUrl.isNotEmpty)
-                    ? mainImageUrl
-                    : existing.externalImageUrl,
+            externalImageUrl: (mainImageUrl != null && mainImageUrl.isNotEmpty)
+                ? mainImageUrl
+                : existing.externalImageUrl,
             updatedAt: now,
           );
           toUpdate.add(updated);
@@ -240,10 +242,9 @@ class UnescoGlobalSeeder {
           componentsJson: componentsRaw,
           attribution: attr,
           isComponent: false,
-          externalImageUrl:
-              (mainImageUrl != null && mainImageUrl.isNotEmpty)
-                  ? mainImageUrl
-                  : null,
+          externalImageUrl: (mainImageUrl != null && mainImageUrl.isNotEmpty)
+              ? mainImageUrl
+              : null,
           sourceReference: defaultAttribution,
           isActive: true,
           isVerified: true,
@@ -276,7 +277,8 @@ class UnescoGlobalSeeder {
                 duplicatesSkipped++;
                 continue;
               }
-              final cName = c['name']?.toString().trim() ?? 'Component ${i + 1}';
+              final cName =
+                  c['name']?.toString().trim() ?? 'Component ${i + 1}';
               final compSlug = 'unesco-$compKey-${_slugify(cName)}';
               if (bySlug.containsKey(compSlug)) {
                 duplicatesSkipped++;
@@ -308,8 +310,8 @@ class UnescoGlobalSeeder {
                 isComponent: true,
                 externalImageUrl:
                     (mainImageUrl != null && mainImageUrl.isNotEmpty)
-                        ? mainImageUrl
-                        : null,
+                    ? mainImageUrl
+                    : null,
                 sourceReference: defaultAttribution,
                 isActive: true,
                 isVerified: true,

@@ -20,15 +20,23 @@ class UnescoQuizSeeder {
 
   static const Map<String, String> _criteriaMeanings = {
     '(i)': 'A masterpiece of human creative genius',
-    '(ii)': 'Important interchange of human values on architecture or town-planning',
-    '(iii)': 'Unique or exceptional testimony to a cultural tradition or civilization',
-    '(iv)': 'Outstanding example of a building, architectural ensemble, or landscape',
+    '(ii)':
+        'Important interchange of human values on architecture or town-planning',
+    '(iii)':
+        'Unique or exceptional testimony to a cultural tradition or civilization',
+    '(iv)':
+        'Outstanding example of a building, architectural ensemble, or landscape',
     '(v)': 'Outstanding example of a traditional human settlement or land-use',
-    '(vi)': 'Directly associated with events, living traditions, ideas, or beliefs',
-    '(vii)': 'Superlative natural phenomena or areas of exceptional natural beauty',
-    '(viii)': 'Outstanding example representing major stages of Earth\'s history',
-    '(ix)': 'Outstanding example of ongoing ecological and biological processes',
-    '(x)': 'Most important natural habitats for in-situ conservation of biodiversity',
+    '(vi)':
+        'Directly associated with events, living traditions, ideas, or beliefs',
+    '(vii)':
+        'Superlative natural phenomena or areas of exceptional natural beauty',
+    '(viii)':
+        'Outstanding example representing major stages of Earth\'s history',
+    '(ix)':
+        'Outstanding example of ongoing ecological and biological processes',
+    '(x)':
+        'Most important natural habitats for in-situ conservation of biodiversity',
   };
 
   /// Seeds at least 3 verified individual/shared challenges plus expedition-only
@@ -177,7 +185,9 @@ class UnescoQuizSeeder {
     final seenPrompts = <String>{};
 
     for (final c in allChallenges) {
-      challengesBySite.putIfAbsent(c.heritageSiteId, () => <Challenge>[]).add(c);
+      challengesBySite
+          .putIfAbsent(c.heritageSiteId, () => <Challenge>[])
+          .add(c);
       final key = '${c.heritageSiteId}::${c.prompt.trim().toLowerCase()}';
       if (!seenPrompts.add(key)) {
         duplicateCount++;
@@ -198,18 +208,24 @@ class UnescoQuizSeeder {
     for (final site in mainSites) {
       final sid = site.id;
       if (sid == null) continue;
-      if (site.externalImageUrl == null || site.externalImageUrl!.trim().isEmpty) {
+      if (site.externalImageUrl == null ||
+          site.externalImageUrl!.trim().isEmpty) {
         missingImages++;
       }
       final list = challengesBySite[sid] ?? const <Challenge>[];
       final quizCount = list
-          .where((c) =>
-              (c.type == ChallengeType.quiz || c.type == ChallengeType.riddle) &&
-              c.mode != 'expedition_only')
+          .where(
+            (c) =>
+                (c.type == ChallengeType.quiz ||
+                    c.type == ChallengeType.riddle) &&
+                c.mode != 'expedition_only',
+          )
           .length;
       final totalQuizAndRiddle = list
-          .where((c) =>
-              c.type == ChallengeType.quiz || c.type == ChallengeType.riddle)
+          .where(
+            (c) =>
+                c.type == ChallengeType.quiz || c.type == ChallengeType.riddle,
+          )
           .length;
       if (quizCount >= 3 || totalQuizAndRiddle >= 3) {
         withThreeQuiz++;
@@ -252,11 +268,17 @@ class UnescoQuizSeeder {
     final seedInt = int.tryParse(site.unescoId ?? '') ?? siteId;
     final rng = Random(seedInt);
 
-    final category = (site.unescoCategory ?? raw?['category']?.toString() ?? 'Cultural').trim();
-    final region = (site.region ?? raw?['region']?.toString() ?? 'Global').trim();
-    final year = site.yearInscribed ?? int.tryParse(raw?['date_inscribed']?.toString() ?? '');
+    final category =
+        (site.unescoCategory ?? raw?['category']?.toString() ?? 'Cultural')
+            .trim();
+    final region = (site.region ?? raw?['region']?.toString() ?? 'Global')
+        .trim();
+    final year =
+        site.yearInscribed ??
+        int.tryParse(raw?['date_inscribed']?.toString() ?? '');
     final criteriaRaw = raw?['criteria_txt']?.toString().trim() ?? '';
-    final isTransboundary = raw?['transboundary'] == true ||
+    final isTransboundary =
+        raw?['transboundary'] == true ||
         raw?['transboundary']?.toString().toLowerCase() == 'true' ||
         site.country.contains(',');
     final imageUrl = site.externalImageUrl?.trim();
@@ -307,12 +329,14 @@ class UnescoQuizSeeder {
     if (matchedCriteria.isNotEmpty && seedInt.isEven) {
       final chosenCode = matchedCriteria.first;
       final correctMeaning = _criteriaMeanings[chosenCode]!;
-      final distractors = _criteriaMeanings.entries
-          .where((e) => !matchedCriteria.contains(e.key))
-          .map((e) => e.value)
-          .toList()
+      final distractors =
+          _criteriaMeanings.entries
+              .where((e) => !matchedCriteria.contains(e.key))
+              .map((e) => e.value)
+              .toList()
+            ..shuffle(rng);
+      final opts = <String>[correctMeaning, ...distractors.take(3)]
         ..shuffle(rng);
-      final opts = <String>[correctMeaning, ...distractors.take(3)]..shuffle(rng);
       challenges.add(
         Challenge(
           heritageSiteId: siteId,
@@ -322,7 +346,8 @@ class UnescoQuizSeeder {
           type: ChallengeType.quiz,
           difficulty: 2,
           xpReward: 75,
-          hint: 'Category: $category${year != null ? ' • Inscribed $year' : ''}',
+          hint:
+              'Category: $category${year != null ? ' • Inscribed $year' : ''}',
           expectedAnswer: correctMeaning,
           optionsJson: jsonEncode(opts),
           explanation:
@@ -378,7 +403,8 @@ class UnescoQuizSeeder {
         type: ChallengeType.quiz,
         difficulty: 1,
         xpReward: 50,
-        hint: 'Consider whether the site is recognized for cultural monuments, natural ecosystems, or both.',
+        hint:
+            'Consider whether the site is recognized for cultural monuments, natural ecosystems, or both.',
         expectedAnswer: askFalse ? 'False' : 'True',
         optionsJson: jsonEncode(['True', 'False']),
         explanation:
@@ -411,7 +437,8 @@ class UnescoQuizSeeder {
           type: ChallengeType.quiz,
           difficulty: 2,
           xpReward: 85,
-          hint: 'Country: ${site.country}${year != null ? ' • Inscribed $year' : ''}',
+          hint:
+              'Country: ${site.country}${year != null ? ' • Inscribed $year' : ''}',
           expectedAnswer: site.name,
           optionsJson: jsonEncode(siteOpts),
           referenceImageUrl: imageUrl,
@@ -532,10 +559,14 @@ class UnescoQuizSeeder {
     required List<String> allCountries,
     required Random rng,
   }) {
-    final pool = <String>[
-      ...(countriesByRegion[region] ?? const <String>[]),
-      ...allCountries,
-    ].where((c) => c.toLowerCase() != correctCountry.toLowerCase()).toSet().toList();
+    final pool =
+        <String>[
+              ...(countriesByRegion[region] ?? const <String>[]),
+              ...allCountries,
+            ]
+            .where((c) => c.toLowerCase() != correctCountry.toLowerCase())
+            .toSet()
+            .toList();
     pool.shuffle(rng);
     final options = <String>[correctCountry, ...pool.take(3)];
     options.shuffle(rng);
@@ -566,10 +597,14 @@ class UnescoQuizSeeder {
     required List<String> allSiteNames,
     required Random rng,
   }) {
-    final pool = <String>[
-      ...(siteNamesByRegion[region] ?? const <String>[]),
-      ...allSiteNames,
-    ].where((n) => n.toLowerCase() != correctName.toLowerCase()).toSet().toList();
+    final pool =
+        <String>[
+              ...(siteNamesByRegion[region] ?? const <String>[]),
+              ...allSiteNames,
+            ]
+            .where((n) => n.toLowerCase() != correctName.toLowerCase())
+            .toSet()
+            .toList();
     pool.shuffle(rng);
     final options = <String>[correctName, ...pool.take(3)];
     options.shuffle(rng);

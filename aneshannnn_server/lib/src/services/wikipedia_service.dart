@@ -106,8 +106,9 @@ class WikipediaService {
         title: title,
         articleUrl: articleUrl,
         summary: (extract == null || extract.isEmpty) ? null : extract,
-        wikidataId:
-            (wikidataId == null || wikidataId.isEmpty) ? null : wikidataId,
+        wikidataId: (wikidataId == null || wikidataId.isEmpty)
+            ? null
+            : wikidataId,
       );
     } catch (_) {
       return null;

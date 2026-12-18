@@ -86,55 +86,58 @@ class RegionalSiteSeed {
   });
 
   HeritageSite toHeritageSite() => HeritageSite(
-        name: name,
-        slug: slug,
-        description: description,
-        city: city,
-        district: district,
-        taluka: taluka,
-        state: 'Maharashtra',
-        country: 'India',
-        latitude: latitude,
-        longitude: longitude,
-        geofenceRadiusMeters: geofenceRadiusMeters,
-        era: era,
-        category: category,
-        protectionCategory: protectionCategory,
-        isUnesco: false,
-        sourceReference: sourceReference,
-        architecturalStyle: architecturalStyle,
-        historicalSignificance: historicalSignificance,
-        isActive: true,
-        isVerified: true,
-      );
+    name: name,
+    slug: slug,
+    description: description,
+    city: city,
+    district: district,
+    taluka: taluka,
+    state: 'Maharashtra',
+    country: 'India',
+    latitude: latitude,
+    longitude: longitude,
+    geofenceRadiusMeters: geofenceRadiusMeters,
+    era: era,
+    category: category,
+    protectionCategory: protectionCategory,
+    isUnesco: false,
+    sourceReference: sourceReference,
+    architecturalStyle: architecturalStyle,
+    historicalSignificance: historicalSignificance,
+    isActive: true,
+    isVerified: true,
+  );
 
   List<RegionalFactSeed> buildFacts() => [
-        RegionalFactSeed(
-          title: 'Historical Overview & Period',
-          content: '$description Era: $era ($taluka taluka, $district district, Maharashtra).',
-          eraLabel: era,
-          sourceTitle: sourceReference,
-          sourceUrl: 'https://asi.nic.in/',
-        ),
-        RegionalFactSeed(
-          title: 'Architectural Details',
-          content: '$name exemplifies $architecturalStyle architecture in $district district.',
-          eraLabel: era,
-          sourceTitle: sourceReference,
-          sourceUrl: 'https://maharashtratourism.gov.in/',
-        ),
-        RegionalFactSeed(
-          title: 'Cultural & Protection Status',
-          content: 'Classification: $protectionCategory. $historicalSignificance',
-          eraLabel: era,
-          sourceTitle: sourceReference,
-          sourceUrl: 'https://asi.nic.in/',
-        ),
-      ];
+    RegionalFactSeed(
+      title: 'Historical Overview & Period',
+      content:
+          '$description Era: $era ($taluka taluka, $district district, Maharashtra).',
+      eraLabel: era,
+      sourceTitle: sourceReference,
+      sourceUrl: 'https://asi.nic.in/',
+    ),
+    RegionalFactSeed(
+      title: 'Architectural Details',
+      content:
+          '$name exemplifies $architecturalStyle architecture in $district district.',
+      eraLabel: era,
+      sourceTitle: sourceReference,
+      sourceUrl: 'https://maharashtratourism.gov.in/',
+    ),
+    RegionalFactSeed(
+      title: 'Cultural & Protection Status',
+      content: 'Classification: $protectionCategory. $historicalSignificance',
+      eraLabel: era,
+      sourceTitle: sourceReference,
+      sourceUrl: 'https://asi.nic.in/',
+    ),
+  ];
 }
 
 const _asi = 'Archaeological Survey of India (ASI), Aurangabad Circle';
-const _stateArch = 'Directorate of Archaeology and Museums, Government of Maharashtra';
+const _stateArch =
+    'Directorate of Archaeology and Museums, Government of Maharashtra';
 const _mtourism = 'Maharashtra Tourism / District Gazetteer';
 const _local = 'V.S. Rajwade Sanshodhan Mandal & District Historical Records';
 
@@ -154,18 +157,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Hinayana Rock-Cut Buddhist Viharas & Chaityagriha',
-    historicalSignificance: '24 rock-cut caves with Satavahana and Western Kshatrapa Brahmi inscriptions.',
-    description: 'Group of 24 rock-cut Buddhist caves carved into Trirashmi hill south of Nashik between the 1st century BCE and 3rd century CE.',
+    historicalSignificance:
+        '24 rock-cut caves with Satavahana and Western Kshatrapa Brahmi inscriptions.',
+    description:
+        'Group of 24 rock-cut Buddhist caves carved into Trirashmi hill south of Nashik between the 1st century BCE and 3rd century CE.',
     quiz: RegionalQuizSeed(
       title: 'Hill of the Trirashmi Caves',
-      prompt: 'Which dynasty\'s inscriptions prominently record royal donations at the Pandavleni (Trirashmi) Caves?',
+      prompt:
+          'Which dynasty\'s inscriptions prominently record royal donations at the Pandavleni (Trirashmi) Caves?',
       options: ['Satavahana', 'Chola', 'Mughal', 'Pallava'],
       expectedAnswer: 'Satavahana',
       hint: 'They ruled the Deccan from Pratishthana (Paithan).',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Caves of Trirashmi',
-      prompt: 'How many rock-cut caves make up the Pandavleni (Trirashmi) complex near Nashik?',
+      prompt:
+          'How many rock-cut caves make up the Pandavleni (Trirashmi) complex near Nashik?',
       expectedAnswer: '24',
       hint: 'Enter the number between 20 and 30.',
     ),
@@ -184,18 +191,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Maratha-Nagara Black Basalt Temple',
-    historicalSignificance: 'One of the twelve sacred Jyotirlingas of Shiva near the origin of the Godavari River.',
-    description: 'Historic black-stone Jyotirlinga temple rebuilt by Peshwa Balaji Baji Rao in the mid-18th century near Brahmagiri hill.',
+    historicalSignificance:
+        'One of the twelve sacred Jyotirlingas of Shiva near the origin of the Godavari River.',
+    description:
+        'Historic black-stone Jyotirlinga temple rebuilt by Peshwa Balaji Baji Rao in the mid-18th century near Brahmagiri hill.',
     quiz: RegionalQuizSeed(
       title: 'River Born at Brahmagiri',
-      prompt: 'Which major peninsular river originates at Brahmagiri hill near Trimbakeshwar?',
+      prompt:
+          'Which major peninsular river originates at Brahmagiri hill near Trimbakeshwar?',
       options: ['Godavari', 'Krishna', 'Narmada', 'Tapi'],
       expectedAnswer: 'Godavari',
       hint: 'Often called Dakshin Ganga.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Twelve Sacred Shrines',
-      prompt: 'Trimbakeshwar is revered as one of the twelve sacred Shiva shrines known by what Sanskrit term?',
+      prompt:
+          'Trimbakeshwar is revered as one of the twelve sacred Shiva shrines known by what Sanskrit term?',
       expectedAnswer: 'Jyotirlinga',
       hint: 'Means "pillar of light".',
     ),
@@ -214,11 +225,14 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Hemadpanti & Yadava Stone Temples',
-    historicalSignificance: 'Cluster of medieval Hindu and Jain shrines associated with Yadava-era inscriptions.',
-    description: 'Ancient stone temple remains at Anjaneri village and plateau between Nashik and Trimbakeshwar.',
+    historicalSignificance:
+        'Cluster of medieval Hindu and Jain shrines associated with Yadava-era inscriptions.',
+    description:
+        'Ancient stone temple remains at Anjaneri village and plateau between Nashik and Trimbakeshwar.',
     quiz: RegionalQuizSeed(
       title: 'Plateau of Anjaneri',
-      prompt: 'Anjaneri is traditionally revered in regional lore as the birthplace of which deity?',
+      prompt:
+          'Anjaneri is traditionally revered in regional lore as the birthplace of which deity?',
       options: ['Hanuman', 'Ganesha', 'Kartikeya', 'Indra'],
       expectedAnswer: 'Hanuman',
       hint: 'Son of Anjana.',
@@ -244,11 +258,14 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Rock-Cut Jain & Brahmanical Caves',
-    historicalSignificance: 'Ornate rock-cut Jain caves featuring carved Tirthankara reliefs and lotus ceilings.',
-    description: 'Group of rock-cut Jain and Hindu caves carved into the southern cliff face below Ankai-Tankai forts in Yeola taluka.',
+    historicalSignificance:
+        'Ornate rock-cut Jain caves featuring carved Tirthankara reliefs and lotus ceilings.',
+    description:
+        'Group of rock-cut Jain and Hindu caves carved into the southern cliff face below Ankai-Tankai forts in Yeola taluka.',
     quiz: RegionalQuizSeed(
       title: 'Tradition of Ankai Caves',
-      prompt: 'The intricately carved caves at Ankai in Yeola taluka are primarily associated with which tradition?',
+      prompt:
+          'The intricately carved caves at Ankai in Yeola taluka are primarily associated with which tradition?',
       options: ['Jain', 'Greek', 'Zoroastrian', 'Sikh'],
       expectedAnswer: 'Jain',
       hint: 'Features carved Tirthankara reliefs.',
@@ -274,18 +291,27 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Regional Stone Temple Architecture',
-    historicalSignificance: 'Protected medieval stone temple preserving regional sculptural traditions of Nashik.',
-    description: 'ASI centrally protected medieval Hindu stone temple located at Ambegaon in Nashik district.',
+    historicalSignificance:
+        'Protected medieval stone temple preserving regional sculptural traditions of Nashik.',
+    description:
+        'ASI centrally protected medieval Hindu stone temple located at Ambegaon in Nashik district.',
     quiz: RegionalQuizSeed(
       title: 'Protection of Ambegaon Temple',
-      prompt: 'Which agency centrally protects the ancient Hindu temple at Ambegaon in Nashik district?',
-      options: ['Archaeological Survey of India', 'UNESCO', 'Indian Navy', 'Reserve Bank of India'],
+      prompt:
+          'Which agency centrally protects the ancient Hindu temple at Ambegaon in Nashik district?',
+      options: [
+        'Archaeological Survey of India',
+        'UNESCO',
+        'Indian Navy',
+        'Reserve Bank of India',
+      ],
       expectedAnswer: 'Archaeological Survey of India',
       hint: 'Abbreviated as ASI.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'District of Ambegaon Temple',
-      prompt: 'In which district of Maharashtra is the ASI-protected Ambegaon Hindu Temple situated?',
+      prompt:
+          'In which district of Maharashtra is the ASI-protected Ambegaon Hindu Temple situated?',
       expectedAnswer: 'Nashik',
       hint: 'North Maharashtra wine and pilgrimage hub.',
     ),
@@ -304,18 +330,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Hemadpanti Basalt Masonry',
-    historicalSignificance: 'Centrally protected medieval Shiva shrine in the Nashik region.',
-    description: 'Ancient stone Hindu temple at Deothan protected by the Archaeological Survey of India.',
+    historicalSignificance:
+        'Centrally protected medieval Shiva shrine in the Nashik region.',
+    description:
+        'Ancient stone Hindu temple at Deothan protected by the Archaeological Survey of India.',
     quiz: RegionalQuizSeed(
       title: 'Stone Craft at Deothan',
-      prompt: 'What local volcanic stone is predominantly used in medieval Deccan temples like Deothan?',
+      prompt:
+          'What local volcanic stone is predominantly used in medieval Deccan temples like Deothan?',
       options: ['Basalt', 'Marble', 'Granite', 'Laterite'],
       expectedAnswer: 'Basalt',
       hint: 'Dark volcanic rock of the Deccan Traps.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Village of Deothan',
-      prompt: 'What is the name of the village hosting this ASI-protected temple in Nashik district?',
+      prompt:
+          'What is the name of the village hosting this ASI-protected temple in Nashik district?',
       expectedAnswer: 'Deothan',
       hint: 'Starts with "Deo".',
     ),
@@ -334,18 +364,27 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Stratified Archaeological Mound & Earthen Citadel',
-    historicalSignificance: 'Ancient habitation mound on the banks of the Godavari revealing early historic Nashik strata.',
-    description: 'Protected archaeological mound ("Old Matichi Gadhi") in Nashik preserving multi-period settlement layers.',
+    historicalSignificance:
+        'Ancient habitation mound on the banks of the Godavari revealing early historic Nashik strata.',
+    description:
+        'Protected archaeological mound ("Old Matichi Gadhi") in Nashik preserving multi-period settlement layers.',
     quiz: RegionalQuizSeed(
       title: 'Meaning of Matichi Gadhi',
-      prompt: 'What does the Marathi name "Matichi Gadhi" literally translate to?',
-      options: ['Earthen Fort Mound', 'Marble Palace', 'Iron Tower', 'River Bridge'],
+      prompt:
+          'What does the Marathi name "Matichi Gadhi" literally translate to?',
+      options: [
+        'Earthen Fort Mound',
+        'Marble Palace',
+        'Iron Tower',
+        'River Bridge',
+      ],
       expectedAnswer: 'Earthen Fort Mound',
       hint: '"Mati" means earth/soil and "Gadhi" means small fort.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Site Type of Matichi Gadhi',
-      prompt: 'Is Matichi Gadhi primarily a rock-cut cave, an archaeological mound, or a coastal lighthouse?',
+      prompt:
+          'Is Matichi Gadhi primarily a rock-cut cave, an archaeological mound, or a coastal lighthouse?',
       expectedAnswer: 'Archaeological mound',
       hint: 'Preserves stratified ancient settlement layers.',
     ),
@@ -364,18 +403,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Bhumija-Nagara Stone Temple',
-    historicalSignificance: 'Early Yadava-period Shiva shrine featuring ornate carved pillars and mandapa.',
-    description: '11th-century stone temple of Aeshwar (Ishwar) in Sinnar, pre-dating the nearby Gondeshwar complex.',
+    historicalSignificance:
+        'Early Yadava-period Shiva shrine featuring ornate carved pillars and mandapa.',
+    description:
+        '11th-century stone temple of Aeshwar (Ishwar) in Sinnar, pre-dating the nearby Gondeshwar complex.',
     quiz: RegionalQuizSeed(
       title: 'Town of Aeshwar Temple',
-      prompt: 'In which historic town of Nashik district is the Aeshwar Temple located?',
+      prompt:
+          'In which historic town of Nashik district is the Aeshwar Temple located?',
       options: ['Sinnar', 'Malegaon', 'Igatpuri', 'Kalwan'],
       expectedAnswer: 'Sinnar',
       hint: 'Also home to the Gondeshwar Temple.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Deity of Aeshwar',
-      prompt: 'To which Hindu deity is the Aeshwar (Ishwar) Temple in Sinnar dedicated?',
+      prompt:
+          'To which Hindu deity is the Aeshwar (Ishwar) Temple in Sinnar dedicated?',
       expectedAnswer: 'Shiva',
       hint: 'Ishwar is an epithet of this deity.',
     ),
@@ -394,18 +437,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Panchayatana Bhumija Architecture',
-    historicalSignificance: 'Finest surviving Panchayatana-style stone temple in Maharashtra.',
-    description: 'Grand 11th-12th century Panchayatana Shiva temple built during the Seuna Yadava era in Sinnar.',
+    historicalSignificance:
+        'Finest surviving Panchayatana-style stone temple in Maharashtra.',
+    description:
+        'Grand 11th-12th century Panchayatana Shiva temple built during the Seuna Yadava era in Sinnar.',
     quiz: RegionalQuizSeed(
       title: 'Layout of Gondeshwar',
-      prompt: 'Gondeshwar Temple in Sinnar is a classic example of which five-shrine temple layout?',
+      prompt:
+          'Gondeshwar Temple in Sinnar is a classic example of which five-shrine temple layout?',
       options: ['Panchayatana', 'Chaitya', 'Stupa', 'Basilica'],
       expectedAnswer: 'Panchayatana',
       hint: 'A central main shrine surrounded by four subsidiary shrines.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Builders of Sinnar',
-      prompt: 'Which Deccan dynasty patronized the Gondeshwar Temple at Sinnar?',
+      prompt:
+          'Which Deccan dynasty patronized the Gondeshwar Temple at Sinnar?',
       expectedAnswer: 'Yadava',
       hint: 'Seuna dynasty of Devagiri.',
     ),
@@ -424,18 +471,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Rock-Cut Jain Cave at Fort Foothills',
-    historicalSignificance: 'Ancient Jain rock-cut cave with carved Tirthankara sculptures below Tringalwadi Fort.',
-    description: 'ASI-protected rock-cut Jain cave carved into the base of Tringalwadi hill fort near Igatpuri.',
+    historicalSignificance:
+        'Ancient Jain rock-cut cave with carved Tirthankara sculptures below Tringalwadi Fort.',
+    description:
+        'ASI-protected rock-cut Jain cave carved into the base of Tringalwadi hill fort near Igatpuri.',
     quiz: RegionalQuizSeed(
       title: 'Taluka of Tringalwadi',
-      prompt: 'Near which Western Ghats pass town in Nashik district is Tringalwadi Jain Cave located?',
+      prompt:
+          'Near which Western Ghats pass town in Nashik district is Tringalwadi Jain Cave located?',
       options: ['Igatpuri', 'Yeola', 'Satana', 'Surgana'],
       expectedAnswer: 'Igatpuri',
       hint: 'Famous railway hill station near Thal Ghat.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Faith of Tringalwadi Cave',
-      prompt: 'Which Indian religion\'s Tirthankaras are sculpted inside the Tringalwadi cave?',
+      prompt:
+          'Which Indian religion\'s Tirthankaras are sculpted inside the Tringalwadi cave?',
       expectedAnswer: 'Jainism',
       hint: 'Founded by Mahavira and 23 preceding Tirthankaras.',
     ),
@@ -454,12 +505,20 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Dry-Masonry Hemadpanti Stone Architecture',
-    historicalSignificance: 'Interlocking basalt temple constructed without mortar.',
-    description: 'ASI-protected Hemadpanti Shiva temple at Zodga (Zodge) in Malegaon taluka of Nashik district.',
+    historicalSignificance:
+        'Interlocking basalt temple constructed without mortar.',
+    description:
+        'ASI-protected Hemadpanti Shiva temple at Zodga (Zodge) in Malegaon taluka of Nashik district.',
     quiz: RegionalQuizSeed(
       title: 'Mortarless Masonry',
-      prompt: 'What characterizes the Hemadpanti architectural style seen at Zodga\'s Mahadev Temple?',
-      options: ['Interlocking stone blocks without mortar', 'Fired red brick arches', 'Wooden pagodas', 'White marble domes'],
+      prompt:
+          'What characterizes the Hemadpanti architectural style seen at Zodga\'s Mahadev Temple?',
+      options: [
+        'Interlocking stone blocks without mortar',
+        'Fired red brick arches',
+        'Wooden pagodas',
+        'White marble domes',
+      ],
       expectedAnswer: 'Interlocking stone blocks without mortar',
       hint: 'Named after Yadava minister Hemadri Pandit.',
     ),
@@ -484,18 +543,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'State Protected',
     sourceReference: _stateArch,
     architecturalStyle: 'Twin Hill Fortifications & Rock-Cut Steps',
-    historicalSignificance: 'Strategic hill fort guarding the Manmad-Yeola trade pass.',
-    description: 'Hill fort rising beside Tankai Fort near Manmad, featuring seven fortified gateways, water cisterns, and cave shrines.',
+    historicalSignificance:
+        'Strategic hill fort guarding the Manmad-Yeola trade pass.',
+    description:
+        'Hill fort rising beside Tankai Fort near Manmad, featuring seven fortified gateways, water cisterns, and cave shrines.',
     quiz: RegionalQuizSeed(
       title: 'Twin Fort of Ankai',
-      prompt: 'Which adjacent hill fort forms a famous twin-fort complex with Ankai Fort?',
+      prompt:
+          'Which adjacent hill fort forms a famous twin-fort complex with Ankai Fort?',
       options: ['Tankai Fort', 'Raigad Fort', 'Sinhagad Fort', 'Panhala Fort'],
       expectedAnswer: 'Tankai Fort',
       hint: 'Rhymes with Ankai.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Nearby Railway Junction',
-      prompt: 'Ankai Fort lies just south of which major railway junction in Nashik district?',
+      prompt:
+          'Ankai Fort lies just south of which major railway junction in Nashik district?',
       expectedAnswer: 'Manmad',
       hint: 'Starts with "Man".',
     ),
@@ -514,8 +577,10 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'State Protected',
     sourceReference: _stateArch,
     architecturalStyle: 'Basalt Plateau Hill Fort',
-    historicalSignificance: 'Eastern twin of Ankai Fort overlooking the Deccan plains.',
-    description: 'State-protected plateau hill fort paired with Ankai Fort in Yeola taluka, featuring stone bastions and cisterns.',
+    historicalSignificance:
+        'Eastern twin of Ankai Fort overlooking the Deccan plains.',
+    description:
+        'State-protected plateau hill fort paired with Ankai Fort in Yeola taluka, featuring stone bastions and cisterns.',
     quiz: RegionalQuizSeed(
       title: 'Twin Complex of Tankai',
       prompt: 'Tankai Fort is connected by a col to which neighbouring fort?',
@@ -544,18 +609,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'State Protected',
     sourceReference: _stateArch,
     architecturalStyle: 'High-Altitude Sahyadri Hill Fort',
-    historicalSignificance: 'Highest fort in Maharashtra (1,567 m) and site of the decisive 1672 Battle of Salher.',
-    description: 'Highest hill fort in Maharashtra at 1,567 meters in Baglan, site of Chhatrapati Shivaji Maharaj\'s landmark 1672 open-field victory.',
+    historicalSignificance:
+        'Highest fort in Maharashtra (1,567 m) and site of the decisive 1672 Battle of Salher.',
+    description:
+        'Highest hill fort in Maharashtra at 1,567 meters in Baglan, site of Chhatrapati Shivaji Maharaj\'s landmark 1672 open-field victory.',
     quiz: RegionalQuizSeed(
       title: 'Battle of Salher',
-      prompt: 'In which year did the Maratha army win the famous Battle of Salher against Mughal forces?',
+      prompt:
+          'In which year did the Maratha army win the famous Battle of Salher against Mughal forces?',
       options: ['1672', '1526', '1761', '1857'],
       expectedAnswer: '1672',
       hint: 'Two years before Shivaji Maharaj\'s coronation in 1674.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Crown of Maharashtra Forts',
-      prompt: 'Salher holds the record as the _______ fort in Maharashtra by elevation (1,567 m).',
+      prompt:
+          'Salher holds the record as the _______ fort in Maharashtra by elevation (1,567 m).',
       expectedAnswer: 'Highest',
       hint: 'Superlative of high.',
     ),
@@ -574,18 +643,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'State Protected',
     sourceReference: _stateArch,
     architecturalStyle: 'Multi-Citadel Sahyadri Hill Fort',
-    historicalSignificance: 'Historic capital fort of the Baglan (Bagul) rulers, paired with Mora and Hargad.',
-    description: 'State-protected fort in the Dolbari range of Baglan featuring Ganesh Darwaza, Someshwar temple, and massive cisterns.',
+    historicalSignificance:
+        'Historic capital fort of the Baglan (Bagul) rulers, paired with Mora and Hargad.',
+    description:
+        'State-protected fort in the Dolbari range of Baglan featuring Ganesh Darwaza, Someshwar temple, and massive cisterns.',
     quiz: RegionalQuizSeed(
       title: 'Region of Mulher',
-      prompt: 'Mulher Fort served as a major stronghold in which historic subdivision of Nashik district?',
+      prompt:
+          'Mulher Fort served as a major stronghold in which historic subdivision of Nashik district?',
       options: ['Baglan', 'Konkan', 'Vidarbha', 'Marathwada'],
       expectedAnswer: 'Baglan',
       hint: 'Also known as Satana taluka.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Range of Mulher',
-      prompt: 'Along with Salher, Mulher stands in which mountain range of northern Maharashtra?',
+      prompt:
+          'Along with Salher, Mulher stands in which mountain range of northern Maharashtra?',
       expectedAnswer: 'Sahyadri',
       hint: 'The Marathi name for the Western Ghats.',
     ),
@@ -603,9 +676,12 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     category: 'fort',
     protectionCategory: 'State Protected',
     sourceReference: _stateArch,
-    architecturalStyle: 'Plateau Citadel with Persian & Devanagari Inscriptions',
-    historicalSignificance: 'Strategic Khandesh-Baglan frontier fort guarding the northern trade routes.',
-    description: 'State-protected hill fort in Malegaon taluka with historic gateways, bastions, and rock-cut water tanks.',
+    architecturalStyle:
+        'Plateau Citadel with Persian & Devanagari Inscriptions',
+    historicalSignificance:
+        'Strategic Khandesh-Baglan frontier fort guarding the northern trade routes.',
+    description:
+        'State-protected hill fort in Malegaon taluka with historic gateways, bastions, and rock-cut water tanks.',
     quiz: RegionalQuizSeed(
       title: 'Frontier of Galna',
       prompt: 'Galna Fort is located in which taluka of Nashik district?',
@@ -634,18 +710,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'Government Tourism Listed',
     sourceReference: _mtourism,
     architecturalStyle: 'Basalt Mesa Hill Fort',
-    historicalSignificance: 'Famous for its heroic six-year Maratha defence against Aurangzeb\'s Mughal army.',
-    description: 'Hill fort 14 km north of Nashik renowned for withstanding a six-year Mughal siege (1682-1688) under Chhatrapati Sambhaji Maharaj.',
+    historicalSignificance:
+        'Famous for its heroic six-year Maratha defence against Aurangzeb\'s Mughal army.',
+    description:
+        'Hill fort 14 km north of Nashik renowned for withstanding a six-year Mughal siege (1682-1688) under Chhatrapati Sambhaji Maharaj.',
     quiz: RegionalQuizSeed(
       title: 'Six-Year Siege',
-      prompt: 'Under which Maratha ruler did the garrison of Ramshej Fort famously hold off the Mughal siege for six years?',
+      prompt:
+          'Under which Maratha ruler did the garrison of Ramshej Fort famously hold off the Mughal siege for six years?',
       options: ['Sambhaji Maharaj', 'Baji Rao I', 'Madhavrao I', 'Rajaram II'],
       expectedAnswer: 'Sambhaji Maharaj',
       hint: 'Eldest son of Chhatrapati Shivaji Maharaj.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Meaning of Ramshej',
-      prompt: 'Local tradition links the name Ramshej to the resting bed ("shej") of which epic hero?',
+      prompt:
+          'Local tradition links the name Ramshej to the resting bed ("shej") of which epic hero?',
       expectedAnswer: 'Rama',
       hint: 'Hero of the Ramayana.',
     ),
@@ -664,11 +744,14 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'Government Tourism Listed',
     sourceReference: _mtourism,
     architecturalStyle: 'High Basalt Plateau Fort',
-    historicalSignificance: 'Sacred Sahyadri plateau fort at 1,300 m with rock-cut caves, lakes, and Sita\'s cave.',
-    description: 'High plateau fort in the Trimbakeshwar range featuring Anjani Mata temple, Seeta cave, and sweeping Western Ghats views.',
+    historicalSignificance:
+        'Sacred Sahyadri plateau fort at 1,300 m with rock-cut caves, lakes, and Sita\'s cave.',
+    description:
+        'High plateau fort in the Trimbakeshwar range featuring Anjani Mata temple, Seeta cave, and sweeping Western Ghats views.',
     quiz: RegionalQuizSeed(
       title: 'Twin Range of Anjaneri',
-      prompt: 'Anjaneri Fort sits in the mountain range between Nashik and which Jyotirlinga town?',
+      prompt:
+          'Anjaneri Fort sits in the mountain range between Nashik and which Jyotirlinga town?',
       options: ['Trimbakeshwar', 'Shirdi', 'Tuljapur', 'Kolhapur'],
       expectedAnswer: 'Trimbakeshwar',
       hint: 'Located 20 km west of Nashik.',
@@ -694,8 +777,10 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'Government Tourism Listed',
     sourceReference: _mtourism,
     architecturalStyle: 'Triangular Basalt Prism with Rock-Cut Staircase',
-    historicalSignificance: 'Iconic 80-degree rock-cut staircase built to guard the Gonda Ghat trade route.',
-    description: 'Dramatic triangular hill fort (Harshagad) in Trimbakeshwar taluka famous for its near-vertical rock-cut stone steps.',
+    historicalSignificance:
+        'Iconic 80-degree rock-cut staircase built to guard the Gonda Ghat trade route.',
+    description:
+        'Dramatic triangular hill fort (Harshagad) in Trimbakeshwar taluka famous for its near-vertical rock-cut stone steps.',
     quiz: RegionalQuizSeed(
       title: 'Other Name of Harihar',
       prompt: 'By what alternative historical name is Harihar Fort also known?',
@@ -705,7 +790,8 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     ),
     riddle: RegionalRiddleSeed(
       title: 'Signature Feature of Harihar',
-      prompt: 'What steep rock-cut architectural feature makes the ascent of Harihar Fort famous across India?',
+      prompt:
+          'What steep rock-cut architectural feature makes the ascent of Harihar Fort famous across India?',
       expectedAnswer: 'Steps',
       hint: 'Carved at an ~80-degree incline into the rock face.',
     ),
@@ -724,11 +810,14 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'Government Tourism Listed',
     sourceReference: _mtourism,
     architecturalStyle: 'Sahyadri Hill Fort with Rock-Cut Steps',
-    historicalSignificance: 'Fortress guarding the Thal Ghat trade corridor near Igatpuri.',
-    description: 'Historic hill fort near Kavnai village in Igatpuri taluka, featuring a surviving gateway, pond, and Kamakshi Devi shrine.',
+    historicalSignificance:
+        'Fortress guarding the Thal Ghat trade corridor near Igatpuri.',
+    description:
+        'Historic hill fort near Kavnai village in Igatpuri taluka, featuring a surviving gateway, pond, and Kamakshi Devi shrine.',
     quiz: RegionalQuizSeed(
       title: 'Pass Near Kavnai',
-      prompt: 'Kavnai Fort overlooks the historic trade route through which Sahyadri mountain pass?',
+      prompt:
+          'Kavnai Fort overlooks the historic trade route through which Sahyadri mountain pass?',
       options: ['Thal Ghat', 'Khyber Pass', 'Rohtang Pass', 'Nathu La'],
       expectedAnswer: 'Thal Ghat',
       hint: 'Connects Mumbai and Nashik.',
@@ -754,8 +843,10 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'Government Tourism Listed',
     sourceReference: _mtourism,
     architecturalStyle: 'Cliffside Hilltop Shrine Complex',
-    historicalSignificance: 'Revered as one of the 3.5 Shakti Peethas of Maharashtra amidst seven mountain peaks.',
-    description: 'Hilltop temple complex of Goddess Saptashrungi perched amidst seven peaks near Vani in Kalwan taluka.',
+    historicalSignificance:
+        'Revered as one of the 3.5 Shakti Peethas of Maharashtra amidst seven mountain peaks.',
+    description:
+        'Hilltop temple complex of Goddess Saptashrungi perched amidst seven peaks near Vani in Kalwan taluka.',
     quiz: RegionalQuizSeed(
       title: 'Seven Peaks of Vani',
       prompt: 'What does the Sanskrit name "Saptashrungi" literally mean?',
@@ -765,7 +856,8 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     ),
     riddle: RegionalRiddleSeed(
       title: 'Nearest Town to Saptashrungi',
-      prompt: 'Which town in Kalwan taluka serves as the traditional base for Saptashrungi Gad?',
+      prompt:
+          'Which town in Kalwan taluka serves as the traditional base for Saptashrungi Gad?',
       expectedAnswer: 'Vani',
       hint: 'Four letters, starts with V.',
     ),
@@ -784,11 +876,14 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'Government Tourism Listed',
     sourceReference: _mtourism,
     architecturalStyle: 'Twin-Peak Rock-Cut Jain Caves & Monolithic Statue',
-    historicalSignificance: 'Major Siddha Kshetra of Jainism featuring rock-cut caves and the 108-ft Statue of Ahimsa.',
-    description: 'Twin-pinnacled sacred Jain pilgrimage peaks in Baglan taluka with ancient rock-cut caves and the monolithic Statue of Ahimsa.',
+    historicalSignificance:
+        'Major Siddha Kshetra of Jainism featuring rock-cut caves and the 108-ft Statue of Ahimsa.',
+    description:
+        'Twin-pinnacled sacred Jain pilgrimage peaks in Baglan taluka with ancient rock-cut caves and the monolithic Statue of Ahimsa.',
     quiz: RegionalQuizSeed(
       title: 'Monolith at Mangi Tungi',
-      prompt: 'The 108-foot monolithic Statue of Ahimsa at Mangi Tungi depicts which first Jain Tirthankara?',
+      prompt:
+          'The 108-foot monolithic Statue of Ahimsa at Mangi Tungi depicts which first Jain Tirthankara?',
       options: ['Rishabhanatha', 'Parshvanatha', 'Mahavira', 'Neminatha'],
       expectedAnswer: 'Rishabhanatha',
       hint: 'Also known as Adinatha.',
@@ -814,18 +909,27 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'Government Tourism Listed',
     sourceReference: _mtourism,
     architecturalStyle: 'Black Basalt Maratha-Nagara Temple',
-    historicalSignificance: 'Built in 1792 CE by Sardar Rangrao Odhekar; site of Dr. B.R. Ambedkar\'s 1930 temple-entry satyagraha.',
-    description: '18th-century black-stone Rama temple in Panchavati, Nashik, famed for its architecture and 1930 social reform history.',
+    historicalSignificance:
+        'Built in 1792 CE by Sardar Rangrao Odhekar; site of Dr. B.R. Ambedkar\'s 1930 temple-entry satyagraha.',
+    description:
+        '18th-century black-stone Rama temple in Panchavati, Nashik, famed for its architecture and 1930 social reform history.',
     quiz: RegionalQuizSeed(
       title: '1930 Satyagraha at Kalaram',
-      prompt: 'Who led the historic 1930 temple-entry satyagraha at Kalaram Temple in Nashik?',
-      options: ['Dr. B.R. Ambedkar', 'Lokmanya Tilak', 'Gopal Krishna Gokhale', 'Sardar Patel'],
+      prompt:
+          'Who led the historic 1930 temple-entry satyagraha at Kalaram Temple in Nashik?',
+      options: [
+        'Dr. B.R. Ambedkar',
+        'Lokmanya Tilak',
+        'Gopal Krishna Gokhale',
+        'Sardar Patel',
+      ],
       expectedAnswer: 'Dr. B.R. Ambedkar',
       hint: 'Chief architect of the Indian Constitution.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Color of the Idol',
-      prompt: 'Why is the temple named "Kalaram"? Because the idol of Lord Rama is carved from _______ stone.',
+      prompt:
+          'Why is the temple named "Kalaram"? Because the idol of Lord Rama is carved from _______ stone.',
       expectedAnswer: 'Black',
       hint: '"Kala" means this color in Marathi/Hindi.',
     ),
@@ -844,11 +948,14 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'Government Tourism Listed',
     sourceReference: _mtourism,
     architecturalStyle: 'Historic Basalt River Ghat & Sacred Tank',
-    historicalSignificance: 'Sacred bathing ghat on the Godavari built by Chitrarao Khatarkar in 1696 CE; focal point of Nashik Simhastha Kumbh.',
-    description: 'Historic stone bathing tank on the banks of the Godavari in Panchavati, central to the Nashik Simhastha Kumbh Mela.',
+    historicalSignificance:
+        'Sacred bathing ghat on the Godavari built by Chitrarao Khatarkar in 1696 CE; focal point of Nashik Simhastha Kumbh.',
+    description:
+        'Historic stone bathing tank on the banks of the Godavari in Panchavati, central to the Nashik Simhastha Kumbh Mela.',
     quiz: RegionalQuizSeed(
       title: 'Festival at Ramkund',
-      prompt: 'Which major 12-yearly Hindu pilgrimage gathering centers on Ramkund in Nashik?',
+      prompt:
+          'Which major 12-yearly Hindu pilgrimage gathering centers on Ramkund in Nashik?',
       options: ['Simhastha Kumbh Mela', 'Pongal', 'Onam', 'Hornbill Festival'],
       expectedAnswer: 'Simhastha Kumbh Mela',
       hint: 'Held when Jupiter enters Leo (Simha).',
@@ -874,8 +981,10 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'Government Tourism Listed',
     sourceReference: _mtourism,
     architecturalStyle: 'Subterranean Rock-Cut Cave Shrine',
-    historicalSignificance: 'Ancient cave shrine beside the Panchavati banyan cluster, integral to Nashik\'s Ramayana heritage.',
-    description: 'Subterranean cave shrine in Panchavati, Nashik, located steps away from Kalaram Temple.',
+    historicalSignificance:
+        'Ancient cave shrine beside the Panchavati banyan cluster, integral to Nashik\'s Ramayana heritage.',
+    description:
+        'Subterranean cave shrine in Panchavati, Nashik, located steps away from Kalaram Temple.',
     quiz: RegionalQuizSeed(
       title: 'Quarter of Nashik',
       prompt: 'In which historic quarter of Nashik city is Sita Gufa located?',
@@ -885,7 +994,8 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     ),
     riddle: RegionalRiddleSeed(
       title: 'Neighbouring Temple',
-      prompt: 'Sita Gufa stands immediately beside which famous black-stone temple in Panchavati?',
+      prompt:
+          'Sita Gufa stands immediately beside which famous black-stone temple in Panchavati?',
       expectedAnswer: 'Kalaram Temple',
       hint: 'Built in 1792 CE.',
     ),
@@ -906,11 +1016,14 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Khandesh Hill Citadel & Basalt Bastions',
-    historicalSignificance: 'One of the oldest forts in Khandesh, associated with Malik Raja Faruqi and Mughal campaigns.',
-    description: 'ASI-protected hill fort 10 km south of Dhule city built during the Faruqi Sultanate of Khandesh.',
+    historicalSignificance:
+        'One of the oldest forts in Khandesh, associated with Malik Raja Faruqi and Mughal campaigns.',
+    description:
+        'ASI-protected hill fort 10 km south of Dhule city built during the Faruqi Sultanate of Khandesh.',
     quiz: RegionalQuizSeed(
       title: 'Dynasty of Laling',
-      prompt: 'Laling Fort was a major stronghold of which Khandesh dynasty before Mughal annexation?',
+      prompt:
+          'Laling Fort was a major stronghold of which Khandesh dynasty before Mughal annexation?',
       options: ['Faruqi', 'Chola', 'Pala', 'Vijayanagara'],
       expectedAnswer: 'Faruqi',
       hint: 'Founded by Malik Raja in the late 14th century.',
@@ -936,18 +1049,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Hilltop Stone Fort with Stepwell',
-    historicalSignificance: 'Guards the northern Khandesh trade route between Dhule and Shirpur.',
-    description: 'ASI centrally protected hill fort at Songir in Dhule taluka featuring fortified walls and a historic water tank.',
+    historicalSignificance:
+        'Guards the northern Khandesh trade route between Dhule and Shirpur.',
+    description:
+        'ASI centrally protected hill fort at Songir in Dhule taluka featuring fortified walls and a historic water tank.',
     quiz: RegionalQuizSeed(
       title: 'Region of Songir',
-      prompt: 'Songir Fort lies along the historic trade corridor of which region of Maharashtra?',
+      prompt:
+          'Songir Fort lies along the historic trade corridor of which region of Maharashtra?',
       options: ['Khandesh', 'Konkan', 'Kolhapur', 'Ratnagiri'],
       expectedAnswer: 'Khandesh',
       hint: 'Encompasses Dhule and Jalgaon.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Town of Songir Fort',
-      prompt: 'What is the name of the historic town in Dhule taluka where Songir Fort stands?',
+      prompt:
+          'What is the name of the historic town in Dhule taluka where Songir Fort stands?',
       expectedAnswer: 'Songir',
       hint: 'Shares its name with the fort.',
     ),
@@ -966,8 +1083,10 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Hill Fort with Rock-Cut Caves & Granaries',
-    historicalSignificance: 'Features numerous rock-cut caves and underground chambers ("Gavli Raja" caves).',
-    description: 'ASI-protected hill fort in Sakri taluka, Dhule, noted for its rock-cut caves, cisterns, and fortified ridges.',
+    historicalSignificance:
+        'Features numerous rock-cut caves and underground chambers ("Gavli Raja" caves).',
+    description:
+        'ASI-protected hill fort in Sakri taluka, Dhule, noted for its rock-cut caves, cisterns, and fortified ridges.',
     quiz: RegionalQuizSeed(
       title: 'Taluka of Bhamer',
       prompt: 'In which taluka of Dhule district is Bhamer Fort located?',
@@ -977,7 +1096,8 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     ),
     riddle: RegionalRiddleSeed(
       title: 'Underground Chambers',
-      prompt: 'Bhamer Fort is famous for its numerous rock-cut _______ carved into the cliffside.',
+      prompt:
+          'Bhamer Fort is famous for its numerous rock-cut _______ carved into the cliffside.',
       expectedAnswer: 'Caves',
       hint: 'Plural of cave.',
     ),
@@ -996,8 +1116,10 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Riverine Land Fort on the Tapi',
-    historicalSignificance: 'First capital of the Faruqi dynasty of Khandesh and site of the 1818 Anglo-Maratha engagement.',
-    description: 'ASI-protected riverine fort on the Tapi River in Shirpur taluka, earliest capital of the Faruqi Sultans.',
+    historicalSignificance:
+        'First capital of the Faruqi dynasty of Khandesh and site of the 1818 Anglo-Maratha engagement.',
+    description:
+        'ASI-protected riverine fort on the Tapi River in Shirpur taluka, earliest capital of the Faruqi Sultans.',
     quiz: RegionalQuizSeed(
       title: 'River of Thalner',
       prompt: 'Along which major west-flowing river is Thalner Fort situated?',
@@ -1026,18 +1148,27 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'Documented Local Heritage',
     sourceReference: _local,
     architecturalStyle: 'Historic Research Archive & Museum',
-    historicalSignificance: 'Founded in memory of historian Vishwanath Kashinath Rajwade; preserves rare Maratha manuscripts, copper plates, and coins.',
-    description: 'Renowned historical research institute and museum in Dhule housing thousands of Maratha-era documents, sculptures, and artifacts.',
+    historicalSignificance:
+        'Founded in memory of historian Vishwanath Kashinath Rajwade; preserves rare Maratha manuscripts, copper plates, and coins.',
+    description:
+        'Renowned historical research institute and museum in Dhule housing thousands of Maratha-era documents, sculptures, and artifacts.',
     quiz: RegionalQuizSeed(
       title: 'Scholar Behind the Museum',
-      prompt: 'The V.S. Rajwade Museum in Dhule honors which pioneering Marathi historian?',
-      options: ['Vishwanath Kashinath Rajwade', 'Jadunath Sarkar', 'R.C. Majumdar', 'D.D. Kosambi'],
+      prompt:
+          'The V.S. Rajwade Museum in Dhule honors which pioneering Marathi historian?',
+      options: [
+        'Vishwanath Kashinath Rajwade',
+        'Jadunath Sarkar',
+        'R.C. Majumdar',
+        'D.D. Kosambi',
+      ],
       expectedAnswer: 'Vishwanath Kashinath Rajwade',
       hint: 'Known as Itihasacharya Rajwade.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Collection of Rajwade Mandal',
-      prompt: 'What type of cultural institution is V.S. Rajwade Sanshodhan Mandal in Dhule?',
+      prompt:
+          'What type of cultural institution is V.S. Rajwade Sanshodhan Mandal in Dhule?',
       expectedAnswer: 'Museum',
       hint: 'Also a historical manuscript archive.',
     ),
@@ -1056,18 +1187,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Cluster of Hemadpanti & Chalukyan Stone Temples',
-    historicalSignificance: 'Group of nine medieval stone temples and a matha with a Yadava-period Sanskrit inscription.',
-    description: 'ASI centrally protected cluster of nine medieval stone temples along the Burai River at Balsane in Sakri taluka.',
+    historicalSignificance:
+        'Group of nine medieval stone temples and a matha with a Yadava-period Sanskrit inscription.',
+    description:
+        'ASI centrally protected cluster of nine medieval stone temples along the Burai River at Balsane in Sakri taluka.',
     quiz: RegionalQuizSeed(
       title: 'Taluka of Balsane',
-      prompt: 'In which taluka of Dhule district is the Balsane Temple Complex situated?',
+      prompt:
+          'In which taluka of Dhule district is the Balsane Temple Complex situated?',
       options: ['Sakri', 'Shirpur', 'Dhule', 'Sinnar'],
       expectedAnswer: 'Sakri',
       hint: 'Same taluka as Bhamer Fort.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Number of Shrines at Balsane',
-      prompt: 'Approximately how many medieval temples form the main cluster at Balsane?',
+      prompt:
+          'Approximately how many medieval temples form the main cluster at Balsane?',
       expectedAnswer: '9',
       hint: 'Single digit between 8 and 10.',
     ),
@@ -1086,18 +1221,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Yadava-Era Stone Mandapa & Sanctum',
-    historicalSignificance: 'Protected group of medieval Lakshmi-Narayana and Shiva stone temples in Shindkheda taluka.',
-    description: 'ASI-protected medieval stone temple group at Methi village in Shindkheda taluka, Dhule district.',
+    historicalSignificance:
+        'Protected group of medieval Lakshmi-Narayana and Shiva stone temples in Shindkheda taluka.',
+    description:
+        'ASI-protected medieval stone temple group at Methi village in Shindkheda taluka, Dhule district.',
     quiz: RegionalQuizSeed(
       title: 'Taluka of Methi',
-      prompt: 'In which taluka of Dhule district is the Methi Temple Complex located?',
+      prompt:
+          'In which taluka of Dhule district is the Methi Temple Complex located?',
       options: ['Shindkheda', 'Sakri', 'Shirpur', 'Malegaon'],
       expectedAnswer: 'Shindkheda',
       hint: 'Central-northern taluka of Dhule.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'District of Methi',
-      prompt: 'Which Maharashtra district is home to the ASI-protected Methi Temple Complex?',
+      prompt:
+          'Which Maharashtra district is home to the ASI-protected Methi Temple Complex?',
       expectedAnswer: 'Dhule',
       hint: 'Bordering Nashik to the north.',
     ),
@@ -1118,18 +1257,27 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Oval Bastioned Land Fort with Moat',
-    historicalSignificance: 'Built by Malik Ahmad Nizam Shah I; later where Jawaharlal Nehru wrote "The Discovery of India" (1942-1945).',
-    description: 'Historic oval-shaped Nizam Shahi land fort in Ahilyanagar, famed for Chand Bibi\'s defence and 1942 Quit India imprisonment.',
+    historicalSignificance:
+        'Built by Malik Ahmad Nizam Shah I; later where Jawaharlal Nehru wrote "The Discovery of India" (1942-1945).',
+    description:
+        'Historic oval-shaped Nizam Shahi land fort in Ahilyanagar, famed for Chand Bibi\'s defence and 1942 Quit India imprisonment.',
     quiz: RegionalQuizSeed(
       title: 'Book Written in Ahmednagar Fort',
-      prompt: 'Which famous book did Jawaharlal Nehru write while imprisoned in Ahmednagar Fort (1942-1945)?',
-      options: ['The Discovery of India', 'Hind Swaraj', 'Gitanjali', 'My Experiments with Truth'],
+      prompt:
+          'Which famous book did Jawaharlal Nehru write while imprisoned in Ahmednagar Fort (1942-1945)?',
+      options: [
+        'The Discovery of India',
+        'Hind Swaraj',
+        'Gitanjali',
+        'My Experiments with Truth',
+      ],
       expectedAnswer: 'The Discovery of India',
       hint: 'A sweeping history of Indian civilization.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Defender of Ahmednagar',
-      prompt: 'Which courageous 16th-century queen defended Ahmednagar Fort against Mughal forces?',
+      prompt:
+          'Which courageous 16th-century queen defended Ahmednagar Fort against Mughal forces?',
       expectedAnswer: 'Chand Bibi',
       hint: 'Also gives her popular name to Salabat Khan\'s Tomb.',
     ),
@@ -1148,18 +1296,27 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Three-Story Octagonal Stone Mausoleum',
-    historicalSignificance: 'Built on Shah Dongar hill for Salabat Khan II, minister of Murtaza Nizam Shah I.',
-    description: 'Three-story octagonal stone tomb perched on Shah Dongar hill east of Ahilyanagar, locally known as Chand Bibi Palace.',
+    historicalSignificance:
+        'Built on Shah Dongar hill for Salabat Khan II, minister of Murtaza Nizam Shah I.',
+    description:
+        'Three-story octagonal stone tomb perched on Shah Dongar hill east of Ahilyanagar, locally known as Chand Bibi Palace.',
     quiz: RegionalQuizSeed(
       title: 'True Occupant of the Hilltop Tomb',
-      prompt: 'Although popularly called Chand Bibi Palace, for whom was this three-story stone monument actually built?',
-      options: ['Salabat Khan II', 'Shah Jahan', 'Shivaji Maharaj', 'Tipu Sultan'],
+      prompt:
+          'Although popularly called Chand Bibi Palace, for whom was this three-story stone monument actually built?',
+      options: [
+        'Salabat Khan II',
+        'Shah Jahan',
+        'Shivaji Maharaj',
+        'Tipu Sultan',
+      ],
       expectedAnswer: 'Salabat Khan II',
       hint: 'Minister to Murtaza Nizam Shah I.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Shape of Salabat Khan\'s Tomb',
-      prompt: 'How many sides does the arched stone veranda of Salabat Khan II\'s tomb have?',
+      prompt:
+          'How many sides does the arched stone veranda of Salabat Khan II\'s tomb have?',
       expectedAnswer: '8',
       hint: 'It is an octagonal structure.',
     ),
@@ -1178,12 +1335,20 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Domed Stone Mausoleum with Carved Calligraphy',
-    historicalSignificance: 'Mausoleum of Ahmad Nizam Shah I, founder of the Ahmednagar Sultanate.',
-    description: 'ASI-protected domed stone mausoleum of Ahmad Nizam Shah I (d. 1508/1510 CE) in Ahilyanagar.',
+    historicalSignificance:
+        'Mausoleum of Ahmad Nizam Shah I, founder of the Ahmednagar Sultanate.',
+    description:
+        'ASI-protected domed stone mausoleum of Ahmad Nizam Shah I (d. 1508/1510 CE) in Ahilyanagar.',
     quiz: RegionalQuizSeed(
       title: 'Founder Buried at Bagh Rauza',
-      prompt: 'Bagh Rauza is the mausoleum of which founder of the Ahmednagar Sultanate?',
-      options: ['Ahmad Nizam Shah I', 'Adil Shah', 'Qutb Shah', 'Alauddin Khilji'],
+      prompt:
+          'Bagh Rauza is the mausoleum of which founder of the Ahmednagar Sultanate?',
+      options: [
+        'Ahmad Nizam Shah I',
+        'Adil Shah',
+        'Qutb Shah',
+        'Alauddin Khilji',
+      ],
       expectedAnswer: 'Ahmad Nizam Shah I',
       hint: 'The city of Ahmednagar was named after him.',
     ),
@@ -1208,18 +1373,26 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Deccan Indo-Islamic Carved Stone Mosque',
-    historicalSignificance: 'Renowned for delicate stone carving funded by a one-damdi voluntary contribution by fort workers.',
-    description: 'Late 16th-century carved stone mosque near Ahmednagar Fort, famed for its slender corner minarets and fine stone tracery.',
+    historicalSignificance:
+        'Renowned for delicate stone carving funded by a one-damdi voluntary contribution by fort workers.',
+    description:
+        'Late 16th-century carved stone mosque near Ahmednagar Fort, famed for its slender corner minarets and fine stone tracery.',
     quiz: RegionalQuizSeed(
       title: 'Origin of Damdi Masjid\'s Name',
       prompt: 'Why is Damdi Masjid so named according to historical tradition?',
-      options: ['Built from a one-damdi coin contribution by workers', 'Built by Emperor Damdi', 'Located on Damdi River', 'Built in one day'],
+      options: [
+        'Built from a one-damdi coin contribution by workers',
+        'Built by Emperor Damdi',
+        'Located on Damdi River',
+        'Built in one day',
+      ],
       expectedAnswer: 'Built from a one-damdi coin contribution by workers',
       hint: 'A damdi was a small copper coin.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Dynasty of Damdi Masjid',
-      prompt: 'During which Deccan sultanate\'s rule was Damdi Masjid constructed in 1567 CE?',
+      prompt:
+          'During which Deccan sultanate\'s rule was Damdi Masjid constructed in 1567 CE?',
       expectedAnswer: 'Nizam Shahi',
       hint: 'Ruled Ahmednagar from 1490 to 1636.',
     ),
@@ -1238,18 +1411,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Early Rock-Cut Brahmanical Cave',
-    historicalSignificance: 'Features a rock-cut Shiva sanctum, Nataraja, and Saptamatrika relief panels.',
-    description: 'ASI-protected 6th-century rock-cut Hindu cave temple near Takali Dhokeshwar in Parner taluka, Ahilyanagar.',
+    historicalSignificance:
+        'Features a rock-cut Shiva sanctum, Nataraja, and Saptamatrika relief panels.',
+    description:
+        'ASI-protected 6th-century rock-cut Hindu cave temple near Takali Dhokeshwar in Parner taluka, Ahilyanagar.',
     quiz: RegionalQuizSeed(
       title: 'Taluka of Dhokeshwar',
-      prompt: 'In which taluka of Ahilyanagar district are the Dhokeshwar Caves located?',
+      prompt:
+          'In which taluka of Ahilyanagar district are the Dhokeshwar Caves located?',
       options: ['Parner', 'Karjat', 'Nevasa', 'Pathardi'],
       expectedAnswer: 'Parner',
       hint: 'Western taluka of Ahilyanagar.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Century of Dhokeshwar',
-      prompt: 'The Dhokeshwar rock-cut caves date back to approximately which century CE?',
+      prompt:
+          'The Dhokeshwar rock-cut caves date back to approximately which century CE?',
       expectedAnswer: '6th century',
       hint: 'Around 550 CE.',
     ),
@@ -1268,18 +1445,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Hemadpanti Structural Stone Temple',
-    historicalSignificance: 'ASI-protected medieval Shiva temple showcasing regional Hemadpanti carving.',
-    description: 'Protected early medieval stone temple known as Nakticha Deul at Karjat in Ahilyanagar district.',
+    historicalSignificance:
+        'ASI-protected medieval Shiva temple showcasing regional Hemadpanti carving.',
+    description:
+        'Protected early medieval stone temple known as Nakticha Deul at Karjat in Ahilyanagar district.',
     quiz: RegionalQuizSeed(
       title: 'Taluka of Nakticha Deul',
-      prompt: 'In which taluka of Ahilyanagar district is Nakticha Deul situated?',
+      prompt:
+          'In which taluka of Ahilyanagar district is Nakticha Deul situated?',
       options: ['Karjat', 'Parner', 'Shrigonda', 'Nagar'],
       expectedAnswer: 'Karjat',
       hint: 'Southern taluka of Ahilyanagar.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Style of Nakticha Deul',
-      prompt: 'Which mortarless Deccan stone-temple style does Nakticha Deul represent?',
+      prompt:
+          'Which mortarless Deccan stone-temple style does Nakticha Deul represent?',
       expectedAnswer: 'Hemadpanti',
       hint: 'Also seen at Sinnar and Zodga.',
     ),
@@ -1298,11 +1479,14 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Maratha Stone Temple Complex & River Ghats',
-    historicalSignificance: 'Monumental 18th-century temple complex at the sangam of the Godavari and Pravara rivers.',
-    description: 'ASI-protected Maratha-era Siddheshwar Mahadev, Devi, and Vishnu temple complex at the Godavari-Pravara confluence in Toka.',
+    historicalSignificance:
+        'Monumental 18th-century temple complex at the sangam of the Godavari and Pravara rivers.',
+    description:
+        'ASI-protected Maratha-era Siddheshwar Mahadev, Devi, and Vishnu temple complex at the Godavari-Pravara confluence in Toka.',
     quiz: RegionalQuizSeed(
       title: 'Confluence at Toka',
-      prompt: 'Toka\'s temple complex stands at the confluence of the Godavari with which tributary river?',
+      prompt:
+          'Toka\'s temple complex stands at the confluence of the Godavari with which tributary river?',
       options: ['Pravara', 'Bhima', 'Mula-Mutha', 'Purna'],
       expectedAnswer: 'Pravara',
       hint: 'Originates near Bhandardara.',
@@ -1328,18 +1512,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Fortified Stone Town Gateways',
-    historicalSignificance: 'Five historic stone gateways guarding the fortified settlement of Tisgaon.',
-    description: 'ASI centrally protected group of five historic stone gateways at Tisgaon in Pathardi taluka, Ahilyanagar.',
+    historicalSignificance:
+        'Five historic stone gateways guarding the fortified settlement of Tisgaon.',
+    description:
+        'ASI centrally protected group of five historic stone gateways at Tisgaon in Pathardi taluka, Ahilyanagar.',
     quiz: RegionalQuizSeed(
       title: 'Count of Tisgaon Gates',
-      prompt: 'How many protected historic stone gates stand at Tisgaon in Pathardi taluka?',
+      prompt:
+          'How many protected historic stone gates stand at Tisgaon in Pathardi taluka?',
       options: ['5', '3', '7', '12'],
       expectedAnswer: '5',
       hint: 'In the monument\'s official name.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Taluka of Tisgaon',
-      prompt: 'In which taluka of Ahilyanagar district are the Five Stone Gates of Tisgaon located?',
+      prompt:
+          'In which taluka of Ahilyanagar district are the Five Stone Gates of Tisgaon located?',
       expectedAnswer: 'Pathardi',
       hint: 'Eastern taluka of Ahilyanagar.',
     ),
@@ -1358,12 +1546,20 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Regional Stone Shiva Temple',
-    historicalSignificance: 'ASI-protected ancient Shiva shrine in Parner preserving medieval stone architecture.',
-    description: 'Centrally protected medieval Shiva temple in Parner, Ahilyanagar district.',
+    historicalSignificance:
+        'ASI-protected ancient Shiva shrine in Parner preserving medieval stone architecture.',
+    description:
+        'Centrally protected medieval Shiva temple in Parner, Ahilyanagar district.',
     quiz: RegionalQuizSeed(
       title: 'Protection of Parner Shiva Temple',
-      prompt: 'Which organization maintains the protected Shiva Temple at Parner?',
-      options: ['Archaeological Survey of India', 'UNESCO', 'ISRO', 'Forest Survey'],
+      prompt:
+          'Which organization maintains the protected Shiva Temple at Parner?',
+      options: [
+        'Archaeological Survey of India',
+        'UNESCO',
+        'ISRO',
+        'Forest Survey',
+      ],
       expectedAnswer: 'Archaeological Survey of India',
       hint: 'India\'s national archaeological agency.',
     ),
@@ -1388,11 +1584,14 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Ornate Yadava-Bhumija Stone Temple',
-    historicalSignificance: 'Exquisitely sculpted Yadava-era Shiva temple inside Pedgaon (Bahadurgad) fort on the Bhima River.',
-    description: 'ASI-protected 12th-13th century Baleshwar Temple inside Pedgaon fort on the northern bank of the Bhima River.',
+    historicalSignificance:
+        'Exquisitely sculpted Yadava-era Shiva temple inside Pedgaon (Bahadurgad) fort on the Bhima River.',
+    description:
+        'ASI-protected 12th-13th century Baleshwar Temple inside Pedgaon fort on the northern bank of the Bhima River.',
     quiz: RegionalQuizSeed(
       title: 'River Beside Pedgaon',
-      prompt: 'Baleshwar Temple at Pedgaon stands on the northern bank of which major Maharashtra river?',
+      prompt:
+          'Baleshwar Temple at Pedgaon stands on the northern bank of which major Maharashtra river?',
       options: ['Bhima', 'Godavari', 'Tapi', 'Wardha'],
       expectedAnswer: 'Bhima',
       hint: 'Flows past Pandharpur.',
@@ -1420,11 +1619,14 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Excavated Chalcolithic Mound & Earthen Gadhi',
-    historicalSignificance: 'Key Chalcolithic-to-Satavahana archaeological type-site excavated on the Girna River.',
-    description: 'ASI-protected ancient archaeological mound and Pawar\'s Gadhi at Bahal on the Girna River in Chalisgaon taluka.',
+    historicalSignificance:
+        'Key Chalcolithic-to-Satavahana archaeological type-site excavated on the Girna River.',
+    description:
+        'ASI-protected ancient archaeological mound and Pawar\'s Gadhi at Bahal on the Girna River in Chalisgaon taluka.',
     quiz: RegionalQuizSeed(
       title: 'River at Bahal',
-      prompt: 'On the banks of which river was the ancient Chalcolithic mound at Bahal excavated?',
+      prompt:
+          'On the banks of which river was the ancient Chalcolithic mound at Bahal excavated?',
       options: ['Girna', 'Narmada', 'Ganga', 'Yamuna'],
       expectedAnswer: 'Girna',
       hint: 'A major tributary of the Tapi in Jalgaon.',
@@ -1450,18 +1652,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Hemadpanti Stone Temple',
-    historicalSignificance: 'Associated with the 13th-century yogi-saint Changdev at the Tapi-Purna river confluence.',
-    description: 'ASI-protected medieval stone temple of Changdev at the confluence of the Tapi and Purna rivers in Muktainagar taluka.',
+    historicalSignificance:
+        'Associated with the 13th-century yogi-saint Changdev at the Tapi-Purna river confluence.',
+    description:
+        'ASI-protected medieval stone temple of Changdev at the confluence of the Tapi and Purna rivers in Muktainagar taluka.',
     quiz: RegionalQuizSeed(
       title: 'Confluence at Changdev',
-      prompt: 'The Temple of Changdev stands at the confluence of the Tapi with which river?',
+      prompt:
+          'The Temple of Changdev stands at the confluence of the Tapi with which river?',
       options: ['Purna', 'Godavari', 'Krishna', 'Koyna'],
       expectedAnswer: 'Purna',
       hint: 'Flows from Vidarbha into Jalgaon.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Taluka of Changdev',
-      prompt: 'In which taluka of Jalgaon district is Changdev village located?',
+      prompt:
+          'In which taluka of Jalgaon district is Changdev village located?',
       expectedAnswer: 'Muktainagar',
       hint: 'Named after Saint Muktabai.',
     ),
@@ -1480,18 +1686,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Hemadpanti Stone Temple',
-    historicalSignificance: 'ASI-protected twin-shrine medieval temple in Pachora taluka.',
-    description: 'ASI centrally protected medieval Temple of Devi and Sambha at Dighi in Pachora taluka, Jalgaon district.',
+    historicalSignificance:
+        'ASI-protected twin-shrine medieval temple in Pachora taluka.',
+    description:
+        'ASI centrally protected medieval Temple of Devi and Sambha at Dighi in Pachora taluka, Jalgaon district.',
     quiz: RegionalQuizSeed(
       title: 'Taluka of Dighi',
-      prompt: 'In which taluka of Jalgaon district is the Temple of Devi and Sambha at Dighi located?',
+      prompt:
+          'In which taluka of Jalgaon district is the Temple of Devi and Sambha at Dighi located?',
       options: ['Pachora', 'Muktainagar', 'Raver', 'Amalner'],
       expectedAnswer: 'Pachora',
       hint: 'Central-southern taluka of Jalgaon.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'District of Dighi',
-      prompt: 'In which Maharashtra district is Dighi\'s ASI-protected temple situated?',
+      prompt:
+          'In which Maharashtra district is Dighi\'s ASI-protected temple situated?',
       expectedAnswer: 'Jalgaon',
       hint: 'Home to Bahal and Patnadevi.',
     ),
@@ -1510,11 +1720,14 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Yadava-Period Stone Temple',
-    historicalSignificance: 'Part of the Patan (Patnadevi) Yadava-era monument group in the Gautala foothills.',
-    description: 'ASI-protected medieval Shiva (Maheswara) temple at Patan (Patnadevi) in Chalisgaon taluka, Jalgaon.',
+    historicalSignificance:
+        'Part of the Patan (Patnadevi) Yadava-era monument group in the Gautala foothills.',
+    description:
+        'ASI-protected medieval Shiva (Maheswara) temple at Patan (Patnadevi) in Chalisgaon taluka, Jalgaon.',
     quiz: RegionalQuizSeed(
       title: 'Sanctuary Near Patan',
-      prompt: 'The Patan (Patnadevi) monument cluster lies in the foothills of which wildlife sanctuary?',
+      prompt:
+          'The Patan (Patnadevi) monument cluster lies in the foothills of which wildlife sanctuary?',
       options: ['Gautala Autramghat', 'Tadoba', 'Melghat', 'Bhimashankar'],
       expectedAnswer: 'Gautala Autramghat',
       hint: 'Straddles Jalgaon and Chhatrapati Sambhajinagar.',
@@ -1540,11 +1753,14 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Hemadpanti Stone Temple & Inscription',
-    historicalSignificance: 'Famous 1207 CE stone inscription recording the lineage of astronomer Bhaskaracharya.',
-    description: 'ASI-protected Chandika Devi Temple at Patnadevi, renowned for its 1207 CE inscription honoring mathematician Bhaskaracharya.',
+    historicalSignificance:
+        'Famous 1207 CE stone inscription recording the lineage of astronomer Bhaskaracharya.',
+    description:
+        'ASI-protected Chandika Devi Temple at Patnadevi, renowned for its 1207 CE inscription honoring mathematician Bhaskaracharya.',
     quiz: RegionalQuizSeed(
       title: 'Astronomer Honored at Patan',
-      prompt: 'The 1207 CE inscription at Chandika Devi Temple in Patan records a matha founded in honor of which mathematician?',
+      prompt:
+          'The 1207 CE inscription at Chandika Devi Temple in Patan records a matha founded in honor of which mathematician?',
       options: ['Bhaskaracharya', 'Aryabhata', 'Ramanujan', 'Brahmagupta'],
       expectedAnswer: 'Bhaskaracharya',
       hint: 'Author of Lilavati and Siddhanta Shiromani.',
@@ -1570,18 +1786,22 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Medieval Stone Shrine',
-    historicalSignificance: 'ASI-protected medieval shrine within the Patan (Patnadevi) heritage complex.',
-    description: 'ASI centrally protected ancient Nag-Arjun Temple in the Patan monument cluster, Chalisgaon taluka.',
+    historicalSignificance:
+        'ASI-protected medieval shrine within the Patan (Patnadevi) heritage complex.',
+    description:
+        'ASI centrally protected ancient Nag-Arjun Temple in the Patan monument cluster, Chalisgaon taluka.',
     quiz: RegionalQuizSeed(
       title: 'Monument Cluster of Nag-Arjun',
-      prompt: 'Nag-Arjun Temple belongs to which ASI-protected monument cluster in Chalisgaon taluka?',
+      prompt:
+          'Nag-Arjun Temple belongs to which ASI-protected monument cluster in Chalisgaon taluka?',
       options: ['Patan (Patnadevi)', 'Balsane', 'Sinnar', 'Toka'],
       expectedAnswer: 'Patan (Patnadevi)',
       hint: 'In Jalgaon district.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'District of Nag-Arjun Temple',
-      prompt: 'Which district of Maharashtra hosts the Nag-Arjun Temple of Patan?',
+      prompt:
+          'Which district of Maharashtra hosts the Nag-Arjun Temple of Patan?',
       expectedAnswer: 'Jalgaon',
       hint: 'Eastern Khandesh district.',
     ),
@@ -1600,18 +1820,27 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Ornate Pillared Stone Pavilion',
-    historicalSignificance: 'Intricately carved open-pillared Yadava stone structure in the Patan monument group.',
-    description: 'ASI-protected medieval carved stone pavilion known as Shringar Chavdi in the Patan monument group, Jalgaon.',
+    historicalSignificance:
+        'Intricately carved open-pillared Yadava stone structure in the Patan monument group.',
+    description:
+        'ASI-protected medieval carved stone pavilion known as Shringar Chavdi in the Patan monument group, Jalgaon.',
     quiz: RegionalQuizSeed(
       title: 'Architecture of Shringar Chavdi',
-      prompt: 'Shringar Chavdi at Patan is best known for what architectural feature?',
-      options: ['Intricately carved stone pillars', 'Brick minarets', 'Wooden dome', 'Iron suspension bridge'],
+      prompt:
+          'Shringar Chavdi at Patan is best known for what architectural feature?',
+      options: [
+        'Intricately carved stone pillars',
+        'Brick minarets',
+        'Wooden dome',
+        'Iron suspension bridge',
+      ],
       expectedAnswer: 'Intricately carved stone pillars',
       hint: 'Typical of Yadava-era mandapas.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Era of Shringar Chavdi',
-      prompt: 'Under which medieval Deccan dynasty did the Patan monument group including Shringar Chavdi flourish?',
+      prompt:
+          'Under which medieval Deccan dynasty did the Patan monument group including Shringar Chavdi flourish?',
       expectedAnswer: 'Yadava',
       hint: 'Ruled from Devagiri.',
     ),
@@ -1630,18 +1859,27 @@ const List<RegionalSiteSeed> regionalNashikSites = [
     protectionCategory: 'ASI Centrally Protected',
     sourceReference: _asi,
     architecturalStyle: 'Hemadpanti Stone Temple',
-    historicalSignificance: 'ASI-protected medieval Shiva temple located near a local river confluence.',
-    description: 'ASI centrally protected medieval Mahadev Temple at Sangameshwar in Pachora taluka, Jalgaon district.',
+    historicalSignificance:
+        'ASI-protected medieval Shiva temple located near a local river confluence.',
+    description:
+        'ASI centrally protected medieval Mahadev Temple at Sangameshwar in Pachora taluka, Jalgaon district.',
     quiz: RegionalQuizSeed(
       title: 'Meaning of Sangameshwar',
-      prompt: 'What geographical feature does the place name "Sangameshwar" typically signify?',
-      options: ['Confluence of rivers', 'Desert oasis', 'Glacial peak', 'Coral reef'],
+      prompt:
+          'What geographical feature does the place name "Sangameshwar" typically signify?',
+      options: [
+        'Confluence of rivers',
+        'Desert oasis',
+        'Glacial peak',
+        'Coral reef',
+      ],
       expectedAnswer: 'Confluence of rivers',
       hint: '"Sangam" means meeting/confluence.',
     ),
     riddle: RegionalRiddleSeed(
       title: 'Taluka of Sangameshwar',
-      prompt: 'In which taluka of Jalgaon district is this ASI-protected Mahadev Temple located?',
+      prompt:
+          'In which taluka of Jalgaon district is this ASI-protected Mahadev Temple located?',
       expectedAnswer: 'Pachora',
       hint: 'Same taluka as Dighi.',
     ),

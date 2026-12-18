@@ -430,10 +430,8 @@ class HeritageSeeder {
     ),
   ];
 
-  static String _normalizeName(String value) => value
-      .toLowerCase()
-      .replaceAll(RegExp(r'[^a-z0-9]+'), ' ')
-      .trim();
+  static String _normalizeName(String value) =>
+      value.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), ' ').trim();
 
   /// Inserts any missing initial and regional heritage sites keyed by unique
   /// `slug`, normalized name, and close-proximity alias check.
@@ -444,8 +442,9 @@ class HeritageSeeder {
 
     final existingSites = await HeritageSite.db.find(session);
     final existingSlugs = existingSites.map((s) => s.slug).toSet();
-    final existingNames =
-        existingSites.map((s) => _normalizeName(s.name)).toSet();
+    final existingNames = existingSites
+        .map((s) => _normalizeName(s.name))
+        .toSet();
 
     final allTemplates = <HeritageSite>[
       ..._initialSites,

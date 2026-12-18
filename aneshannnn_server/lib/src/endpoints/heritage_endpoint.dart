@@ -15,6 +15,7 @@ class HeritageEndpoint extends Endpoint {
   static const _commons = WikimediaCommonsService();
   static const _mapillary = MapillaryService();
   static const _cacheTtl = Duration(days: 7);
+
   /// Finds active heritage sites within [radiusMeters] using indexed bbox query.
   Future<List<NearbyHeritageSite>> findNearby(
     Session session, {
@@ -160,8 +161,7 @@ class HeritageEndpoint extends Endpoint {
       deduped.add(s);
     }
 
-    final listSlice =
-        deduped.skip(clampedOffset).take(clampedLimit).toList();
+    final listSlice = deduped.skip(clampedOffset).take(clampedLimit).toList();
 
     if (zoom >= 5.5 || trimmedQuery.isNotEmpty || deduped.length <= 80) {
       return GlobalHeritageResult(
@@ -175,8 +175,8 @@ class HeritageEndpoint extends Endpoint {
     final cellDeg = zoom <= 2.2
         ? 18.0
         : zoom <= 3.8
-            ? 9.0
-            : 4.0;
+        ? 9.0
+        : 4.0;
     final buckets = <String, List<HeritageSite>>{};
     for (final s in filtered) {
       final latBin = (s.latitude / cellDeg).floor();

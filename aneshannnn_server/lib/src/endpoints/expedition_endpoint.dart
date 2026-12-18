@@ -21,7 +21,8 @@ class ExpeditionEndpoint extends Endpoint {
   static final _random = Random.secure();
   // Ephemeral in-memory last ping timestamp per (expeditionId, userProfileId)
   // for single-node stale/duplicate suppression without persisting GPS history.
-  static final Map<String, ({DateTime at, double lat, double lon})> _lastPings = {};
+  static final Map<String, ({DateTime at, double lat, double lon})> _lastPings =
+      {};
   static final Map<int, Map<int, String>> _onlineMembers = {};
   static const _minLocationInterval = Duration(seconds: 2);
   static const _minMoveMeters = 1.5;
@@ -173,7 +174,9 @@ class ExpeditionEndpoint extends Endpoint {
         transaction: transaction,
       );
       if (existingMember != null && existingMember.isActive) {
-        throw StateError('You are already an active member of this expedition.');
+        throw StateError(
+          'You are already an active member of this expedition.',
+        );
       }
 
       final activeCount = await ExpeditionMember.db.count(
@@ -287,7 +290,9 @@ class ExpeditionEndpoint extends Endpoint {
       activeOnly: true,
     );
     if (!isMember) {
-      throw StateError('Only active expedition members can suggest destinations.');
+      throw StateError(
+        'Only active expedition members can suggest destinations.',
+      );
     }
     final expedition = await Expedition.db.findById(session, expeditionId);
     if (expedition == null || expedition.status != ExpeditionStatus.lobby) {
@@ -448,7 +453,9 @@ class ExpeditionEndpoint extends Endpoint {
       where: (t) => t.id.inSet(uniqueIds.toSet()) & t.isActive.equals(true),
     );
     if (activeSites.length != uniqueIds.length) {
-      throw StateError('One or more selected heritage sites are invalid or inactive.');
+      throw StateError(
+        'One or more selected heritage sites are invalid or inactive.',
+      );
     }
 
     final now = DateTime.now().toUtc();
@@ -590,7 +597,9 @@ class ExpeditionEndpoint extends Endpoint {
       where: (t) => t.id.equals(firstSiteId) & t.isActive.equals(true),
     );
     if (activeSite == null) {
-      throw StateError('Expedition requires at least one active heritage destination.');
+      throw StateError(
+        'Expedition requires at least one active heritage destination.',
+      );
     }
 
     session.log(
@@ -665,7 +674,10 @@ class ExpeditionEndpoint extends Endpoint {
         ? selectedDests.map((d) => d.heritageSiteId).toList()
         : [expedition.heritageSiteId];
 
-    var destIndex = state.currentDestinationIndex.clamp(0, destSiteIds.length - 1);
+    var destIndex = state.currentDestinationIndex.clamp(
+      0,
+      destSiteIds.length - 1,
+    );
     var siteId = destSiteIds[destIndex];
     var nextStage = targetStage ?? _nextStageFor(state.stage);
     var nextChallengeIndex = state.currentChallengeIndex;
@@ -683,7 +695,9 @@ class ExpeditionEndpoint extends Endpoint {
         nextStageDataJson = jsonEncode({
           'roundNumber': nextChallengeIndex + 1,
           'totalQuestions': siteChallenges.length,
-          'roundExpiresAt': now.add(const Duration(seconds: 30)).toIso8601String(),
+          'roundExpiresAt': now
+              .add(const Duration(seconds: 30))
+              .toIso8601String(),
           'answeredProfileIds': <int>[],
           'revealed': false,
         });
@@ -703,7 +717,9 @@ class ExpeditionEndpoint extends Endpoint {
         nextStageDataJson = jsonEncode({
           'roundNumber': 1,
           'totalQuestions': siteChallenges.length,
-          'roundExpiresAt': now.add(const Duration(seconds: 30)).toIso8601String(),
+          'roundExpiresAt': now
+              .add(const Duration(seconds: 30))
+              .toIso8601String(),
           'answeredProfileIds': <int>[],
           'revealed': false,
         });
@@ -817,7 +833,9 @@ class ExpeditionEndpoint extends Endpoint {
     final now = DateTime.now().toUtc();
     final expected = challenge.expectedAnswer?.trim().toLowerCase();
     final isCorrect =
-        expected != null && expected.isNotEmpty && trimmed.toLowerCase() == expected;
+        expected != null &&
+        expected.isNotEmpty &&
+        trimmed.toLowerCase() == expected;
     var awardedXp = 0;
 
     final submission = await session.db.transaction((transaction) async {
@@ -860,12 +878,13 @@ class ExpeditionEndpoint extends Endpoint {
           userProfileId: profile.id!,
           expeditionId: expeditionId,
           answerText: trimmed,
-          verificationStatus:
-              isCorrect ? SubmissionStatus.approved : SubmissionStatus.rejected,
+          verificationStatus: isCorrect
+              ? SubmissionStatus.approved
+              : SubmissionStatus.rejected,
           verificationNotes: isCorrect
               ? (alreadyApproved == null
-                  ? 'Correct! +${challenge.xpReward} XP'
-                  : 'Correct! (Already completed previously; no duplicate XP)')
+                    ? 'Correct! +${challenge.xpReward} XP'
+                    : 'Correct! (Already completed previously; no duplicate XP)')
               : 'Incorrect answer.',
           explanation: challenge.explanation,
           sourceAttribution: challenge.sourceAttribution,
@@ -930,14 +949,16 @@ class ExpeditionEndpoint extends Endpoint {
         );
       }
     } catch (_) {}
-    final answered = (stageMap['answeredProfileIds'] as List?)
+    final answered =
+        (stageMap['answeredProfileIds'] as List?)
             ?.map((e) => (e as num).toInt())
             .toSet() ??
         <int>{};
     answered.add(profile.id!);
     stageMap['answeredProfileIds'] = answered.toList();
 
-    final onlineIds = _onlineMembers[expeditionId]?.keys.toSet() ?? {profile.id!};
+    final onlineIds =
+        _onlineMembers[expeditionId]?.keys.toSet() ?? {profile.id!};
     if (onlineIds.every(answered.contains)) {
       stageMap['revealed'] = true;
       stageMap['correctAnswer'] = challenge.expectedAnswer;
@@ -1006,7 +1027,8 @@ class ExpeditionEndpoint extends Endpoint {
       throw StateError('Target heritage site not found.');
     }
 
-    final distanceKm = haversineDistanceMeters(
+    final distanceKm =
+        haversineDistanceMeters(
           latitude,
           longitude,
           site.latitude,
@@ -1108,7 +1130,8 @@ class ExpeditionEndpoint extends Endpoint {
         );
       }
     } catch (_) {}
-    final submitted = (stageMap['submittedProfileIds'] as List?)
+    final submitted =
+        (stageMap['submittedProfileIds'] as List?)
             ?.map((e) => (e as num).toInt())
             .toSet() ??
         <int>{};
@@ -1152,7 +1175,8 @@ class ExpeditionEndpoint extends Endpoint {
       session,
       where: (t) => t.expeditionId.equals(expeditionId),
     );
-    final revealed = state != null &&
+    final revealed =
+        state != null &&
         (state.stage == ExpeditionStage.siteResults ||
             state.stage == ExpeditionStage.nextSite ||
             state.stage == ExpeditionStage.completed);
@@ -1175,16 +1199,16 @@ class ExpeditionEndpoint extends Endpoint {
   }
 
   ExpeditionStage _nextStageFor(ExpeditionStage current) => switch (current) {
-        ExpeditionStage.lobby => ExpeditionStage.heritageIntro,
-        ExpeditionStage.heritageIntro => ExpeditionStage.heritageVideo,
-        ExpeditionStage.heritageVideo => ExpeditionStage.historicalDiscovery,
-        ExpeditionStage.historicalDiscovery => ExpeditionStage.teamQuiz,
-        ExpeditionStage.teamQuiz => ExpeditionStage.geoguessr,
-        ExpeditionStage.geoguessr => ExpeditionStage.siteResults,
-        ExpeditionStage.siteResults => ExpeditionStage.nextSite,
-        ExpeditionStage.nextSite => ExpeditionStage.heritageIntro,
-        ExpeditionStage.completed => ExpeditionStage.completed,
-      };
+    ExpeditionStage.lobby => ExpeditionStage.heritageIntro,
+    ExpeditionStage.heritageIntro => ExpeditionStage.heritageVideo,
+    ExpeditionStage.heritageVideo => ExpeditionStage.historicalDiscovery,
+    ExpeditionStage.historicalDiscovery => ExpeditionStage.teamQuiz,
+    ExpeditionStage.teamQuiz => ExpeditionStage.geoguessr,
+    ExpeditionStage.geoguessr => ExpeditionStage.siteResults,
+    ExpeditionStage.siteResults => ExpeditionStage.nextSite,
+    ExpeditionStage.nextSite => ExpeditionStage.heritageIntro,
+    ExpeditionStage.completed => ExpeditionStage.completed,
+  };
 
   Future<List<Challenge>> _loadSiteQuizChallenges(
     Session session,
@@ -1196,7 +1220,8 @@ class ExpeditionEndpoint extends Endpoint {
       where: (t) =>
           t.heritageSiteId.equals(targetSiteId) &
           t.isActive.equals(true) &
-          (t.type.equals(ChallengeType.quiz) | t.type.equals(ChallengeType.riddle)),
+          (t.type.equals(ChallengeType.quiz) |
+              t.type.equals(ChallengeType.riddle)),
       orderBy: (t) => t.orderIndex,
     );
 
@@ -1270,11 +1295,11 @@ class ExpeditionEndpoint extends Endpoint {
         try {
           final gallery = await const WikimediaCommonsService()
               .findMonumentGallery(
-            session,
-            siteName: site.name,
-            city: site.city,
-            limit: 1,
-          );
+                session,
+                siteName: site.name,
+                city: site.city,
+                limit: 1,
+              );
           if (gallery.isNotEmpty) {
             final commons = gallery.first;
             imageUrl = commons.thumbnailUrl;
@@ -1491,7 +1516,12 @@ class ExpeditionEndpoint extends Endpoint {
     required bool isPresent,
   }) async {
     final profile = await requireUserProfile(session);
-    final isMember = await _isMember(session, expeditionId, profile.id!, activeOnly: true);
+    final isMember = await _isMember(
+      session,
+      expeditionId,
+      profile.id!,
+      activeOnly: true,
+    );
     if (!isMember) {
       throw StateError('You are not an active member of this expedition.');
     }
@@ -1519,7 +1549,9 @@ class ExpeditionEndpoint extends Endpoint {
   }) async {
     validateCoordinates(latitude, longitude);
     if (accuracyMeters != null &&
-        (accuracyMeters.isNaN || accuracyMeters < 0 || accuracyMeters > 200.0)) {
+        (accuracyMeters.isNaN ||
+            accuracyMeters < 0 ||
+            accuracyMeters > 200.0)) {
       throw ArgumentError(
         'Location accuracy must be between 0 and 200 meters.',
       );
@@ -1584,8 +1616,7 @@ class ExpeditionEndpoint extends Endpoint {
   ) async* {
     final profile = await requireUserProfile(session);
     final expedition = await Expedition.db.findById(session, expeditionId);
-    if (expedition == null ||
-        expedition.status == ExpeditionStatus.cancelled) {
+    if (expedition == null || expedition.status == ExpeditionStatus.cancelled) {
       throw StateError('Expedition is unavailable.');
     }
     final isMember = await _isMember(
@@ -1595,7 +1626,9 @@ class ExpeditionEndpoint extends Endpoint {
       activeOnly: true,
     );
     if (!isMember) {
-      throw StateError('You are not authorized to subscribe to this expedition.');
+      throw StateError(
+        'You are not authorized to subscribe to this expedition.',
+      );
     }
 
     final channel = expeditionChannelName(expeditionId);
@@ -1685,10 +1718,10 @@ class ExpeditionEndpoint extends Endpoint {
       session,
       where: (t) => activeOnly
           ? t.expeditionId.equals(expeditionId) &
-              t.userProfileId.equals(userProfileId) &
-              t.isActive.equals(true)
+                t.userProfileId.equals(userProfileId) &
+                t.isActive.equals(true)
           : t.expeditionId.equals(expeditionId) &
-              t.userProfileId.equals(userProfileId),
+                t.userProfileId.equals(userProfileId),
     );
     return member != null;
   }

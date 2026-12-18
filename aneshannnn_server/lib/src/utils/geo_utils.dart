@@ -18,7 +18,11 @@ class GeoBoundingBox {
 /// Validates WGS84 latitude and longitude bounds.
 void validateCoordinates(double latitude, double longitude) {
   if (!latitude.isFinite || latitude < -90.0 || latitude > 90.0) {
-    throw ArgumentError.value(latitude, 'latitude', 'Must be between -90 and 90.');
+    throw ArgumentError.value(
+      latitude,
+      'latitude',
+      'Must be between -90 and 90.',
+    );
   }
   if (!longitude.isFinite || longitude < -180.0 || longitude > 180.0) {
     throw ArgumentError.value(
@@ -60,7 +64,10 @@ double haversineDistanceMeters(
 
   final a =
       math.sin(dLat / 2) * math.sin(dLat / 2) +
-      math.cos(rLat1) * math.cos(rLat2) * math.sin(dLon / 2) * math.sin(dLon / 2);
+      math.cos(rLat1) *
+          math.cos(rLat2) *
+          math.sin(dLon / 2) *
+          math.sin(dLon / 2);
   final c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
   return earthRadiusMeters * c;
 }

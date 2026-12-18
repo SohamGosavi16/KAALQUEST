@@ -45,186 +45,201 @@ void main() {
       );
     }
 
-    test('ephemeral live location enforces active status, auth, and accuracy', () async {
-      final host = await createAuthedSession();
-      final member = await createAuthedSession();
-      final outsider = await createAuthedSession();
+    test(
+      'ephemeral live location enforces active status, auth, and accuracy',
+      () async {
+        final host = await createAuthedSession();
+        final member = await createAuthedSession();
+        final outsider = await createAuthedSession();
 
-      await endpoints.player.initializeProfile(
-        host,
-        username: 'mp_host',
-        displayName: 'MP Host',
-        preferredLanguage: 'en',
-      );
-      await endpoints.player.initializeProfile(
-        member,
-        username: 'mp_member',
-        displayName: 'MP Member',
-        preferredLanguage: 'en',
-      );
-      await endpoints.player.initializeProfile(
-        outsider,
-        username: 'mp_outsider',
-        displayName: 'MP Outsider',
-        preferredLanguage: 'en',
-      );
-
-      final site = await seedSite('mp-loc-site');
-      final created = await endpoints.expedition.createExpedition(
-        host,
-        heritageSiteId: site.id!,
-        title: 'Live Loc Walk',
-        maxMembers: 6,
-        isPublic: false,
-      );
-      final expId = created.expedition.id!;
-
-      await endpoints.expedition.joinExpedition(member, created.expedition.roomCode);
-
-      // Rejected while still in lobby status.
-      await expectLater(
-        () => endpoints.expedition.updateLocation(
+        await endpoints.player.initializeProfile(
           host,
-          expeditionId: expId,
-          latitude: 28.5245,
-          longitude: 77.1855,
-          accuracyMeters: 15.0,
-        ),
-        throwsA(isA<StateError>()),
-      );
-
-      await endpoints.expedition.startExpedition(host, expId);
-
-      // Unauthorized outsider rejected.
-      await expectLater(
-        () => endpoints.expedition.updateLocation(
+          username: 'mp_host',
+          displayName: 'MP Host',
+          preferredLanguage: 'en',
+        );
+        await endpoints.player.initializeProfile(
+          member,
+          username: 'mp_member',
+          displayName: 'MP Member',
+          preferredLanguage: 'en',
+        );
+        await endpoints.player.initializeProfile(
           outsider,
+          username: 'mp_outsider',
+          displayName: 'MP Outsider',
+          preferredLanguage: 'en',
+        );
+
+        final site = await seedSite('mp-loc-site');
+        final created = await endpoints.expedition.createExpedition(
+          host,
+          heritageSiteId: site.id!,
+          title: 'Live Loc Walk',
+          maxMembers: 6,
+          isPublic: false,
+        );
+        final expId = created.expedition.id!;
+
+        await endpoints.expedition.joinExpedition(
+          member,
+          created.expedition.roomCode,
+        );
+
+        // Rejected while still in lobby status.
+        await expectLater(
+          () => endpoints.expedition.updateLocation(
+            host,
+            expeditionId: expId,
+            latitude: 28.5245,
+            longitude: 77.1855,
+            accuracyMeters: 15.0,
+          ),
+          throwsA(isA<StateError>()),
+        );
+
+        await endpoints.expedition.startExpedition(host, expId);
+
+        // Unauthorized outsider rejected.
+        await expectLater(
+          () => endpoints.expedition.updateLocation(
+            outsider,
+            expeditionId: expId,
+            latitude: 28.5245,
+            longitude: 77.1855,
+            accuracyMeters: 10.0,
+          ),
+          throwsA(isA<StateError>()),
+        );
+
+        // Invalid coordinates rejected.
+        await expectLater(
+          () => endpoints.expedition.updateLocation(
+            host,
+            expeditionId: expId,
+            latitude: 95.0,
+            longitude: 77.1855,
+          ),
+          throwsA(isA<ArgumentError>()),
+        );
+
+        // Excessive GPS inaccuracy rejected (> 200m).
+        await expectLater(
+          () => endpoints.expedition.updateLocation(
+            host,
+            expeditionId: expId,
+            latitude: 28.5245,
+            longitude: 77.1855,
+            accuracyMeters: 350.0,
+          ),
+          throwsA(isA<ArgumentError>()),
+        );
+
+        // Valid active member updates succeed.
+        await endpoints.expedition.updateLocation(
+          host,
           expeditionId: expId,
           latitude: 28.5245,
           longitude: 77.1855,
-          accuracyMeters: 10.0,
-        ),
-        throwsA(isA<StateError>()),
-      );
-
-      // Invalid coordinates rejected.
-      await expectLater(
-        () => endpoints.expedition.updateLocation(
-          host,
-          expeditionId: expId,
-          latitude: 95.0,
-          longitude: 77.1855,
-        ),
-        throwsA(isA<ArgumentError>()),
-      );
-
-      // Excessive GPS inaccuracy rejected (> 200m).
-      await expectLater(
-        () => endpoints.expedition.updateLocation(
-          host,
-          expeditionId: expId,
-          latitude: 28.5245,
-          longitude: 77.1855,
-          accuracyMeters: 350.0,
-        ),
-        throwsA(isA<ArgumentError>()),
-      );
-
-      // Valid active member updates succeed.
-      await endpoints.expedition.updateLocation(
-        host,
-        expeditionId: expId,
-        latitude: 28.5245,
-        longitude: 77.1855,
-        accuracyMeters: 12.0,
-      );
-      await endpoints.expedition.updateLocation(
-        member,
-        expeditionId: expId,
-        latitude: 28.5248,
-        longitude: 77.1857,
-        accuracyMeters: 18.0,
-      );
-
-      // Completing expedition blocks further location pings.
-      await endpoints.expedition.endExpedition(host, expId);
-      await expectLater(
-        () => endpoints.expedition.updateLocation(
+          accuracyMeters: 12.0,
+        );
+        await endpoints.expedition.updateLocation(
           member,
           expeditionId: expId,
-          latitude: 28.5249,
-          longitude: 77.1858,
-          accuracyMeters: 10.0,
-        ),
-        throwsA(isA<StateError>()),
-      );
-    });
+          latitude: 28.5248,
+          longitude: 77.1857,
+          accuracyMeters: 18.0,
+        );
 
-    test('multiplayer challenge completion updates leaderboard without duplicates', () async {
-      final host = await createAuthedSession();
-      final member = await createAuthedSession();
+        // Completing expedition blocks further location pings.
+        await endpoints.expedition.endExpedition(host, expId);
+        await expectLater(
+          () => endpoints.expedition.updateLocation(
+            member,
+            expeditionId: expId,
+            latitude: 28.5249,
+            longitude: 77.1858,
+            accuracyMeters: 10.0,
+          ),
+          throwsA(isA<StateError>()),
+        );
+      },
+    );
 
-      await endpoints.player.initializeProfile(
-        host,
-        username: 'lb_host',
-        displayName: 'LB Host',
-        preferredLanguage: 'en',
-      );
-      final memberProfile = await endpoints.player.initializeProfile(
-        member,
-        username: 'lb_member',
-        displayName: 'LB Member',
-        preferredLanguage: 'en',
-      );
+    test(
+      'multiplayer challenge completion updates leaderboard without duplicates',
+      () async {
+        final host = await createAuthedSession();
+        final member = await createAuthedSession();
 
-      final site = await seedSite('mp-lb-site');
-      final session = sessionBuilder.build();
-      final challenge = await Challenge.db.insertRow(
-        session,
-        Challenge(
+        await endpoints.player.initializeProfile(
+          host,
+          username: 'lb_host',
+          displayName: 'LB Host',
+          preferredLanguage: 'en',
+        );
+        final memberProfile = await endpoints.player.initializeProfile(
+          member,
+          username: 'lb_member',
+          displayName: 'LB Member',
+          preferredLanguage: 'en',
+        );
+
+        final site = await seedSite('mp-lb-site');
+        final session = sessionBuilder.build();
+        final challenge = await Challenge.db.insertRow(
+          session,
+          Challenge(
+            heritageSiteId: site.id!,
+            title: 'Arch Riddle',
+            prompt: 'Which dynasty?',
+            type: ChallengeType.riddle,
+            xpReward: 120,
+            expectedAnswer: 'Slave',
+          ),
+        );
+
+        final created = await endpoints.expedition.createExpedition(
+          host,
           heritageSiteId: site.id!,
-          title: 'Arch Riddle',
-          prompt: 'Which dynasty?',
-          type: ChallengeType.riddle,
-          xpReward: 120,
-          expectedAnswer: 'Slave',
-        ),
-      );
+          title: 'Leaderboard Run',
+          maxMembers: 4,
+          isPublic: false,
+        );
+        final expId = created.expedition.id!;
+        await endpoints.expedition.joinExpedition(
+          member,
+          created.expedition.roomCode,
+        );
+        await endpoints.expedition.startExpedition(host, expId);
 
-      final created = await endpoints.expedition.createExpedition(
-        host,
-        heritageSiteId: site.id!,
-        title: 'Leaderboard Run',
-        maxMembers: 4,
-        isPublic: false,
-      );
-      final expId = created.expedition.id!;
-      await endpoints.expedition.joinExpedition(member, created.expedition.roomCode);
-      await endpoints.expedition.startExpedition(host, expId);
+        // Member completes challenge -> leaderboard puts member first with 120 XP.
+        final first = await endpoints.challenge.submitAnswer(
+          member,
+          challengeId: challenge.id!,
+          answerText: 'slave',
+          expeditionId: expId,
+        );
+        expect(first.xpAwarded, 120);
 
-      // Member completes challenge -> leaderboard puts member first with 120 XP.
-      final first = await endpoints.challenge.submitAnswer(
-        member,
-        challengeId: challenge.id!,
-        answerText: 'slave',
-        expeditionId: expId,
-      );
-      expect(first.xpAwarded, 120);
+        // Duplicate attempt inside same expedition awards 0 XP.
+        final second = await endpoints.challenge.submitAnswer(
+          member,
+          challengeId: challenge.id!,
+          answerText: 'Slave',
+          expeditionId: expId,
+        );
+        expect(second.xpAwarded, 0);
 
-      // Duplicate attempt inside same expedition awards 0 XP.
-      final second = await endpoints.challenge.submitAnswer(
-        member,
-        challengeId: challenge.id!,
-        answerText: 'Slave',
-        expeditionId: expId,
-      );
-      expect(second.xpAwarded, 0);
-
-      final details = await endpoints.expedition.getExpeditionDetails(host, expId);
-      expect(details.members.length, 2);
-      expect(details.members.first.userProfileId, memberProfile.id);
-      expect(details.members.first.score, 120);
-      expect(details.members[1].score, 0);
-    });
+        final details = await endpoints.expedition.getExpeditionDetails(
+          host,
+          expId,
+        );
+        expect(details.members.length, 2);
+        expect(details.members.first.userProfileId, memberProfile.id);
+        expect(details.members.first.score, 120);
+        expect(details.members[1].score, 0);
+      },
+    );
   });
 }

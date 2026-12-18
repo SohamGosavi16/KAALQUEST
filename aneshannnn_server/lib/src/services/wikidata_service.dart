@@ -33,7 +33,8 @@ class WikidataService {
     final cleanId = wikidataId.trim().toUpperCase();
     if (!RegExp(r'^Q\d+$').hasMatch(cleanId)) return null;
 
-    final sparql = '''
+    final sparql =
+        '''
 SELECT ?inception ?architectLabel ?patronLabel ?heritageLabel ?eraLabel WHERE {
   OPTIONAL { wd:$cleanId wdt:P571 ?inception. }
   OPTIONAL { wd:$cleanId wdt:P84 ?architect. }
@@ -54,7 +55,10 @@ LIMIT 5
     try {
       final req = await http.getUrl(uri);
       req.headers.set(HttpHeaders.userAgentHeader, _userAgent);
-      req.headers.set(HttpHeaders.acceptHeader, 'application/sparql-results+json');
+      req.headers.set(
+        HttpHeaders.acceptHeader,
+        'application/sparql-results+json',
+      );
       final res = await req.close();
       if (res.statusCode != 200) return null;
 
@@ -90,7 +94,9 @@ LIMIT 5
     String? constructionPeriod;
     if (rawInception != null) {
       final yearMatch = RegExp(r'^(-?\d{1,4})').firstMatch(rawInception);
-      constructionPeriod = yearMatch != null ? yearMatch.group(1) : rawInception;
+      constructionPeriod = yearMatch != null
+          ? yearMatch.group(1)
+          : rawInception;
     }
 
     final architect = firstVal('architectLabel') ?? firstVal('patronLabel');

@@ -35,48 +35,51 @@ void run(List<String> args) async {
     identityProviderBuilders: [
       // Configure the email identity provider with real Gmail SMTP delivery.
       EmailIdpConfigFromPasswords(
-        sendRegistrationVerificationCode: (
-          session, {
-          required email,
-          required accountRequestId,
-          required verificationCode,
-          required transaction,
-        }) async {
-          await emailService.sendVerificationEmail(
-            session,
-            recipientEmail: email,
-            verificationCode: verificationCode,
-            kind: VerificationEmailKind.registration,
-          );
-        },
-        sendPasswordResetVerificationCode: (
-          session, {
-          required email,
-          required passwordResetRequestId,
-          required verificationCode,
-          required transaction,
-        }) async {
-          await emailService.sendVerificationEmail(
-            session,
-            recipientEmail: email,
-            verificationCode: verificationCode,
-            kind: VerificationEmailKind.passwordReset,
-          );
-        },
-        sendOtpLoginVerificationCode: (
-          session, {
-          required email,
-          required otpLoginRequestId,
-          required verificationCode,
-          required transaction,
-        }) async {
-          await emailService.sendVerificationEmail(
-            session,
-            recipientEmail: email,
-            verificationCode: verificationCode,
-            kind: VerificationEmailKind.otpLogin,
-          );
-        },
+        sendRegistrationVerificationCode:
+            (
+              session, {
+              required email,
+              required accountRequestId,
+              required verificationCode,
+              required transaction,
+            }) async {
+              await emailService.sendVerificationEmail(
+                session,
+                recipientEmail: email,
+                verificationCode: verificationCode,
+                kind: VerificationEmailKind.registration,
+              );
+            },
+        sendPasswordResetVerificationCode:
+            (
+              session, {
+              required email,
+              required passwordResetRequestId,
+              required verificationCode,
+              required transaction,
+            }) async {
+              await emailService.sendVerificationEmail(
+                session,
+                recipientEmail: email,
+                verificationCode: verificationCode,
+                kind: VerificationEmailKind.passwordReset,
+              );
+            },
+        sendOtpLoginVerificationCode:
+            (
+              session, {
+              required email,
+              required otpLoginRequestId,
+              required verificationCode,
+              required transaction,
+            }) async {
+              await emailService.sendVerificationEmail(
+                session,
+                recipientEmail: email,
+                verificationCode: verificationCode,
+                kind: VerificationEmailKind.otpLogin,
+              );
+            },
       ),
     ],
   );

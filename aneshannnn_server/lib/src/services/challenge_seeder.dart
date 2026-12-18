@@ -152,8 +152,7 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'taj-mahal-agra',
       title: 'Agra Mausoleum Check-In',
-      prompt:
-          'Check in within 300 meters of the Taj Mahal grounds in Agra.',
+      prompt: 'Check in within 300 meters of the Taj Mahal grounds in Agra.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -168,8 +167,7 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'humayuns-tomb',
       title: 'Patron of the Garden Tomb',
-      prompt:
-          "Who commissioned Humayun's Tomb in Delhi in 1569-70 CE?",
+      prompt: "Who commissioned Humayun's Tomb in Delhi in 1569-70 CE?",
       type: ChallengeType.quiz,
       difficulty: 2,
       xpReward: 60,
@@ -284,8 +282,7 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'brihadisvara-temple-thanjavur',
       title: 'Thanjavur Sanctum Check-In',
-      prompt:
-          'Check in within 200 meters of Brihadisvara Temple in Thanjavur.',
+      prompt: 'Check in within 200 meters of Brihadisvara Temple in Thanjavur.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -300,19 +297,26 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'ajanta-caves',
       title: 'Gorge of the Murals',
-      prompt: 'Which river carves the horseshoe-shaped gorge overlooking the Ajanta Caves?',
+      prompt:
+          'Which river carves the horseshoe-shaped gorge overlooking the Ajanta Caves?',
       type: ChallengeType.quiz,
       difficulty: 1,
       xpReward: 50,
       hint: 'A tributary in the Deccan plateau of Maharashtra.',
       expectedAnswer: 'Waghora River',
-      options: ['Waghora River', 'Godavari River', 'Narmada River', 'Krishna River'],
+      options: [
+        'Waghora River',
+        'Godavari River',
+        'Narmada River',
+        'Krishna River',
+      ],
       orderIndex: 1,
     ),
     _ChallengeSeedSpec(
       siteSlug: 'ajanta-caves',
       title: 'State of Rock-Cut Murals',
-      prompt: 'In which Indian state are the 30 rock-cut Buddhist caves of Ajanta located?',
+      prompt:
+          'In which Indian state are the 30 rock-cut Buddhist caves of Ajanta located?',
       type: ChallengeType.riddle,
       difficulty: 1,
       xpReward: 75,
@@ -323,7 +327,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'ajanta-caves',
       title: 'Ajanta Caves Check-In',
-      prompt: 'Arrive within 300 meters of Ajanta Caves to verify your field discovery.',
+      prompt:
+          'Arrive within 300 meters of Ajanta Caves to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -338,19 +343,26 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'ellora-caves',
       title: 'Monolithic Marvel at Cave 16',
-      prompt: 'Which monolithic rock-cut temple at Ellora was carved top-down from a single basalt cliff under Krishna I?',
+      prompt:
+          'Which monolithic rock-cut temple at Ellora was carved top-down from a single basalt cliff under Krishna I?',
       type: ChallengeType.quiz,
       difficulty: 1,
       xpReward: 50,
       hint: 'Named after Shiva\'s Himalayan abode.',
       expectedAnswer: 'Kailasa Temple',
-      options: ['Kailasa Temple', 'Brihadisvara Temple', 'Shore Temple', 'Konark Sun Temple'],
+      options: [
+        'Kailasa Temple',
+        'Brihadisvara Temple',
+        'Shore Temple',
+        'Konark Sun Temple',
+      ],
       orderIndex: 1,
     ),
     _ChallengeSeedSpec(
       siteSlug: 'ellora-caves',
       title: 'Three Traditions in Stone',
-      prompt: 'Ellora\'s 34 caves unite Buddhist, Jain, and which third major Indian religious tradition?',
+      prompt:
+          'Ellora\'s 34 caves unite Buddhist, Jain, and which third major Indian religious tradition?',
       type: ChallengeType.riddle,
       difficulty: 1,
       xpReward: 75,
@@ -361,7 +373,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'ellora-caves',
       title: 'Ellora Caves Check-In',
-      prompt: 'Arrive within 350 meters of Ellora Caves to verify your field discovery.',
+      prompt:
+          'Arrive within 350 meters of Ellora Caves to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -376,7 +389,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'elephanta-caves',
       title: 'Island of the Caves',
-      prompt: 'What is the traditional local name of Elephanta Island in Mumbai Harbour?',
+      prompt:
+          'What is the traditional local name of Elephanta Island in Mumbai Harbour?',
       type: ChallengeType.quiz,
       difficulty: 2,
       xpReward: 50,
@@ -388,7 +402,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'elephanta-caves',
       title: 'Three-Faced Basalt Sculpture',
-      prompt: 'Which colossal three-faced sculpture of Shiva is the centerpiece of Cave 1 at Elephanta?',
+      prompt:
+          'Which colossal three-faced sculpture of Shiva is the centerpiece of Cave 1 at Elephanta?',
       type: ChallengeType.riddle,
       difficulty: 2,
       xpReward: 75,
@@ -399,7 +414,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'elephanta-caves',
       title: 'Elephanta Island Check-In',
-      prompt: 'Arrive within 250 meters of Elephanta Caves to verify your field discovery.',
+      prompt:
+          'Arrive within 250 meters of Elephanta Caves to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -414,19 +430,26 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'konark-sun-temple',
       title: 'Patron of the Sun Chariot',
-      prompt: 'Which Eastern Ganga dynasty ruler commissioned the Konark Sun Temple in the 13th century?',
+      prompt:
+          'Which Eastern Ganga dynasty ruler commissioned the Konark Sun Temple in the 13th century?',
       type: ChallengeType.quiz,
       difficulty: 2,
       xpReward: 50,
       hint: 'Ruled Kalinga around 1250 CE.',
       expectedAnswer: 'Narasimhadeva I',
-      options: ['Narasimhadeva I', 'Raja Raja Chola I', 'Ashoka', 'Krishnadevaraya'],
+      options: [
+        'Narasimhadeva I',
+        'Raja Raja Chola I',
+        'Ashoka',
+        'Krishnadevaraya',
+      ],
       orderIndex: 1,
     ),
     _ChallengeSeedSpec(
       siteSlug: 'konark-sun-temple',
       title: 'Wheels of Surya',
-      prompt: 'How many intricately carved stone wheels adorn the chariot base of the Konark Sun Temple?',
+      prompt:
+          'How many intricately carved stone wheels adorn the chariot base of the Konark Sun Temple?',
       type: ChallengeType.riddle,
       difficulty: 2,
       xpReward: 75,
@@ -437,7 +460,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'konark-sun-temple',
       title: 'Konark Temple Check-In',
-      prompt: 'Arrive within 250 meters of Konark Sun Temple to verify your field discovery.',
+      prompt:
+          'Arrive within 250 meters of Konark Sun Temple to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -452,7 +476,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'sanchi-stupa',
       title: 'Mauryan Patron of Sanchi',
-      prompt: 'Which Mauryan emperor originally commissioned the Great Stupa at Sanchi in the 3rd century BCE?',
+      prompt:
+          'Which Mauryan emperor originally commissioned the Great Stupa at Sanchi in the 3rd century BCE?',
       type: ChallengeType.quiz,
       difficulty: 1,
       xpReward: 50,
@@ -464,7 +489,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'sanchi-stupa',
       title: 'Carved Ceremonial Gateways',
-      prompt: 'What are the four elaborately carved ceremonial gateways surrounding the Great Stupa at Sanchi called?',
+      prompt:
+          'What are the four elaborately carved ceremonial gateways surrounding the Great Stupa at Sanchi called?',
       type: ChallengeType.riddle,
       difficulty: 2,
       xpReward: 75,
@@ -475,7 +501,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'sanchi-stupa',
       title: 'Sanchi Hilltop Check-In',
-      prompt: 'Arrive within 250 meters of Sanchi Stupa to verify your field discovery.',
+      prompt:
+          'Arrive within 250 meters of Sanchi Stupa to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -490,7 +517,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'khajuraho-temples',
       title: 'Builders of Khajuraho',
-      prompt: 'Which Rajput dynasty built the Khajuraho Group of Monuments between 950 and 1050 CE?',
+      prompt:
+          'Which Rajput dynasty built the Khajuraho Group of Monuments between 950 and 1050 CE?',
       type: ChallengeType.quiz,
       difficulty: 1,
       xpReward: 50,
@@ -502,7 +530,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'khajuraho-temples',
       title: 'Tallest Western Group Shrine',
-      prompt: 'Which is the largest and tallest Hindu temple in the Western Group at Khajuraho?',
+      prompt:
+          'Which is the largest and tallest Hindu temple in the Western Group at Khajuraho?',
       type: ChallengeType.riddle,
       difficulty: 2,
       xpReward: 75,
@@ -513,7 +542,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'khajuraho-temples',
       title: 'Khajuraho Complex Check-In',
-      prompt: 'Arrive within 350 meters of Khajuraho Temples to verify your field discovery.',
+      prompt:
+          'Arrive within 350 meters of Khajuraho Temples to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -528,7 +558,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'fatehpur-sikri',
       title: 'Founder of Fatehpur Sikri',
-      prompt: 'Which Mughal emperor founded Fatehpur Sikri as his imperial capital in 1571 CE?',
+      prompt:
+          'Which Mughal emperor founded Fatehpur Sikri as his imperial capital in 1571 CE?',
       type: ChallengeType.quiz,
       difficulty: 1,
       xpReward: 50,
@@ -540,7 +571,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'fatehpur-sikri',
       title: 'Gate of Magnificence',
-      prompt: 'What is the name of the monumental 54-meter-high victory gateway at Fatehpur Sikri?',
+      prompt:
+          'What is the name of the monumental 54-meter-high victory gateway at Fatehpur Sikri?',
       type: ChallengeType.riddle,
       difficulty: 2,
       xpReward: 75,
@@ -551,7 +583,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'fatehpur-sikri',
       title: 'Fatehpur Sikri Check-In',
-      prompt: 'Arrive within 350 meters of Fatehpur Sikri to verify your field discovery.',
+      prompt:
+          'Arrive within 350 meters of Fatehpur Sikri to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -566,7 +599,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'amer-fort-jaipur',
       title: 'Lake Beneath Amer Fort',
-      prompt: 'Which lake lies directly below the ramparts of Amer Fort near Jaipur?',
+      prompt:
+          'Which lake lies directly below the ramparts of Amer Fort near Jaipur?',
       type: ChallengeType.quiz,
       difficulty: 2,
       xpReward: 50,
@@ -578,7 +612,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'amer-fort-jaipur',
       title: 'Hall of Mirrors',
-      prompt: 'What is the famous mirror-inlaid palace hall inside Amer Fort called?',
+      prompt:
+          'What is the famous mirror-inlaid palace hall inside Amer Fort called?',
       type: ChallengeType.riddle,
       difficulty: 1,
       xpReward: 75,
@@ -589,7 +624,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'amer-fort-jaipur',
       title: 'Amer Fort Check-In',
-      prompt: 'Arrive within 300 meters of Amer Fort to verify your field discovery.',
+      prompt:
+          'Arrive within 300 meters of Amer Fort to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -604,19 +640,26 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'jantar-mantar-jaipur',
       title: 'Astronomer Maharaja',
-      prompt: 'Which Rajput ruler built the Jantar Mantar astronomical observatory in Jaipur in the early 18th century?',
+      prompt:
+          'Which Rajput ruler built the Jantar Mantar astronomical observatory in Jaipur in the early 18th century?',
       type: ChallengeType.quiz,
       difficulty: 1,
       xpReward: 50,
       hint: 'Also the founder of the city of Jaipur.',
       expectedAnswer: 'Sawai Jai Singh II',
-      options: ['Sawai Jai Singh II', 'Rana Pratap', 'Man Singh I', 'Prithviraj Chauhan'],
+      options: [
+        'Sawai Jai Singh II',
+        'Rana Pratap',
+        'Man Singh I',
+        'Prithviraj Chauhan',
+      ],
       orderIndex: 1,
     ),
     _ChallengeSeedSpec(
       siteSlug: 'jantar-mantar-jaipur',
       title: 'World\'s Largest Stone Sundial',
-      prompt: 'Which 27-meter-high instrument at Jantar Mantar Jaipur is the world\'s largest stone sundial?',
+      prompt:
+          'Which 27-meter-high instrument at Jantar Mantar Jaipur is the world\'s largest stone sundial?',
       type: ChallengeType.riddle,
       difficulty: 2,
       xpReward: 75,
@@ -627,7 +670,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'jantar-mantar-jaipur',
       title: 'Jantar Mantar Check-In',
-      prompt: 'Arrive within 150 meters of Jantar Mantar Jaipur to verify your field discovery.',
+      prompt:
+          'Arrive within 150 meters of Jantar Mantar Jaipur to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -642,7 +686,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'mahabodhi-temple-bodh-gaya',
       title: 'Tree of Awakening',
-      prompt: 'Under which sacred tree at the Mahabodhi Temple complex did Siddhartha Gautama attain enlightenment?',
+      prompt:
+          'Under which sacred tree at the Mahabodhi Temple complex did Siddhartha Gautama attain enlightenment?',
       type: ChallengeType.quiz,
       difficulty: 1,
       xpReward: 50,
@@ -665,7 +710,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'mahabodhi-temple-bodh-gaya',
       title: 'Mahabodhi Complex Check-In',
-      prompt: 'Arrive within 250 meters of Mahabodhi Temple to verify your field discovery.',
+      prompt:
+          'Arrive within 250 meters of Mahabodhi Temple to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -680,7 +726,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'nalanda-mahavihara',
       title: 'Chronicler of Nalanda',
-      prompt: 'Which Chinese Buddhist pilgrim studied at Nalanda Mahavihara in the 7th century CE and left detailed accounts?',
+      prompt:
+          'Which Chinese Buddhist pilgrim studied at Nalanda Mahavihara in the 7th century CE and left detailed accounts?',
       type: ChallengeType.quiz,
       difficulty: 2,
       xpReward: 50,
@@ -692,7 +739,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'nalanda-mahavihara',
       title: 'Century of Rise',
-      prompt: 'In which century CE did Nalanda Mahavihara flourish as a premier residential university under the Guptas?',
+      prompt:
+          'In which century CE did Nalanda Mahavihara flourish as a premier residential university under the Guptas?',
       type: ChallengeType.riddle,
       difficulty: 2,
       xpReward: 75,
@@ -703,7 +751,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'nalanda-mahavihara',
       title: 'Nalanda Ruins Check-In',
-      prompt: 'Arrive within 350 meters of Nalanda Mahavihara to verify your field discovery.',
+      prompt:
+          'Arrive within 350 meters of Nalanda Mahavihara to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -718,19 +767,26 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'charminar-hyderabad',
       title: 'Builder of Charminar',
-      prompt: 'Which Qutb Shahi ruler built the Charminar in 1591 CE at the center of Hyderabad?',
+      prompt:
+          'Which Qutb Shahi ruler built the Charminar in 1591 CE at the center of Hyderabad?',
       type: ChallengeType.quiz,
       difficulty: 2,
       xpReward: 50,
       hint: 'Fifth sultan of the Qutb Shahi dynasty.',
       expectedAnswer: 'Muhammad Quli Qutb Shah',
-      options: ['Muhammad Quli Qutb Shah', 'Akbar', 'Tipu Sultan', 'Krishnadevaraya'],
+      options: [
+        'Muhammad Quli Qutb Shah',
+        'Akbar',
+        'Tipu Sultan',
+        'Krishnadevaraya',
+      ],
       orderIndex: 1,
     ),
     _ChallengeSeedSpec(
       siteSlug: 'charminar-hyderabad',
       title: 'Count the Minarets',
-      prompt: 'How many minarets give the Charminar its name ("Four Minarets")?',
+      prompt:
+          'How many minarets give the Charminar its name ("Four Minarets")?',
       type: ChallengeType.riddle,
       difficulty: 1,
       xpReward: 75,
@@ -741,7 +797,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'charminar-hyderabad',
       title: 'Charminar Check-In',
-      prompt: 'Arrive within 150 meters of Charminar in Hyderabad to verify your field discovery.',
+      prompt:
+          'Arrive within 150 meters of Charminar in Hyderabad to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -756,7 +813,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'golconda-fort-hyderabad',
       title: 'Acoustic Citadel',
-      prompt: 'Golconda Fort\'s acoustic engineering lets a hand clap at Fateh Darwaza be heard clearly at which highest pavilion?',
+      prompt:
+          'Golconda Fort\'s acoustic engineering lets a hand clap at Fateh Darwaza be heard clearly at which highest pavilion?',
       type: ChallengeType.quiz,
       difficulty: 2,
       xpReward: 50,
@@ -768,7 +826,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'golconda-fort-hyderabad',
       title: 'Gemstone of Golconda',
-      prompt: 'Which precious gemstone trade made Golconda Fort world-famous during the Qutb Shahi era?',
+      prompt:
+          'Which precious gemstone trade made Golconda Fort world-famous during the Qutb Shahi era?',
       type: ChallengeType.riddle,
       difficulty: 1,
       xpReward: 75,
@@ -779,7 +838,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'golconda-fort-hyderabad',
       title: 'Golconda Fort Check-In',
-      prompt: 'Arrive within 350 meters of Golconda Fort to verify your field discovery.',
+      prompt:
+          'Arrive within 350 meters of Golconda Fort to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -794,13 +854,19 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'hampi-karnataka',
       title: 'Imperial Capital on the Tungabhadra',
-      prompt: 'Hampi served as the grand capital of which 14th-16th century South Indian empire?',
+      prompt:
+          'Hampi served as the grand capital of which 14th-16th century South Indian empire?',
       type: ChallengeType.quiz,
       difficulty: 1,
       xpReward: 50,
       hint: 'Means "City of Victory".',
       expectedAnswer: 'Vijayanagara Empire',
-      options: ['Vijayanagara Empire', 'Chola Empire', 'Maurya Empire', 'Mughal Empire'],
+      options: [
+        'Vijayanagara Empire',
+        'Chola Empire',
+        'Maurya Empire',
+        'Mughal Empire',
+      ],
       orderIndex: 1,
     ),
     _ChallengeSeedSpec(
@@ -817,7 +883,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'hampi-karnataka',
       title: 'Hampi Ruins Check-In',
-      prompt: 'Arrive within 400 meters of Hampi to verify your field discovery.',
+      prompt:
+          'Arrive within 400 meters of Hampi to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -832,7 +899,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'pattadakal-monuments',
       title: 'Dynasty of Pattadakal',
-      prompt: 'Which dynasty built the 7th-8th century Group of Monuments at Pattadakal?',
+      prompt:
+          'Which dynasty built the 7th-8th century Group of Monuments at Pattadakal?',
       type: ChallengeType.quiz,
       difficulty: 2,
       xpReward: 50,
@@ -844,7 +912,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'pattadakal-monuments',
       title: 'Queen Lokamahadevi\'s Temple',
-      prompt: 'Which grand temple at Pattadakal was commissioned by Queen Lokamahadevi to commemorate victory over the Pallavas?',
+      prompt:
+          'Which grand temple at Pattadakal was commissioned by Queen Lokamahadevi to commemorate victory over the Pallavas?',
       type: ChallengeType.riddle,
       difficulty: 2,
       xpReward: 75,
@@ -855,7 +924,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'pattadakal-monuments',
       title: 'Pattadakal Check-In',
-      prompt: 'Arrive within 250 meters of Pattadakal Monuments to verify your field discovery.',
+      prompt:
+          'Arrive within 250 meters of Pattadakal Monuments to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -870,19 +940,26 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'shore-temple-mahabalipuram',
       title: 'Builder of the Shore Temple',
-      prompt: 'Which Pallava ruler built the structural granite Shore Temple at Mahabalipuram in the 8th century CE?',
+      prompt:
+          'Which Pallava ruler built the structural granite Shore Temple at Mahabalipuram in the 8th century CE?',
       type: ChallengeType.quiz,
       difficulty: 2,
       xpReward: 50,
       hint: 'Also known as Rajasimha.',
       expectedAnswer: 'Narasimhavarman II',
-      options: ['Narasimhavarman II', 'Raja Raja Chola I', 'Pulakeshin II', 'Ashoka'],
+      options: [
+        'Narasimhavarman II',
+        'Raja Raja Chola I',
+        'Pulakeshin II',
+        'Ashoka',
+      ],
       orderIndex: 1,
     ),
     _ChallengeSeedSpec(
       siteSlug: 'shore-temple-mahabalipuram',
       title: 'Waters Beside the Shrine',
-      prompt: 'Which body of water washes directly against the eastern shore of the Shore Temple at Mahabalipuram?',
+      prompt:
+          'Which body of water washes directly against the eastern shore of the Shore Temple at Mahabalipuram?',
       type: ChallengeType.riddle,
       difficulty: 1,
       xpReward: 75,
@@ -893,7 +970,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'shore-temple-mahabalipuram',
       title: 'Mahabalipuram Shore Check-In',
-      prompt: 'Arrive within 200 meters of the Shore Temple to verify your field discovery.',
+      prompt:
+          'Arrive within 200 meters of the Shore Temple to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -908,7 +986,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'basilica-of-bom-jesus-goa',
       title: 'Architecture of Bom Jesus',
-      prompt: 'Completed in 1605 CE, the Basilica of Bom Jesus in Old Goa is an iconic example of which European architectural style?',
+      prompt:
+          'Completed in 1605 CE, the Basilica of Bom Jesus in Old Goa is an iconic example of which European architectural style?',
       type: ChallengeType.quiz,
       difficulty: 1,
       xpReward: 50,
@@ -920,7 +999,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'basilica-of-bom-jesus-goa',
       title: 'Shrine of Old Goa',
-      prompt: 'Whose mortal remains are enshrined inside the Basilica of Bom Jesus in Old Goa?',
+      prompt:
+          'Whose mortal remains are enshrined inside the Basilica of Bom Jesus in Old Goa?',
       type: ChallengeType.riddle,
       difficulty: 2,
       xpReward: 75,
@@ -931,7 +1011,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'basilica-of-bom-jesus-goa',
       title: 'Old Goa Basilica Check-In',
-      prompt: 'Arrive within 150 meters of Basilica of Bom Jesus to verify your field discovery.',
+      prompt:
+          'Arrive within 150 meters of Basilica of Bom Jesus to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -946,7 +1027,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'rani-ki-vav-patan',
       title: 'Town of the Queen\'s Stepwell',
-      prompt: 'Designed as an inverted temple honoring water, in which Gujarat town is Rani ki Vav located?',
+      prompt:
+          'Designed as an inverted temple honoring water, in which Gujarat town is Rani ki Vav located?',
       type: ChallengeType.quiz,
       difficulty: 1,
       xpReward: 50,
@@ -958,7 +1040,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'rani-ki-vav-patan',
       title: 'Inverted Temple Form',
-      prompt: 'What type of subterranean water-storage architecture is Rani ki Vav?',
+      prompt:
+          'What type of subterranean water-storage architecture is Rani ki Vav?',
       type: ChallengeType.riddle,
       difficulty: 1,
       xpReward: 75,
@@ -969,7 +1052,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'rani-ki-vav-patan',
       title: 'Rani ki Vav Check-In',
-      prompt: 'Arrive within 150 meters of Rani ki Vav in Patan to verify your field discovery.',
+      prompt:
+          'Arrive within 150 meters of Rani ki Vav in Patan to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -984,19 +1068,26 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'dholavira-gujarat',
       title: 'Bronze Age Metropolis',
-      prompt: 'Dholavira is a major excavated archaeological city belonging to which Bronze Age civilization?',
+      prompt:
+          'Dholavira is a major excavated archaeological city belonging to which Bronze Age civilization?',
       type: ChallengeType.quiz,
       difficulty: 1,
       xpReward: 50,
       hint: 'Also known as the Harappan Civilization.',
       expectedAnswer: 'Indus Valley Civilization',
-      options: ['Indus Valley Civilization', 'Maurya Empire', 'Vijayanagara Empire', 'Chola Empire'],
+      options: [
+        'Indus Valley Civilization',
+        'Maurya Empire',
+        'Vijayanagara Empire',
+        'Chola Empire',
+      ],
       orderIndex: 1,
     ),
     _ChallengeSeedSpec(
       siteSlug: 'dholavira-gujarat',
       title: 'District in the Rann',
-      prompt: 'In which district of Gujarat is the Harappan city of Dholavira situated?',
+      prompt:
+          'In which district of Gujarat is the Harappan city of Dholavira situated?',
       type: ChallengeType.riddle,
       difficulty: 2,
       xpReward: 75,
@@ -1007,7 +1098,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'dholavira-gujarat',
       title: 'Dholavira Check-In',
-      prompt: 'Arrive within 400 meters of Dholavira to verify your field discovery.',
+      prompt:
+          'Arrive within 400 meters of Dholavira to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -1022,19 +1114,26 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'csmt-mumbai',
       title: 'Architect of CSMT',
-      prompt: 'Who was the British architect who designed Chhatrapati Shivaji Maharaj Terminus in Mumbai?',
+      prompt:
+          'Who was the British architect who designed Chhatrapati Shivaji Maharaj Terminus in Mumbai?',
       type: ChallengeType.quiz,
       difficulty: 2,
       xpReward: 50,
       hint: 'Completed the terminus in 1887-1888.',
       expectedAnswer: 'Frederick William Stevens',
-      options: ['Frederick William Stevens', 'Edwin Lutyens', 'Herbert Baker', 'George Wittet'],
+      options: [
+        'Frederick William Stevens',
+        'Edwin Lutyens',
+        'Herbert Baker',
+        'George Wittet',
+      ],
       orderIndex: 1,
     ),
     _ChallengeSeedSpec(
       siteSlug: 'csmt-mumbai',
       title: 'Architectural Fusion',
-      prompt: 'Chhatrapati Shivaji Maharaj Terminus is famous for fusing Indian motifs with which 19th-century European architectural style?',
+      prompt:
+          'Chhatrapati Shivaji Maharaj Terminus is famous for fusing Indian motifs with which 19th-century European architectural style?',
       type: ChallengeType.riddle,
       difficulty: 2,
       xpReward: 75,
@@ -1045,7 +1144,8 @@ class ChallengeSeeder {
     _ChallengeSeedSpec(
       siteSlug: 'csmt-mumbai',
       title: 'CSMT Mumbai Check-In',
-      prompt: 'Arrive within 200 meters of Chhatrapati Shivaji Maharaj Terminus to verify your field discovery.',
+      prompt:
+          'Arrive within 200 meters of Chhatrapati Shivaji Maharaj Terminus to verify your field discovery.',
       type: ChallengeType.gps,
       difficulty: 1,
       xpReward: 100,
@@ -1106,7 +1206,8 @@ class ChallengeSeeder {
           type: ChallengeType.gps,
           difficulty: 1,
           xpReward: 100,
-          hint: 'Visit ${site.name} in ${site.taluka} taluka, ${site.district}.',
+          hint:
+              'Visit ${site.name} in ${site.taluka} taluka, ${site.district}.',
           targetLatitude: site.latitude,
           targetLongitude: site.longitude,
           targetRadiusMeters: site.geofenceRadiusMeters,

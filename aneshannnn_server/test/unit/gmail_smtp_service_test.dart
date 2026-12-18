@@ -5,28 +5,31 @@ import '../integration/test_tools/serverpod_test_tools.dart';
 
 void main() {
   group('GmailSmtpService templates', () {
-    test('builds branded plain-text and HTML bodies for all verification kinds', () {
-      for (final kind in VerificationEmailKind.values) {
-        final text = GmailSmtpService.buildPlainTextBody(
-          kind: kind,
-          verificationCode: '849201',
-          expiresInMinutes: 15,
-        );
-        final html = GmailSmtpService.buildHtmlBody(
-          kind: kind,
-          verificationCode: '849201',
-          expiresInMinutes: 15,
-        );
+    test(
+      'builds branded plain-text and HTML bodies for all verification kinds',
+      () {
+        for (final kind in VerificationEmailKind.values) {
+          final text = GmailSmtpService.buildPlainTextBody(
+            kind: kind,
+            verificationCode: '849201',
+            expiresInMinutes: 15,
+          );
+          final html = GmailSmtpService.buildHtmlBody(
+            kind: kind,
+            verificationCode: '849201',
+            expiresInMinutes: 15,
+          );
 
-        expect(text, contains('KAALQUEST'));
-        expect(text, contains('849201'));
-        expect(text, contains('15 minutes'));
+          expect(text, contains('KAALQUEST'));
+          expect(text, contains('849201'));
+          expect(text, contains('15 minutes'));
 
-        expect(html, contains('KAALQUEST'));
-        expect(html, contains('849201'));
-        expect(html, contains('15 minutes'));
-      }
-    });
+          expect(html, contains('KAALQUEST'));
+          expect(html, contains('849201'));
+          expect(html, contains('15 minutes'));
+        }
+      },
+    );
 
     test('HTML body escapes special characters in code', () {
       final html = GmailSmtpService.buildHtmlBody(
@@ -43,19 +46,22 @@ void main() {
     sessionBuilder,
     endpoints,
   ) {
-    test('throws GmailSmtpException when SMTP credentials are not configured', () async {
-      final session = sessionBuilder.build();
-      const service = GmailSmtpService();
+    test(
+      'throws GmailSmtpException when SMTP credentials are not configured',
+      () async {
+        final session = sessionBuilder.build();
+        const service = GmailSmtpService();
 
-      await expectLater(
-        () => service.sendVerificationEmail(
-          session,
-          recipientEmail: 'player@example.com',
-          verificationCode: '123456',
-          kind: VerificationEmailKind.registration,
-        ),
-        throwsA(isA<GmailSmtpException>()),
-      );
-    });
+        await expectLater(
+          () => service.sendVerificationEmail(
+            session,
+            recipientEmail: 'player@example.com',
+            verificationCode: '123456',
+            kind: VerificationEmailKind.registration,
+          ),
+          throwsA(isA<GmailSmtpException>()),
+        );
+      },
+    );
   });
 }

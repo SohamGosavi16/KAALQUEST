@@ -98,7 +98,8 @@ class ChallengeEndpoint extends Endpoint {
     final cleanQuery = searchQuery?.trim();
 
     Expression whereExpr(HeritageSiteTable t) {
-      Expression expr = t.isActive.equals(true) &
+      Expression expr =
+          t.isActive.equals(true) &
           (t.isComponent.equals(false) |
               t.slug.inSet(const {
                 'brihadisvara-temple-thanjavur',
@@ -118,7 +119,8 @@ class ChallengeEndpoint extends Endpoint {
       }
       if (cleanQuery != null && cleanQuery.isNotEmpty) {
         final pat = '%$cleanQuery%';
-        expr = expr &
+        expr =
+            expr &
             (t.name.ilike(pat) | t.city.ilike(pat) | t.country.ilike(pat));
       }
       return expr;
@@ -184,8 +186,7 @@ class ChallengeEndpoint extends Endpoint {
 
     final siteChallenges = await Challenge.db.find(
       session,
-      where: (t) =>
-          t.heritageSiteId.equals(siteId) & t.isActive.equals(true),
+      where: (t) => t.heritageSiteId.equals(siteId) & t.isActive.equals(true),
     );
     final siteIds = siteChallenges.map((c) => c.id).whereType<int>().toSet();
     return approvedIds.where(siteIds.contains).toList();
@@ -249,7 +250,9 @@ class ChallengeEndpoint extends Endpoint {
     }
     if ((latitude != null && longitude == null) ||
         (latitude == null && longitude != null)) {
-      throw ArgumentError('Both latitude and longitude must be provided together.');
+      throw ArgumentError(
+        'Both latitude and longitude must be provided together.',
+      );
     }
     if (latitude != null && longitude != null) {
       validateCoordinates(latitude, longitude);
@@ -292,7 +295,10 @@ class ChallengeEndpoint extends Endpoint {
     }
     await _validateExpeditionMembership(session, expeditionId, profile.id!);
 
-    final site = await HeritageSite.db.findById(session, challenge.heritageSiteId);
+    final site = await HeritageSite.db.findById(
+      session,
+      challenge.heritageSiteId,
+    );
     final targetLat = challenge.targetLatitude ?? site?.latitude;
     final targetLon = challenge.targetLongitude ?? site?.longitude;
     final targetRadius =
@@ -416,8 +422,8 @@ class ChallengeEndpoint extends Endpoint {
           submittedLatitude: submittedLatitude,
           submittedLongitude: submittedLongitude,
           verificationStatus: status,
-          verificationNotes: alreadyApproved != null &&
-                  status == SubmissionStatus.approved
+          verificationNotes:
+              alreadyApproved != null && status == SubmissionStatus.approved
               ? 'Already completed previously; no duplicate XP awarded.'
               : verificationNotes,
           explanation: status == SubmissionStatus.pending

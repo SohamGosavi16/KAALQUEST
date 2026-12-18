@@ -131,8 +131,10 @@ class ProgressionService {
     }
 
     final existingAchievements = _parseAchievements(progress.achievementsJson);
-    final unlockedIds =
-        existingAchievements.map((e) => e['id']?.toString()).whereType<String>().toSet();
+    final unlockedIds = existingAchievements
+        .map((e) => e['id']?.toString())
+        .whereType<String>()
+        .toSet();
 
     // Check conditions against current stats.
     final currentLevel = computeLevelFromXp(progress.totalXp);
@@ -184,13 +186,19 @@ class ProgressionService {
       'Heritage Explorer',
       progress.level >= 2 || unlockedIds.contains('first_discovery'),
     );
-    unlockTitle('Monument Detective', unlockedIds.contains('history_enthusiast'));
+    unlockTitle(
+      'Monument Detective',
+      unlockedIds.contains('history_enthusiast'),
+    );
     unlockTitle('Geography Genius', unlockedIds.contains('geoguessr_expert'));
     unlockTitle(
       'History Master',
       progress.level >= 5 || unlockedIds.contains('india_explorer'),
     );
-    unlockTitle('Expedition Champion', unlockedIds.contains('expedition_champion'));
+    unlockTitle(
+      'Expedition Champion',
+      unlockedIds.contains('expedition_champion'),
+    );
 
     progress.unlockedTitlesJson = jsonEncode(titles);
     progress.selectedTitle ??= titles.last;

@@ -93,46 +93,50 @@ void main() {
   });
 
   group('WikimediaCommonsService parsing', () {
-    test('extracts image URLs, strips HTML, and preserves license attribution', () {
-      final commonsJson = jsonEncode({
-        'query': {
-          'pages': {
-            '123': {
-              'title': 'File:Taj_Mahal.jpg',
-              'imageinfo': [
-                {
-                  'thumburl': 'https://upload.wikimedia.org/taj-thumb.jpg',
-                  'url': 'https://upload.wikimedia.org/taj.jpg',
-                  'descriptionurl':
-                      'https://commons.wikimedia.org/wiki/File:Taj_Mahal.jpg',
-                  'extmetadata': {
-                    'Artist': {'value': '<a href="#">A. Photographer</a>'},
-                    'ImageDescription': {
-                      'value': '<b>Taj Mahal</b> at sunrise',
-                    },
-                    'LicenseShortName': {'value': 'CC BY-SA 4.0'},
-                    'LicenseUrl': {
-                      'value': 'https://creativecommons.org/licenses/by-sa/4.0',
+    test(
+      'extracts image URLs, strips HTML, and preserves license attribution',
+      () {
+        final commonsJson = jsonEncode({
+          'query': {
+            'pages': {
+              '123': {
+                'title': 'File:Taj_Mahal.jpg',
+                'imageinfo': [
+                  {
+                    'thumburl': 'https://upload.wikimedia.org/taj-thumb.jpg',
+                    'url': 'https://upload.wikimedia.org/taj.jpg',
+                    'descriptionurl':
+                        'https://commons.wikimedia.org/wiki/File:Taj_Mahal.jpg',
+                    'extmetadata': {
+                      'Artist': {'value': '<a href="#">A. Photographer</a>'},
+                      'ImageDescription': {
+                        'value': '<b>Taj Mahal</b> at sunrise',
+                      },
+                      'LicenseShortName': {'value': 'CC BY-SA 4.0'},
+                      'LicenseUrl': {
+                        'value':
+                            'https://creativecommons.org/licenses/by-sa/4.0',
+                      },
                     },
                   },
-                },
-              ],
+                ],
+              },
             },
           },
-        },
-      });
+        });
 
-      final images = WikimediaCommonsService.parseCommonsGallery(commonsJson);
-      expect(images, hasLength(1));
-      expect(images.first.title, 'Taj_Mahal.jpg');
-      expect(images.first.photographer, 'A. Photographer');
-      expect(images.first.description, 'Taj Mahal at sunrise');
-      expect(images.first.licenseName, 'CC BY-SA 4.0');
-      expect(
-        images.first.attributionText,
-        'Photo by A. Photographer • CC BY-SA 4.0',
-      );
-    });
+        final images = WikimediaCommonsService.parseCommonsGallery(commonsJson);
+        expect(images, hasLength(1));
+        expect(images.first.title, 'Taj_Mahal.jpg');
+        expect(images.first.photographer, 'A. Photographer');
+        expect(images.first.description, 'Taj Mahal at sunrise');
+        expect(images.first.licenseName, 'CC BY-SA 4.0');
+        expect(
+          images.first.attributionText,
+          'Photo by A. Photographer • CC BY-SA 4.0',
+        );
+      },
+    );
   });
 
   group('MapillaryService parsing', () {

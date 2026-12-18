@@ -136,13 +136,12 @@ class GmailSmtpService {
   }
 
   String _subjectFor(VerificationEmailKind kind) => switch (kind) {
-        VerificationEmailKind.registration =>
-          'KAALQUEST — Verify your email address',
-        VerificationEmailKind.passwordReset =>
-          'KAALQUEST — Password reset verification code',
-        VerificationEmailKind.otpLogin =>
-          'KAALQUEST — Your one-time sign-in code',
-      };
+    VerificationEmailKind.registration =>
+      'KAALQUEST — Verify your email address',
+    VerificationEmailKind.passwordReset =>
+      'KAALQUEST — Password reset verification code',
+    VerificationEmailKind.otpLogin => 'KAALQUEST — Your one-time sign-in code',
+  };
 
   static String buildPlainTextBody({
     required VerificationEmailKind kind,
@@ -299,11 +298,9 @@ class _SmtpConnection {
   final StreamIterator<String> _lines;
 
   _SmtpConnection(this._socket)
-      : _lines = StreamIterator(
-          utf8.decoder
-              .bind(_socket)
-              .transform(const LineSplitter()),
-        );
+    : _lines = StreamIterator(
+        utf8.decoder.bind(_socket).transform(const LineSplitter()),
+      );
 
   Future<void> sendCommand(String command, int expectedCode) async {
     _socket.write('$command\r\n');

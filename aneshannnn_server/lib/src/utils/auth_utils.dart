@@ -19,7 +19,9 @@ Future<UserProfile> requireUserProfile(Session session) async {
     where: (t) => t.authUserId.equals(authUserId),
   );
   if (profile == null) {
-    throw StateError('Player profile not found. Please initialize your profile.');
+    throw StateError(
+      'Player profile not found. Please initialize your profile.',
+    );
   }
   return profile;
 }

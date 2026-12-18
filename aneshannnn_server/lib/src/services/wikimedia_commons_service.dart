@@ -119,9 +119,12 @@ class WikimediaCommonsService {
 
       final originalUrl = info['url']?.toString();
       final thumbUrl = (info['thumburl'] ?? originalUrl)?.toString();
-      final commonsPageUrl = info['descriptionurl']?.toString() ??
+      final commonsPageUrl =
+          info['descriptionurl']?.toString() ??
           'https://commons.wikimedia.org/wiki/$rawTitle';
-      if (thumbUrl == null || originalUrl == null || seenUrls.contains(thumbUrl)) {
+      if (thumbUrl == null ||
+          originalUrl == null ||
+          seenUrls.contains(thumbUrl)) {
         continue;
       }
 
@@ -134,11 +137,12 @@ class WikimediaCommonsService {
 
       final ext = info['extmetadata'] as Map<String, dynamic>?;
       final artist = _stripHtml(ext?['Artist']?['value']?.toString());
-      final description =
-          _stripHtml(ext?['ImageDescription']?['value']?.toString());
+      final description = _stripHtml(
+        ext?['ImageDescription']?['value']?.toString(),
+      );
       final licenseName =
           _stripHtml(ext?['LicenseShortName']?['value']?.toString()) ??
-              'See Commons file page';
+          'See Commons file page';
       final licenseUrl = ext?['LicenseUrl']?['value']?.toString().trim();
 
       final attribution = artist != null && artist.isNotEmpty

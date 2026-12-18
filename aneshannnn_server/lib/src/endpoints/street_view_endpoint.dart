@@ -69,7 +69,10 @@ class StreetViewEndpoint extends Endpoint {
     );
     final recentLocIds = <int>{};
     if (recentGames.isNotEmpty) {
-      final recentGameIds = recentGames.map((g) => g.id).whereType<int>().toSet();
+      final recentGameIds = recentGames
+          .map((g) => g.id)
+          .whereType<int>()
+          .toSet();
       if (recentGameIds.isNotEmpty) {
         final recentRounds = await StreetViewRound.db.find(
           session,
@@ -95,7 +98,8 @@ class StreetViewEndpoint extends Endpoint {
     final eligibleGlobal = validLocations.where((l) {
       final hasLocImg = l.imageUrl != null && l.imageUrl!.trim().isNotEmpty;
       final site = siteById[l.heritageSiteId];
-      final hasSiteImg = site?.externalImageUrl != null &&
+      final hasSiteImg =
+          site?.externalImageUrl != null &&
           site!.externalImageUrl!.trim().isNotEmpty;
       return hasLocImg || hasSiteImg;
     }).toList();
@@ -115,8 +119,9 @@ class StreetViewEndpoint extends Endpoint {
     final chosenIds = <int>{};
     for (final loc in pool) {
       if (chosenLocations.length >= roundCount) break;
-      final country =
-          (siteById[loc.heritageSiteId]?.country ?? '').trim().toLowerCase();
+      final country = (siteById[loc.heritageSiteId]?.country ?? '')
+          .trim()
+          .toLowerCase();
       if (country.isNotEmpty && seenCountries.contains(country)) continue;
       if (country.isNotEmpty) seenCountries.add(country);
       if (loc.id != null) chosenIds.add(loc.id!);
@@ -132,13 +137,17 @@ class StreetViewEndpoint extends Endpoint {
     final now = DateTime.now().toUtc();
     for (var i = 0; i < chosenLocations.length; i++) {
       var loc = chosenLocations[i];
-      final isStaleMapillary = loc.imagerySource == 'mapillary' &&
+      final isStaleMapillary =
+          loc.imagerySource == 'mapillary' &&
           now.difference(loc.updatedAt).inHours >= 12;
       if (loc.imageUrl == null ||
           loc.imageUrl!.trim().isEmpty ||
           isStaleMapillary) {
         try {
-          loc = await MysteryLocationSeeder.refreshLocationImagery(session, loc);
+          loc = await MysteryLocationSeeder.refreshLocationImagery(
+            session,
+            loc,
+          );
         } catch (_) {}
         if (loc.imageUrl == null || loc.imageUrl!.trim().isEmpty) {
           final site = siteById[loc.heritageSiteId];
@@ -178,10 +187,11 @@ class StreetViewEndpoint extends Endpoint {
       for (var i = 0; i < chosenLocations.length; i++) {
         final target = chosenLocations[i];
         final targetSite = siteById[target.heritageSiteId];
-        final distractors = allSites
-            .where((s) => s.id != null && s.id != target.heritageSiteId)
-            .toList()
-          ..shuffle(_random);
+        final distractors =
+            allSites
+                .where((s) => s.id != null && s.id != target.heritageSiteId)
+                .toList()
+              ..shuffle(_random);
         final options = <HeritageSite>[
           ?targetSite,
           ...distractors.take(3),
@@ -226,8 +236,7 @@ class StreetViewEndpoint extends Endpoint {
     final game = await _requireOwnedGame(session, gameId, profile.id!);
     final round = await StreetViewRound.db.findFirstRow(
       session,
-      where: (t) =>
-          t.gameId.equals(gameId) & t.roundNumber.equals(roundNumber),
+      where: (t) => t.gameId.equals(gameId) & t.roundNumber.equals(roundNumber),
     );
     if (round == null) {
       throw StateError('Round $roundNumber not found.');
@@ -329,9 +338,7 @@ class StreetViewEndpoint extends Endpoint {
 
       double? distanceMeters;
       var locationScore = 0;
-      if (!isTimedOut &&
-          guessedLatitude != null &&
-          guessedLongitude != null) {
+      if (!isTimedOut && guessedLatitude != null && guessedLongitude != null) {
         distanceMeters = haversineDistanceMeters(
           guessedLatitude,
           guessedLongitude,

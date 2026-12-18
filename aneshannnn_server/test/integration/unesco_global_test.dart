@@ -79,7 +79,9 @@ void main() {
             isTrue,
           );
 
-          final countries = await endpoints.heritage.listCountries(sessionBuilder);
+          final countries = await endpoints.heritage.listCountries(
+            sessionBuilder,
+          );
           expect(countries.length, greaterThan(100));
         },
       );

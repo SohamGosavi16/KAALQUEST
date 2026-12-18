@@ -187,7 +187,9 @@ class PlayerEndpoint extends Endpoint {
     if (displayName != null) {
       final trimmed = displayName.trim();
       if (trimmed.isEmpty || trimmed.length > 64) {
-        throw ArgumentError('Display name must be between 1 and 64 characters.');
+        throw ArgumentError(
+          'Display name must be between 1 and 64 characters.',
+        );
       }
       profile.displayName = trimmed;
     }

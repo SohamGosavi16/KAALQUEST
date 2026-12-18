@@ -111,7 +111,10 @@ void main() {
             playerB,
             exp.expedition.roomCode,
           );
-          await endpoints.expedition.startExpedition(playerA, exp.expedition.id!);
+          await endpoints.expedition.startExpedition(
+            playerA,
+            exp.expedition.id!,
+          );
           await endpoints.expedition.advanceStage(
             playerA,
             expeditionId: exp.expedition.id!,
