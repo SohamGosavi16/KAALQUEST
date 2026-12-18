@@ -2,7 +2,9 @@
 
 # KAALQUEST
 
-**Global Heritage Exploration, Interactive Storytelling, GeoGuessr & Real-Time Multiplayer Expeditions**
+**Discover History. Explore the World. Play Together.**
+
+A global heritage exploration, educational gaming, and real-time multiplayer platform built with **Flutter** and **Serverpod 4.2.0**.
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.44%2B-087EFF?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.12%2B-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
@@ -15,27 +17,39 @@
 
 ---
 
-## Overview
+## Table of Contents
 
-**KAALQUEST** is a full-stack heritage exploration, educational gaming, and real-time multiplayer platform built with **Flutter** and **Serverpod 4.2.0**. Players explore **6,930+ active heritage records** across **215 countries**—combining the official UNESCO World Heritage Centre dataset (`whc001`) with regional Indian and Maharashtra heritage sites—on an interactive **MapLibre** world map with **Default** (OpenFreeMap dark vector) and **Satellite** (Esri World Imagery + OpenFreeMap labels) styles.
-
-Every site connects to server-authoritative **Challenges & Quizzes**, a **5-round Heritage GeoGuessr** mode powered by **Mapillary Graph API v4** and verified UNESCO/Wikimedia photography, and **synchronized Multiplayer Expeditions** streamed over Serverpod real-time channels.
+- [Features](#features)
+- [Architecture & Flow Diagrams](#architecture--flow-diagrams)
+- [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
+- [Database Architecture](#database-architecture)
+- [Installation & Local Development](#installation--local-development)
+- [Development Challenges & How We Solved Them](#development-challenges--how-we-solved-them)
+- [Troubleshooting Table](#troubleshooting-table)
+- [Testing & Validation](#testing--validation)
+- [Security](#security)
+- [Cloud Deployment](#cloud-deployment)
+- [Screenshots](#screenshots)
+- [Documentation](#documentation)
+- [Attribution & Licensing](#attribution--licensing)
 
 ---
 
-## Key Features
+## Features
 
-- **Interactive Global Heritage Map**: MapLibre GL world map (`20°N, 0°E`) with zoom-aware spatial clustering, Google Maps-inspired `#087EFF` teardrop pins, a compact **Default / Satellite** style switcher, country/category/search filtering, and a synchronized vertical heritage list.
-- **Rich Heritage Discovery**: On-demand enrichment from **Wikipedia**, **Wikidata SPARQL**, **Wikimedia Commons**, and **Mapillary**, persisted in PostgreSQL with full source attribution (`CC BY-SA 4.0`).
-- **Site-Specific Challenges & Quizzes**: **7,728 active challenges** (multiple-choice, true/false, image identification, historical riddles, photo, and GPS geofence missions) with post-answer educational explanations, auto-advance, server-authoritative validation, and idempotent XP awards.
-- **Global Heritage GeoGuessr**: 5-round monument and coordinate guessing game spanning global UNESCO properties with country diversity, anti-repeat filtering, a 60-second countdown, 1 km Haversine accuracy scoring, and full gesture support (pan, pinch-zoom, double-tap, rotate, tilt, tap/drag pin). Target coordinates are never exposed prior to submission.
-- **Real-Time Multiplayer Expeditions**: Room-code lobbies, destination suggestions and party voting, host itinerary ordering, live teammate GPS positions, synchronized stage progression (`heritageIntro` → `heritageVideo` → `historicalDiscovery` → `teamQuiz` → `geoguessr` → `siteResults` → `nextSite` → `completed`), and reconnect state recovery.
-- **Gamification & Progression**: Server-authoritative XP, level progression, automatic achievement unlocks, selectable explorer titles, expedition history, and global/weekly/party leaderboards.
-- **Production Security**: Serverpod `emailIdp` with Argon2id password hashing, JWT refresh tokens, real Gmail STARTTLS OTP delivery, and server-side secret isolation.
+- **Global Heritage Map**: Interactive **MapLibre GL** world map (`20°N, 0°E`) with zoom-aware spatial clustering, `#087EFF` teardrop pins, a compact **Default / Satellite** style switcher (OpenFreeMap dark vector + Esri World Imagery hybrid), country/category/search filtering, and a synchronized vertical heritage list.
+- **Heritage Discovery & Enrichment**: Combines **1,323 active main sites** (`1,270` UNESCO World Heritage properties + `53` regional Indian/Maharashtra sites) and **5,607 component locations** across **215 countries**, enriched with Wikipedia, Wikidata SPARQL, Wikimedia Commons galleries, and Mapillary street-level imagery.
+- **Global Quiz Challenges**: **7,728 active challenges** (multiple-choice, true/false, image identification, historical riddles, photo, and GPS geofence missions) with post-answer explanations, source attribution, auto-advance, and idempotent XP rewards.
+- **Heritage GeoGuessr**: 5-round monument and map-pinning challenge across global UNESCO sites with country diversity, anti-repeat history, 60-second timer, full map gestures, and 1 km Haversine validation without leaking target coordinates before submission.
+- **Real-Time Multiplayer Expeditions**: Room-code lobbies, destination suggestions and party voting, host itinerary ordering, live teammate GPS tracking, and Serverpod-streamed stages (`heritageIntro` → `heritageVideo` → `historicalDiscovery` → `teamQuiz` → `geoguessr` → `siteResults` → `nextSite` → `completed`).
+- **Progression & Leaderboards**: Server-authoritative XP, level progression, automatic achievement unlocks, selectable explorer titles, expedition history, and global/weekly/party leaderboards.
 
 ---
 
-## System Architecture
+## Architecture & Flow Diagrams
+
+### 1. Complete Application Architecture
 
 ```mermaid
 flowchart TB
@@ -51,16 +65,16 @@ flowchart TB
     end
 
     subgraph AL["Application & State Layer"]
-        SVC["AnveshanService (Timeouts & Typed RPC)"]
+        SVC["AnveshanService (Typed RPC + 15s Timeouts)"]
         LOC["LocationService (Geolocator / Web Fallback)"]
         STYLE["MapStyleLoader (Dark World JSON + Esri Satellite)"]
         MOTION["AnveshanMotion & AnveshanPageRoute"]
-        CLI_AUTH["FlutterAuthSessionManager & Serverpod Client"]
+        SESS["FlutterAuthSessionManager & Serverpod Client"]
     end
 
     subgraph CL["Communication Layer (aneshannnn_client)"]
-        RPC["Serverpod Typed RPC Endpoints (HTTPS/JSON)"]
-        STRM["Serverpod Streaming Channel (watchExpedition)"]
+        RPC["Typed Serverpod RPC Endpoints"]
+        STRM["Serverpod Stream (watchExpedition)"]
     end
 
     subgraph BL["Backend Layer (aneshannnn_server - Serverpod 4.2.0)"]
@@ -70,25 +84,25 @@ flowchart TB
         EP_EXP["ExpeditionEndpoint"]
         EP_STR["StreetViewEndpoint"]
         EP_PLY["PlayerEndpoint"]
-        SVC_PROG["ProgressionService & Geo/XP Utils"]
-        SVC_SEED["Seeders & HeritageDeduplicationService"]
+        PROG["ProgressionService & Geo/XP Utils"]
+        SEED["Seeders & HeritageDeduplicationService"]
     end
 
     subgraph DL["Database & Cache Layer"]
-        PG[("PostgreSQL 16\nuser_profiles, player_progress,\nheritage_sites, heritage_enrichments,\nhistorical_facts, challenges,\nchallenge_submissions, expeditions,\nexpedition_members, expedition_destinations,\nexpedition_states, expedition_geo_guesses,\nmystery_locations, street_view_*")]
-        RED[("Redis 6.2\nReal-Time Pub/Sub & Caching")]
+        PG[("PostgreSQL 16")]
+        RD[("Redis 6.2")]
     end
 
-    subgraph EL["External Services Layer"]
-        OFM["OpenFreeMap (Vector Tiles & Fonts)"]
-        ESRI["Esri World Imagery (Satellite Tiles)"]
+    subgraph EL["External Services"]
+        OFM["OpenFreeMap"]
+        ESRI["Esri World Imagery"]
         MAP["Mapillary Graph API v4"]
-        WIKI["Wikipedia / Wikidata / Wikimedia Commons"]
-        SMTP["Gmail SMTP (STARTTLS Port 587)"]
-        UNESCO["UNESCO whc001 Dataset (CC BY-SA 4.0)"]
+        WIKI["Wikipedia / Wikidata / Wikimedia"]
+        SMTP["Gmail SMTP (STARTTLS 587)"]
+        UNESCO["UNESCO whc001 Dataset"]
     end
 
-    UI_AUTH --> CLI_AUTH
+    UI_AUTH --> SESS
     UI_SHELL --> UI_EXP & UI_CHG & UI_MP & UI_PROF
     UI_EXP --> UI_DET
     UI_CHG --> UI_GEO
@@ -96,28 +110,21 @@ flowchart TB
     UI_EXP & UI_MP --> LOC
     UI_EXP & UI_GEO & UI_MP --> STYLE
     UI_SHELL --> MOTION
-
     SVC --> RPC
-    UI_MP --> STRM
-    CLI_AUTH --> RPC
-
+    SESS --> RPC
+    UI_MP <--> STRM
     RPC --> EP_AUTH & EP_HER & EP_CHG & EP_EXP & EP_STR & EP_PLY
     STRM <--> EP_EXP
-    EP_CHG & EP_EXP & EP_STR --> SVC_PROG
+    EP_CHG & EP_EXP & EP_STR --> PROG
     EP_HER & EP_CHG & EP_EXP & EP_STR & EP_PLY --> PG
-    EP_EXP <--> RED
-    SVC_SEED --> PG & UNESCO
-
+    EP_EXP <--> RD
+    SEED --> PG & UNESCO
     EP_AUTH --> SMTP
     EP_HER & EP_STR --> MAP & WIKI
     UI_EXP & UI_GEO & UI_MP --> OFM & ESRI
 ```
 
----
-
-## Core User & Data Flows
-
-### A. User Authentication Flow
+### 2. Authentication & Registration
 
 ```mermaid
 flowchart LR
@@ -125,46 +132,58 @@ flowchart LR
     B -- Yes --> C["client.player.ensureMyProfile()"]
     B -- No --> D["SignInScreen: Register / Login / OTP"]
     D --> E["EmailIdpEndpoint (Argon2id + Gmail SMTP OTP)"]
-    E -- "Invalid Code / Password" --> F["Show Auth Error & Retry"]
+    E -- "Invalid Code / Credentials" --> F["Display Auth Error & Retry"]
     F --> D
     E -- Verified --> G["JWT Session Issued"]
     G --> C
-    C --> H{"Profile Exists?"}
+    C --> H{"UserProfile Exists?"}
     H -- No --> I["Idempotent Transaction: Create UserProfile + PlayerProgress"]
-    H -- Yes --> J["Load HomeShell"]
+    H -- Yes --> J["Enter HomeShell"]
     I --> J
 ```
 
-### B. Heritage Discovery Flow
+### 3. Heritage Discovery
 
 ```mermaid
 flowchart LR
-    A["Open Explore Tab"] --> B["Load MapStyleLoader + Request Foreground GPS"]
-    B --> C["HeritageEndpoint.queryGlobalSites (Zoom + Bounds + Filters)"]
-    C -- Error / Timeout --> D["Show Error Banner + Retry Button"]
+    A["Open Explore Tab"] --> B["MapStyleLoader + Foreground GPS Check"]
+    B --> C["HeritageEndpoint.queryGlobalSites"]
+    C -- Error / Timeout --> D["Error Banner + Retry"]
     D --> C
-    C -- Success --> E["Sync Teardrop Pins / Clusters on MapLibre"]
-    E --> F["Render Synchronized Vertical Heritage List"]
-    F --> G["Tap Pin or Card"]
-    G --> H["HeritageDetailScreen (Enrichment, Facts, Gallery, Mapillary)"]
+    C -- Success --> E["Sync Teardrop Pins & Clusters on MapLibre"]
+    E --> F["Render Vertical Heritage List"]
+    F --> G["Tap Pin or List Card"]
+    G --> H["HeritageDetailScreen (Facts, Gallery, Mapillary)"]
 ```
 
-### C. Quiz & Gamification Flow
+### 4. Quiz & XP Progression
 
 ```mermaid
 flowchart LR
-    A["Select Country / Category / Heritage Site"] --> B["ChallengeEndpoint.getChallengesForSite (Sanitized)"]
-    B --> C["Display Question / Image / Options"]
-    C --> D["Submit Answer to Server"]
-    D --> E["Server Validates Expected Answer"]
-    E -- Correct & First Approval --> F["Award XP + Update Level & Rank"]
-    E -- Already Completed --> G["Record Attempt (0 Duplicate XP)"]
-    E -- Incorrect --> H["Record Rejected Attempt (0 XP)"]
+    A["Select Country / Category / Site"] --> B["ChallengeEndpoint.getChallengesForSite"]
+    B --> C["Render Question / Options / Image"]
+    C --> D["ChallengeEndpoint.submitAnswer"]
+    D --> E{"Server Answer Match?"}
+    E -- "Yes (First Approval)" --> F["Award XP + Update Level & Rank"]
+    E -- "Yes (Replay)" --> G["Record Approved (0 Duplicate XP)"]
+    E -- No --> H["Record Rejected (0 XP)"]
     F --> I["ProgressionService Evaluates Achievements & Titles"]
-    F & G & H --> J["Return Explanation + Attribution & Auto-Advance"]
+    F & G & H --> J["Show Explanation + Attribution & Auto-Advance"]
 ```
 
-### D. Multiplayer Expedition Flow
+### 5. GeoGuessr Gameplay
+
+```mermaid
+flowchart LR
+    A["Start 5-Round GeoGuessr"] --> B["StreetViewEndpoint.startGame (Global Country-Diverse Pool)"]
+    B --> C["Resolve Mapillary Street Photo or Verified UNESCO Photo"]
+    C --> D["Return StreetViewRoundView (Target Coordinates Hidden)"]
+    D --> E["Player Picks Monument & Pins Guess on MapLibre"]
+    E --> F["submitGuess -> Server Haversine Distance & 1 km Check"]
+    F --> G["Reveal Actual Coordinates, Distance, Score & Award XP"]
+```
+
+### 6. Multiplayer Expedition Lifecycle
 
 ```mermaid
 stateDiagram-v2
@@ -173,43 +192,53 @@ stateDiagram-v2
     heritageIntro --> heritageVideo: advanceStage
     heritageVideo --> historicalDiscovery: advanceStage
     historicalDiscovery --> teamQuiz: advanceStage
-    teamQuiz --> teamQuiz: Next synchronized question (up to 4)
-    teamQuiz --> geoguessr: All quiz rounds done
-    geoguessr --> siteResults: advanceStage (1 km Haversine scoring)
+    teamQuiz --> teamQuiz: Next synchronized question
+    teamQuiz --> geoguessr: All quiz rounds completed
+    geoguessr --> siteResults: advanceStage
     siteResults --> nextSite: advanceStage
-    nextSite --> heritageIntro: More destinations in itinerary
-    nextSite --> completed: Final destination finished
+    nextSite --> heritageIntro: Next site in itinerary
+    nextSite --> completed: Final site completed
     completed --> [*]
 ```
 
-### E. Global GeoGuessr Flow
+### 7. Database Relationships
 
 ```mermaid
-flowchart LR
-    A["Start 5-Round GeoGuessr"] --> B["StreetViewEndpoint.startGame (Global Pool, Country Diversity, Anti-Repeat)"]
-    B --> C["Resolve Mapillary Street Photo or Verified UNESCO Photo"]
-    C --> D["Send Sanitized Round View (No Target Coordinates)"]
-    D --> E["Player Selects Monument & Pins Guess on MapLibre (60s Timer)"]
-    E --> F["submitGuess -> Server Haversine Distance & 1 km Check"]
-    F --> G["Reveal Actual Location, Distance, Score & Award XP"]
+erDiagram
+    UserProfile ||--|| PlayerProgress : has
+    UserProfile ||--o{ ChallengeSubmission : submits
+    UserProfile ||--o{ Expedition : hosts
+    UserProfile ||--o{ ExpeditionMember : joins
+    UserProfile ||--o{ StreetViewGame : plays
+    HeritageSite ||--o| HeritageEnrichment : enriches
+    HeritageSite ||--o{ HistoricalFact : documents
+    HeritageSite ||--o{ Challenge : contains
+    HeritageSite ||--o{ MysteryLocation : maps_to
+    Challenge ||--o{ ChallengeSubmission : receives
+    Expedition ||--|| ExpeditionState : tracks
+    Expedition ||--o{ ExpeditionMember : includes
+    Expedition ||--o{ ExpeditionDestination : itineraries
+    Expedition ||--o{ ExpeditionGeoGuess : records
+    StreetViewGame ||--o{ StreetViewRound : contains
+    StreetViewRound ||--o{ StreetViewGuess : evaluates
 ```
 
 ---
 
 ## Technology Stack
 
-| Category | Technology |
-|---|---|
-| **Mobile & Web Frontend** | Flutter (`^3.44.4`), Dart (`^3.12.2`) |
-| **Backend Framework** | Serverpod `4.2.0` (`serverpod`, `serverpod_cloud_storage`) |
-| **Authentication** | `serverpod_auth_idp_server` & `serverpod_auth_idp_flutter` (`4.2.0`, Email + Argon2id + JWT) |
-| **Database & Cache** | PostgreSQL 16 (`ghcr.io/serverpod/postgres:16`), Redis `6.2.6` |
-| **Interactive Mapping** | `maplibre_gl: ^0.28.1`, `flutter_map: ^8.4.0`, `latlong2: ^0.10.1` |
-| **Map Styles & Satellite** | OpenFreeMap vector tiles & fonts, Esri World Imagery raster tiles |
-| **Street-Level & Media APIs** | Mapillary Graph API v4, Wikipedia REST API, Wikidata SPARQL, Wikimedia Commons |
-| **Geolocation** | `geolocator: ^14.0.1` (foreground GPS with conditional Web fallback) |
-| **Email Delivery** | Gmail SMTP (`smtp.gmail.com:587`, STARTTLS) |
-| **Containerization & Testing** | Docker Compose, `serverpod_test: 4.2.0`, `test: ^1.25.5`, `flutter_test` |
+| Category | Technology | Verified Version / Details |
+|---|---|---|
+| **Mobile & Web UI** | Flutter / Dart | Flutter `^3.44.4`, Dart `^3.12.2` |
+| **Backend Framework** | Serverpod | `4.2.0` (`serverpod`, `serverpod_cloud_storage`) |
+| **Authentication** | Serverpod Auth IDP | `4.2.0` (Email OTP, Argon2id, JWT refresh tokens) |
+| **Database** | PostgreSQL | `ghcr.io/serverpod/postgres:16` |
+| **Cache & Streams** | Redis | `redis:6.2.6` (`watchExpedition` pub/sub) |
+| **Map Rendering** | MapLibre GL | `maplibre_gl: ^0.28.1` (`flutter_map: ^8.4.0` fallback) |
+| **Map Styles & Tiles** | OpenFreeMap & Esri | OpenFreeMap dark vector + Esri World Imagery raster |
+| **Location Services** | Geolocator | `geolocator: ^14.0.1` (conditional Web fallback) |
+| **Email & Media APIs** | Gmail SMTP & Open APIs | Gmail STARTTLS `587`, Mapillary v4, Wikipedia, Wikidata, Commons |
+| **Containers & Testing** | Docker & Dart/Flutter Test | Docker Compose, `serverpod_test: 4.2.0`, `flutter_test` |
 
 ---
 
@@ -217,125 +246,141 @@ flowchart LR
 
 ```text
 .
-├── aneshannnn_flutter/          # KAALQUEST Flutter client (Android, iOS, Web)
-│   ├── assets/map_styles/       # Bundled MapLibre dark world Style JSON
-│   ├── lib/screens/             # Explore, Challenges, GeoGuessr, Expeditions, Profile, Sign-In
-│   ├── lib/services/            # AnveshanService (typed RPC + timeouts), LocationService
+├── aneshannnn_flutter/          # KAALQUEST Flutter app
+│   ├── assets/map_styles/       # Bundled dark world MapLibre Style JSON
+│   ├── lib/screens/             # Explore, Challenges, GeoGuessr, Expeditions, Profile, SignIn
+│   ├── lib/services/            # AnveshanService, conditional LocationService
 │   ├── lib/widgets/             # Map overlays, Expedition stages, StreetViewPanorama, Transitions
-│   └── test/                    # Flutter widget & navigation tests
-├── aneshannnn_client/           # Auto-generated Serverpod protocol & endpoint client
+│   └── test/                    # 27 Flutter widget & navigation tests
+├── aneshannnn_client/           # Auto-generated Serverpod client & protocol
 ├── aneshannnn_server/           # Serverpod 4.2.0 backend
-│   ├── assets/data/             # Official UNESCO whc001 dataset (CC BY-SA 4.0)
+│   ├── assets/data/             # Official UNESCO whc001 dataset
 │   ├── config/                  # development.yaml, production.yaml, passwords.yaml (gitignored)
-│   ├── lib/src/endpoints/       # Heritage, Challenge, Expedition, StreetView, Player endpoints
+│   ├── lib/src/endpoints/       # heritage, challenge, expedition, street_view, player endpoints
 │   ├── lib/src/models/          # .spy.yaml database & DTO models
 │   ├── lib/src/services/        # Seeders, Deduplication, Progression, Mapillary, Wiki, SMTP
 │   ├── migrations/              # Additive PostgreSQL migrations
-│   └── test/                    # Unit & integration test suites
-└── .gitignore                   # Root exclusions for passwords, .env, keystores, and build artifacts
+│   └── test/                    # 49 unit & integration tests
+└── docs/                        # Detailed architecture, DB, API, dev, security, deploy, troubleshooting docs
 ```
 
 ---
 
-## Setup & Local Development
+## Database Architecture
 
-### Prerequisites
-- Flutter SDK (`3.44+`) and Dart SDK (`3.12+`)
-- Docker Desktop (running PostgreSQL 16 and Redis 6.2)
-- Serverpod CLI `4.2.0` (`dart pub global activate serverpod_cli 4.2.0`)
+KAALQUEST defines 16 PostgreSQL tables in `.spy.yaml` models (`user_profiles`, `player_progress`, `heritage_sites`, `heritage_enrichments`, `historical_facts`, `challenges`, `challenge_submissions`, `expeditions`, `expedition_members`, `expedition_destinations`, `expedition_states`, `expedition_geo_guesses`, `mystery_locations`, `street_view_games`, `street_view_rounds`, `street_view_guesses`). Startup seeders import the official UNESCO `whc001` dataset idempotently alongside regional Indian/Maharashtra sites and reconcile overlapping entries via `HeritageDeduplicationService`. See [docs/DATABASE.md](docs/DATABASE.md).
 
-### 1. Start Database & Cache
+---
+
+## Installation & Local Development
+
 ```powershell
-cd aneshannnn_server
+# 1. Start PostgreSQL 16 and Redis 6.2
+cd D:\aneshannnn\aneshannnn_server
 docker compose up -d
-```
 
-### 2. Configure Local Secrets
-Create/populate `aneshannnn_server/config/passwords.yaml` (never committed to Git):
-- `database`, `redis`, `serviceSecret` (matching `docker-compose.yaml`)
-- `emailSecretHashPepper`, `jwtHmacSha512PrivateKey`, `jwtRefreshTokenHashPepper`
-- `gmailSmtpUsername`, `gmailSmtpAppPassword` (Gmail App Password for OTP delivery)
-- `mapillaryAccessToken` (optional server-side Mapillary Graph API v4 token)
-
-### 3. Apply Migrations & Start Backend
-```powershell
-cd aneshannnn_server
+# 2. Install server dependencies, generate protocol, apply migrations, and start backend
 dart pub get
+serverpod generate
 dart run bin/main.dart --apply-migrations --role=maintenance
 dart run bin/main.dart
-```
-The server starts on `http://localhost:8080` (API), `8081` (Insights), and `8082` (Web) and idempotently seeds verified heritage sites, challenges, historical facts, and mystery locations on first startup.
 
-### 4. Run KAALQUEST Flutter App
-```powershell
-cd aneshannnn_flutter
+# 3. Run KAALQUEST Flutter app (new terminal)
+cd D:\aneshannnn\aneshannnn_flutter
 flutter pub get
-# Desktop / Emulator:
 flutter run
-# Physical Android device on same Wi-Fi (replace with host LAN IP):
+# For physical Android device on same Wi-Fi:
 flutter run --dart-define=SERVER_URL=http://<HOST_LAN_IP>:8080/
 ```
 
----
-
-## Security Architecture
-
-- **Zero Client-Side Secrets**: SMTP credentials, Mapillary OAuth tokens, JWT private keys, and DB/Redis passwords reside exclusively in `aneshannnn_server/config/passwords.yaml` (gitignored) or Serverpod Cloud secret storage.
-- **Server-Authoritative Gameplay**: Expected quiz answers and explanations are stripped before delivery and returned only after submission. GeoGuessr target coordinates are never sent in `StreetViewRoundView`. XP, levels, achievements, and 1 km Haversine scoring are computed inside PostgreSQL transactions with row-level locking (`LockMode.forUpdate`) to prevent duplicate XP awards.
-- **GitHub & Keystore Protection**: Root and server `.gitignore` rules exclude `passwords.yaml`, `.env*`, `*.jks`, `*.keystore`, `*.pem`, `*.key`, and `key.properties`.
+See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for full prerequisites, secret setup (`config/passwords.yaml`), and emulator/device networking.
 
 ---
 
-## Testing
+# Development Challenges & How We Solved Them
 
-```powershell
-# Server static analysis & full integration/unit test suite (49 tests)
-cd aneshannnn_server
-dart analyze
-dart test
+Building KAALQUEST across Flutter, MapLibre GL, Serverpod 4.2.0, and Windows surfaced real engineering challenges:
 
-# Client static analysis
-cd ..\aneshannnn_client
-dart analyze
+- **MapLibre Black Map & Flickering**: Passing `'assets/map_styles/anveshan_dark_world.json'` directly to `MapLibreMap` caused `E/Mbgl {ParseStyle}: Failed to parse style: Invalid value. at offset 0`. Soft-keyboard animations also resized the root `Scaffold` and recreated the PlatformView. Fixed via `MapStyleLoader` (`rootBundle.loadString` + OpenFreeMap HTTPS fallback), `resizeToAvoidBottomInset: false` in `HomeShell`, `_KeyboardInsetPad`, and keyed `_ExploreMapSurface` isolation.
+- **GeoGuessr Global Pool & Attribution Overflow**: Initial GeoGuessr rounds picked only from 26 India-seeded `mystery_locations`, and long UNESCO/Wikimedia credits overflowed `StatusBadge`. Fixed `StreetViewEndpoint.startGame` to sample country-diversely across `214` countries (`externalImageUrl` + Mapillary), wrapped `StatusBadge` text in `Flexible`, and moved attribution into a bounded 2-line pill.
+- **Quiz Progression & Duplicate Heritage Records**: Fixed `ChallengeDetailScreen` auto-advance, `ChallengesScreen.didUpdateWidget` dropdown sync, and added `HeritageDeduplicationService` to merge `qutub-minar` with `unescoId: 233` (`Qutb Minar and its Monuments, Delhi`) while preserving all Indian/Maharashtra quizzes.
+- **Profile & Heritage Loading Resilience**: Added concurrency-safe `ensureMyProfile`, `15s` request timeouts in `AnveshanService`, and `_loadingInFlight` / `_sitesLoadSeq` request guards.
+- **Serverpod Build-Hook Cache Error**: Cleared corrupted `.dart_tool/hooks_runner` cache files causing `DependenciesHashFile._readFile` `FormatException: Unexpected character (at character 1)`.
 
-# Flutter static analysis & widget test suite (27 tests)
-cd ..\aneshannnn_flutter
-flutter analyze
-flutter test
-```
+Full technical details are documented in [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
 ---
 
-## Serverpod Cloud Deployment
+## Troubleshooting Table
 
-```powershell
-cd aneshannnn_server
-serverpod cloud auth login
-serverpod cloud launch
-serverpod cloud password set emailSecretHashPepper
-serverpod cloud password set jwtHmacSha512PrivateKey
-serverpod cloud password set jwtRefreshTokenHashPepper
-serverpod cloud password set gmailSmtpUsername
-serverpod cloud password set gmailSmtpAppPassword
-serverpod cloud password set mapillaryAccessToken
-serverpod cloud deploy
-```
-
----
-
-## Roadmap
-
-- Complete interactive physical-device verification of Serverpod Cloud production endpoints.
-- Expand community-verified heritage media and regional cultural trail packs.
-- Add offline caching for downloaded heritage briefs and site maps.
-- Introduce seasonal heritage expedition tournaments.
+| Problem | Likely cause | Resolution | Status |
+|---|---|---|---|
+| Black/blank Explore map (`Invalid value. at offset 0`) | Bare asset path passed to MapLibre `Style.Builder` | Load JSON via `MapStyleLoader` + OpenFreeMap fallback | Resolved |
+| Map flickers when keyboard opens | Root `Scaffold` resizing MapLibre PlatformView | `resizeToAvoidBottomInset: false` + `_KeyboardInsetPad` | Resolved |
+| RenderFlex overflow on small screens / attribution | Unbounded `Row`/`Text` in `StatusBadge` & dropdowns | `Flexible`, `isExpanded: true`, 2-line attribution pill | Resolved |
+| GeoGuessr showed only Indian sites | Only 26 Indian `mystery_locations` had `imageUrl` | Global country-diverse selection using verified UNESCO/Mapillary imagery | Resolved |
+| Mapillary street-level imagery unavailable | No Mapillary coverage at remote monuments | Honest UNESCO/Wikimedia photo fallback (never labeled street view) | Environment-dependent |
+| Duplicate Qutub Minar & missing Indian site quizzes | Overlapping seeder slugs & dropdown `didUpdateWidget` | `HeritageDeduplicationService` + keyed dropdown & endpoint fix | Resolved |
+| Profile / Heritage Sites stuck loading | Stopped local backend, `10.0.2.2` on physical phone, or concurrent init | `15s` timeouts, request guards, idempotent `ensureMyProfile` | Partially resolved |
+| Physical two-device multiplayer verification | Tested in automated 2-player Serverpod suite | Automated sync/reconnect tests pass; live 2-phone test pending | Partially resolved |
+| `flutter pub add geolocator` TLS / Web unsupported | Registry TLS failure & Web lacks native GPS | Conditional `LocationService` (`io` vs Web `unsupported`) | Resolved |
+| `DependenciesHashFile._readFile` `FormatException` | Corrupted `.dart_tool/hooks_runner` cache file | Stopped server and removed malformed hook cache file | Resolved |
+| Intermittent Windows BSOD during dev | Host network filter driver instability | Host driver debugging outside app scope | Environment-dependent |
+| GitHub push rejected (`GH007`) / remote not found | Personal email in commit author or wrong remote URL | Use GitHub noreply email & verify `git remote -v` | Environment-dependent |
+| README Markdown rendering as raw text | Escaped headings or unclosed Mermaid fences | Unescaped ATX headings & balanced `mermaid` fences | Resolved |
 
 ---
 
-## Data Attribution & Licensing
+## Testing & Validation
+
+- **Server (`aneshannnn_server`)**: `dart analyze` (`No issues found!`) and `dart test` → **49/49 passed** (authentication, Argon2id, Gmail SMTP templates, global UNESCO seeding, deduplication, Indian/Maharashtra/global quizzes, 2-player multiplayer expeditions, GeoGuessr Haversine & coordinate-hiding).
+- **Client (`aneshannnn_client`)**: `dart analyze` → `No issues found!`.
+- **Flutter (`aneshannnn_flutter`)**: `flutter analyze` (`No issues found!`) and `flutter test` → **27/27 passed** (map markers, style switcher, overflow checks, GeoGuessr attribution, iOS-inspired navigation transitions).
+- **Android Build**: `flutter build apk --debug` and `flutter build apk --release` both compiled cleanly.
+- **Physical Device**: Redmi Note 14 5G (`CYZXDUSCUKLV9H79`) verified APK install and clean launch (`0` `Mbgl:E` style errors); full interactive multi-account and two-phone walk-through remains manual.
+
+---
+
+## Security
+
+All credentials (`database`, `redis`, `serviceSecret`, `emailSecretHashPepper`, `jwtHmacSha512PrivateKey`, `jwtRefreshTokenHashPepper`, `gmailSmtpUsername`, `gmailSmtpAppPassword`, `mapillaryAccessToken`) are isolated in gitignored `aneshannnn_server/config/passwords.yaml` or Serverpod Cloud secret storage. Passwords use native Argon2id, quiz answers and GeoGuessr target coordinates are stripped until server validation, and root `.gitignore` blocks `.env*`, keystores, and credentials. See [docs/SECURITY.md](docs/SECURITY.md).
+
+---
+
+## Cloud Deployment
+
+- **Local Backend**: Operational (`Serverpod 4.2.0` + Docker PostgreSQL/Redis)
+- **GitHub Repository**: Local Git initialized (`main` branch, awaiting initial commit/push approval)
+- **Serverpod Cloud CLI**: Installed (`4.2.0`)
+- **Cloud Auth, Project Launch, Secrets & Deploy**: Pending interactive `serverpod cloud auth login` → `serverpod cloud launch` → `serverpod cloud password set` → `serverpod cloud deploy`. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+---
+
+## Screenshots
+
+> Add real device captures here after your final physical-device walk-through:
+> - `[Explore Map — Default & Satellite]` (`docs/screenshots/explore_map.png` — placeholder)
+> - `[Heritage Detail & Wikimedia Gallery]` (`docs/screenshots/heritage_detail.png` — placeholder)
+> - `[Challenges & Explanations]` (`docs/screenshots/challenges.png` — placeholder)
+> - `[Global GeoGuessr]` (`docs/screenshots/geoguessr.png` — placeholder)
+> - `[Multiplayer Expedition Room]` (`docs/screenshots/multiplayer_expedition.png` — placeholder)
+> - `[Explorer Profile & Leaderboards]` (`docs/screenshots/profile.png` — placeholder)
+
+---
+
+## Documentation
+
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Database Schema & Seeders](docs/DATABASE.md)
+- [Backend API Reference](docs/API.md)
+- [Local Development Guide](docs/DEVELOPMENT.md)
+- [Development Challenges & Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Security Architecture](docs/SECURITY.md)
+- [Serverpod Cloud Deployment](docs/DEPLOYMENT.md)
+
+---
+
+## Attribution & Licensing
 
 - **UNESCO World Heritage Centre**: Official World Heritage List (`whc001`, [data.unesco.org](https://data.unesco.org/explore/assets/whc001/)), licensed under **CC BY-SA 4.0**.
-- **Map Data & Satellite Imagery**: **OpenFreeMap** / **OpenStreetMap** contributors, **Esri, Maxar, Earthstar Geographics**, **Mapillary**, and **Wikimedia Commons / Wikipedia** contributors.
-#   K A A L Q U E S T  
- #   K A A L Q U E S T  
- 
+- **Maps, Satellite & Media**: **OpenFreeMap** / **OpenStreetMap** contributors, **Esri, Maxar, Earthstar Geographics**, **Mapillary**, and **Wikimedia Commons / Wikipedia** contributors.
