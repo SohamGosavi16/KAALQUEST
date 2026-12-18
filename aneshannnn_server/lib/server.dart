@@ -24,6 +24,10 @@ void run(List<String> args) async {
 
   const emailService = GmailSmtpService();
 
+  final useCloudEmailService =
+      pod.runMode == ServerpodRunMode.production ||
+      pod.runMode == ServerpodRunMode.staging;
+
   // Initialize authentication services for the server.
   // Token managers will be used to validate and issue authentication keys,
   // and the identity providers will be the authentication options available for users.
@@ -33,54 +37,62 @@ void run(List<String> args) async {
       JwtConfigFromPasswords(),
     ],
     identityProviderBuilders: [
-      // Configure the email identity provider with real Gmail SMTP delivery.
-      EmailIdpConfigFromPasswords(
-        sendRegistrationVerificationCode:
-            (
-              session, {
-              required email,
-              required accountRequestId,
-              required verificationCode,
-              required transaction,
-            }) async {
-              await emailService.sendVerificationEmail(
-                session,
-                recipientEmail: email,
-                verificationCode: verificationCode,
-                kind: VerificationEmailKind.registration,
-              );
-            },
-        sendPasswordResetVerificationCode:
-            (
-              session, {
-              required email,
-              required passwordResetRequestId,
-              required verificationCode,
-              required transaction,
-            }) async {
-              await emailService.sendVerificationEmail(
-                session,
-                recipientEmail: email,
-                verificationCode: verificationCode,
-                kind: VerificationEmailKind.passwordReset,
-              );
-            },
-        sendOtpLoginVerificationCode:
-            (
-              session, {
-              required email,
-              required otpLoginRequestId,
-              required verificationCode,
-              required transaction,
-            }) async {
-              await emailService.sendVerificationEmail(
-                session,
-                recipientEmail: email,
-                verificationCode: verificationCode,
-                kind: VerificationEmailKind.otpLogin,
-              );
-            },
-      ),
+      if (useCloudEmailService)
+        // Serverpod Cloud blocks outbound SMTP (port 587), so staging/production
+        // must send verification emails over HTTPS via Serverpod Cloud Email.
+        ServerpodCloudEmailIdpConfig(
+          appDisplayName: 'KAALQUEST',
+          runMode: pod.runMode,
+        )
+      else
+        // Preserve local development Gmail SMTP delivery.
+        EmailIdpConfigFromPasswords(
+          sendRegistrationVerificationCode:
+              (
+                session, {
+                required email,
+                required accountRequestId,
+                required verificationCode,
+                required transaction,
+              }) async {
+                await emailService.sendVerificationEmail(
+                  session,
+                  recipientEmail: email,
+                  verificationCode: verificationCode,
+                  kind: VerificationEmailKind.registration,
+                );
+              },
+          sendPasswordResetVerificationCode:
+              (
+                session, {
+                required email,
+                required passwordResetRequestId,
+                required verificationCode,
+                required transaction,
+              }) async {
+                await emailService.sendVerificationEmail(
+                  session,
+                  recipientEmail: email,
+                  verificationCode: verificationCode,
+                  kind: VerificationEmailKind.passwordReset,
+                );
+              },
+          sendOtpLoginVerificationCode:
+              (
+                session, {
+                required email,
+                required otpLoginRequestId,
+                required verificationCode,
+                required transaction,
+              }) async {
+                await emailService.sendVerificationEmail(
+                  session,
+                  recipientEmail: email,
+                  verificationCode: verificationCode,
+                  kind: VerificationEmailKind.otpLogin,
+                );
+              },
+        ),
     ],
   );
 

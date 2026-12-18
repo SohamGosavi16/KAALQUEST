@@ -34,31 +34,6 @@ class StreetViewEndpoint extends Endpoint {
     int? expeditionId,
   }) async {
     final profile = await requireUserProfile(session);
-    final activeLocations = await MysteryLocation.db.find(
-      session,
-      where: (t) => t.isActive.equals(true),
-    );
-    if (activeLocations.length < 4) {
-      throw StateError(
-        'At least 4 active mystery locations are required to start a game.',
-      );
-    }
-
-    final allSites = await HeritageSite.db.find(
-      session,
-      where: (t) => t.isActive.equals(true),
-    );
-    final siteById = {
-      for (final s in allSites)
-        if (s.id != null &&
-            s.latitude.isFinite &&
-            s.longitude.isFinite &&
-            s.latitude >= -90 &&
-            s.latitude <= 90 &&
-            s.longitude >= -180 &&
-            s.longitude <= 180)
-          s.id!: s,
-    };
 
     // Avoid repeating locations from the player's last 3 games when possible.
     final recentGames = await StreetViewGame.db.find(
@@ -82,6 +57,58 @@ class StreetViewEndpoint extends Endpoint {
       }
     }
 
+    // Fetch a bounded random sample of active mystery locations instead of
+    // loading all 6,900+ rows into memory. Prioritize entries with existing
+    // imagery so round 1 starts without slow external API calls.
+    final safeRequestedRounds = rounds.clamp(1, 20);
+    final candidateLimit = (safeRequestedRounds * 12 + recentLocIds.length)
+        .clamp(60, 120);
+    final candidateRows = await session.db.unsafeQuery(
+      'SELECT "id" FROM "mystery_locations" '
+      'WHERE "isActive" = true '
+      'ORDER BY ("imageUrl" IS NOT NULL AND length(trim("imageUrl")) > 0) DESC, random() '
+      'LIMIT @limit',
+      parameters: QueryParameters.named({'limit': candidateLimit}),
+    );
+    final candidateIds = candidateRows
+        .map((r) => r.first)
+        .whereType<int>()
+        .toSet();
+    if (candidateIds.length < 4) {
+      throw StateError(
+        'At least 4 active mystery locations are required to start a game.',
+      );
+    }
+
+    final activeLocations = await MysteryLocation.db.find(
+      session,
+      where: (t) => t.id.inSet(candidateIds),
+    );
+    if (activeLocations.length < 4) {
+      throw StateError(
+        'At least 4 active mystery locations are required to start a game.',
+      );
+    }
+
+    final candidateSiteIds = activeLocations
+        .map((l) => l.heritageSiteId)
+        .toSet();
+    final allSites = await HeritageSite.db.find(
+      session,
+      where: (t) => t.id.inSet(candidateSiteIds) & t.isActive.equals(true),
+    );
+    final siteById = {
+      for (final s in allSites)
+        if (s.id != null &&
+            s.latitude.isFinite &&
+            s.longitude.isFinite &&
+            s.latitude >= -90 &&
+            s.latitude <= 90 &&
+            s.longitude >= -180 &&
+            s.longitude <= 180)
+          s.id!: s,
+    };
+
     final validLocations = activeLocations.where((l) {
       final site = siteById[l.heritageSiteId];
       if (site == null) return false;
@@ -93,7 +120,7 @@ class StreetViewEndpoint extends Endpoint {
           l.longitude <= 180;
     }).toList();
 
-    final roundCount = rounds.clamp(1, validLocations.length);
+    final roundCount = safeRequestedRounds.clamp(1, validLocations.length);
 
     final eligibleGlobal = validLocations.where((l) {
       final hasLocImg = l.imageUrl != null && l.imageUrl!.trim().isNotEmpty;
@@ -135,37 +162,39 @@ class StreetViewEndpoint extends Endpoint {
     }
 
     final now = DateTime.now().toUtc();
-    for (var i = 0; i < chosenLocations.length; i++) {
-      var loc = chosenLocations[i];
-      final isStaleMapillary =
-          loc.imagerySource == 'mapillary' &&
-          now.difference(loc.updatedAt).inHours >= 12;
-      if (loc.imageUrl == null ||
-          loc.imageUrl!.trim().isEmpty ||
-          isStaleMapillary) {
-        try {
-          loc = await MysteryLocationSeeder.refreshLocationImagery(
-            session,
-            loc,
-          );
-        } catch (_) {}
-        if (loc.imageUrl == null || loc.imageUrl!.trim().isEmpty) {
-          final site = siteById[loc.heritageSiteId];
-          final extUrl = site?.externalImageUrl?.trim();
-          if (extUrl != null && extUrl.isNotEmpty) {
-            loc
-              ..imageUrl = extUrl
-              ..imagerySource = 'unesco'
-              ..attribution =
-                  site?.attribution ?? 'UNESCO World Heritage Centre'
-              ..isPanoramic = false
-              ..updatedAt = now;
-            loc = await MysteryLocation.db.updateRow(session, loc);
+    await Future.wait(
+      List.generate(chosenLocations.length, (i) async {
+        var loc = chosenLocations[i];
+        final isStaleMapillary =
+            loc.imagerySource == 'mapillary' &&
+            now.difference(loc.updatedAt).inHours >= 12;
+        if (loc.imageUrl == null ||
+            loc.imageUrl!.trim().isEmpty ||
+            isStaleMapillary) {
+          try {
+            loc = await MysteryLocationSeeder.refreshLocationImagery(
+              session,
+              loc,
+            ).timeout(const Duration(seconds: 6));
+          } catch (_) {}
+          if (loc.imageUrl == null || loc.imageUrl!.trim().isEmpty) {
+            final site = siteById[loc.heritageSiteId];
+            final extUrl = site?.externalImageUrl?.trim();
+            if (extUrl != null && extUrl.isNotEmpty) {
+              loc
+                ..imageUrl = extUrl
+                ..imagerySource = 'unesco'
+                ..attribution =
+                    site?.attribution ?? 'UNESCO World Heritage Centre'
+                ..isPanoramic = false
+                ..updatedAt = now;
+              loc = await MysteryLocation.db.updateRow(session, loc);
+            }
           }
+          chosenLocations[i] = loc;
         }
-        chosenLocations[i] = loc;
-      }
-    }
+      }),
+    );
 
     final firstRound = await session.db.transaction((transaction) async {
       final game = await StreetViewGame.db.insertRow(
