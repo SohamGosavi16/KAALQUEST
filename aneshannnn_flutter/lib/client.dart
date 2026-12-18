@@ -9,9 +9,17 @@ import 'package:serverpod_flutter/serverpod_flutter.dart';
 //
 // On an Android emulator without SERVER_URL, localhost is automatically
 // mapped to 10.0.2.2 (the host machine loopback alias).
+//
+// In release builds without an explicit SERVER_URL override, default to the
+// Serverpod Cloud production API URL while keeping assets/config.json for
+// local development.
+const _productionServerUrl = 'https://kaalquest.api.serverpod.space/';
+
 Future<String> resolveServerUrl() async {
   const envUrl = String.fromEnvironment('SERVER_URL');
-  var raw = envUrl.isNotEmpty ? envUrl : await getServerUrl();
+  var raw = envUrl.isNotEmpty
+      ? envUrl
+      : (kReleaseMode ? _productionServerUrl : await getServerUrl());
 
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
     final uri = Uri.tryParse(raw);
