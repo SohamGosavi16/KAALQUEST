@@ -1,0 +1,13 @@
+### A geographic cluster of heritage sites at low zoom levels.
+class: HeritageCluster
+fields:
+  ### Cluster center latitude.
+  latitude: double
+  ### Cluster center longitude.
+  longitude: double
+  ### Number of heritage sites in this cluster.
+  count: int
+  ### Representative site or region label.
+  label: String
+  ### Representative site ID when count == 1.
+  singleSiteId: int?

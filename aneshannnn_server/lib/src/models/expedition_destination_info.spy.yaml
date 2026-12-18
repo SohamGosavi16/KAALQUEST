@@ -1,0 +1,17 @@
+### Public-safe destination DTO with vote count and thumbnail for expedition lobby.
+class: ExpeditionDestinationInfo
+fields:
+  id: int
+  expeditionId: int
+  heritageSiteId: int
+  siteName: String
+  city: String
+  state: String
+  description: String
+  thumbnailUrl: String?
+  suggestedByProfileId: int
+  suggestedByUsername: String
+  isSelected: bool
+  orderIndex: int
+  voteCount: int
+  votedByMe: bool

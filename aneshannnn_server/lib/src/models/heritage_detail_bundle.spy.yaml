@@ -1,0 +1,11 @@
+### Complete heritage detail payload combining DB, Wikipedia/Wikidata,
+### Wikimedia Commons gallery, and Mapillary street-level imagery.
+class: HeritageDetailBundle
+fields:
+  site: HeritageSite
+  enrichment: HeritageEnrichment?
+  verifiedFacts: List<HistoricalFact>
+  gallery: List<HeritageImage>
+  streetImagery: List<StreetImageryItem>
+  streetImageryAvailable: bool
+  streetImageryNotice: String?

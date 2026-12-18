@@ -1,0 +1,16 @@
+### A single round within a StreetViewGame.
+class: StreetViewRound
+table: street_view_rounds
+fields:
+  game: StreetViewGame?, relation(onDelete=Cascade)
+  roundNumber: int
+  mysteryLocation: MysteryLocation?, relation(onDelete=Restrict)
+  optionSiteIdsJson: String
+  optionNamesJson: String
+  startedAt: DateTime, default=now
+  expiresAt: DateTime
+  isLocked: bool, default=false
+indexes:
+  sv_round_game_num_idx:
+    fields: gameId, roundNumber
+    unique: true

@@ -1,0 +1,6 @@
+enum: StreetViewGameStatus
+serialized: byName
+values:
+  - active
+  - completed
+  - abandoned

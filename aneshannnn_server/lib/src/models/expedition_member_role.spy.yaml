@@ -1,0 +1,5 @@
+enum: ExpeditionMemberRole
+serialized: byName
+values:
+  - host
+  - member

@@ -1,0 +1,14 @@
+### Completed expedition summary for a player's expedition history.
+class: ExpeditionHistoryEntry
+fields:
+  expeditionId: int
+  title: String
+  roomCode: String
+  sitesVisitedCount: int
+  siteNames: List<String>
+  myScore: int
+  myRank: int
+  totalMembers: int
+  geoGuessesCount: int
+  geoCorrectCount: int
+  completedAt: DateTime

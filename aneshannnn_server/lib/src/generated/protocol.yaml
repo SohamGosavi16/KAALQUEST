@@ -1,0 +1,71 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+challenge:
+  - getChallengesForSite:
+  - getSitesForChallenges:
+  - getContentCoverageReport:
+  - getChallengeDetails:
+  - getCompletedChallengeIds:
+  - submitAnswer:
+  - submitPhoto:
+  - submitGps:
+expedition:
+  - createExpedition:
+  - joinExpedition:
+  - getExpeditionDetails:
+  - suggestDestination:
+  - toggleDestinationVote:
+  - confirmItinerary:
+  - startExpedition:
+  - advanceStage:
+  - submitExpeditionQuizAnswer:
+  - submitExpeditionGeoGuess:
+  - getExpeditionGeoResults:
+  - endExpedition:
+  - leaveExpedition:
+  - updatePresence:
+  - updateLocation:
+  - watchExpedition:
+heritage:
+  - findNearby:
+  - listActiveSites:
+  - queryGlobalSites:
+  - listCountries:
+  - getSiteDetails:
+  - getVerifiedFacts:
+  - getHistoricalFeed:
+  - getHeritageDetailBundle:
+  - getHeritageGallery:
+  - getStreetImagery:
+  - refreshHeritageMetadata:
+player:
+  - initializeProfile:
+  - getMyProfile:
+  - ensureMyProfile:
+  - updateProfile:
+  - getMyProgress:
+  - getMyStats:
+  - selectTitle:
+  - getLeaderboard:
+  - getExpeditionHistory:
+streetView:
+  - startGame:
+  - getRound:
+  - submitGuess:
+  - getMyHistory:
+  - getLeaderboard:
+greeting:
+  - hello:

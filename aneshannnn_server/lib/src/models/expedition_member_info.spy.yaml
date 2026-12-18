@@ -1,0 +1,13 @@
+### Public-safe expedition member summary (omits authUserId and private fields).
+class: ExpeditionMemberInfo
+fields:
+  id: int
+  expeditionId: int
+  userProfileId: int
+  username: String
+  displayName: String
+  avatarStoragePath: String?
+  role: ExpeditionMemberRole
+  isActive: bool
+  score: int
+  joinedAt: DateTime

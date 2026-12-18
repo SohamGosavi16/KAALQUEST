@@ -1,0 +1,6 @@
+enum: SubmissionStatus
+serialized: byName
+values:
+  - pending
+  - approved
+  - rejected

@@ -1,0 +1,27 @@
+### Application-level player profile linked 1:1 to Serverpod auth core user.
+class: UserProfile
+table: user_profiles
+fields:
+  ### Auth core user ID from serverpod_auth_core_user.
+  authUserId: UuidValue
+  ### Unique public username.
+  username: String
+  ### Display name shown in expeditions and leaderboards.
+  displayName: String
+  ### Object storage reference path for avatar image (never raw bytes).
+  avatarStoragePath: String?
+  ### Optional short explorer biography.
+  bio: String?
+  ### Preferred UI and narration language code.
+  preferredLanguage: String, default='en'
+  ### Creation timestamp.
+  createdAt: DateTime, default=now
+  ### Last update timestamp.
+  updatedAt: DateTime, default=now
+indexes:
+  user_profile_auth_user_id_idx:
+    fields: authUserId
+    unique: true
+  user_profile_username_idx:
+    fields: username
+    unique: true

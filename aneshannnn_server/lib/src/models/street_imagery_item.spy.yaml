@@ -1,0 +1,11 @@
+### Street-level imagery item returned by Mapillary Graph API v4.
+class: StreetImageryItem
+fields:
+  imageId: String
+  imageUrl: String
+  isPanoramic: bool
+  latitude: double
+  longitude: double
+  capturedAt: String?
+  creatorUsername: String?
+  attributionText: String

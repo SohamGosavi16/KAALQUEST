@@ -1,0 +1,18 @@
+### Real-time event broadcast over Serverpod expedition streams.
+class: ExpeditionEvent
+fields:
+  type: ExpeditionEventType
+  expeditionId: int
+  userProfileId: int?
+  username: String?
+  status: ExpeditionStatus?
+  challengeId: int?
+  xpAwarded: int?
+  isPresent: bool?
+  latitude: double?
+  longitude: double?
+  leaderboard: List<ExpeditionMemberInfo>?
+  destinations: List<ExpeditionDestinationInfo>?
+  gameState: ExpeditionState?
+  message: String?
+  timestamp: DateTime

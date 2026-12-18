@@ -1,0 +1,18 @@
+### Player location guess submitted during an expedition's GeoGuessr stage.
+class: ExpeditionGeoGuess
+table: expedition_geo_guesses
+fields:
+  expedition: Expedition?, relation(onDelete=Cascade)
+  heritageSiteId: int
+  userProfileId: int
+  username: String
+  guessedLatitude: double
+  guessedLongitude: double
+  distanceKm: double
+  isCorrect: bool, default=false
+  pointsAwarded: int
+  submittedAt: DateTime, default=now
+indexes:
+  expedition_geo_guess_unique_idx:
+    fields: expeditionId, heritageSiteId, userProfileId
+    unique: true

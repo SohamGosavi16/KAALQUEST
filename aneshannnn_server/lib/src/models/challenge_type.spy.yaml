@@ -1,0 +1,7 @@
+enum: ChallengeType
+serialized: byName
+values:
+  - photo
+  - quiz
+  - riddle
+  - gps

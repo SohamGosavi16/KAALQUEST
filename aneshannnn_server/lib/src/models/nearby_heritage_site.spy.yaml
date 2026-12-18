@@ -1,0 +1,5 @@
+### A heritage site paired with its computed distance from the query coordinate.
+class: NearbyHeritageSite
+fields:
+  site: HeritageSite
+  distanceMeters: double

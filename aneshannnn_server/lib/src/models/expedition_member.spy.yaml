@@ -1,0 +1,24 @@
+### Membership record linking a player to an expedition.
+class: ExpeditionMember
+table: expedition_members
+fields:
+  ### Expedition the player joined.
+  expedition: Expedition?, relation(onDelete=Cascade)
+  ### Player profile participating in the expedition.
+  userProfile: UserProfile?, relation(onDelete=Cascade)
+  ### Role inside the expedition (host or member).
+  role: ExpeditionMemberRole, default=member
+  ### Whether the player is currently active in the session.
+  isActive: bool, default=true
+  ### Points/XP earned inside this expedition.
+  score: int, default=0
+  ### Timestamp when the player joined.
+  joinedAt: DateTime, default=now
+  ### Timestamp when the player left (if applicable).
+  leftAt: DateTime?
+indexes:
+  expedition_member_unique_idx:
+    fields: expeditionId, userProfileId
+    unique: true
+  expedition_member_user_idx:
+    fields: userProfileId

@@ -1,0 +1,12 @@
+enum: ExpeditionStage
+serialized: byName
+values:
+  - lobby
+  - heritageIntro
+  - heritageVideo
+  - historicalDiscovery
+  - teamQuiz
+  - geoguessr
+  - siteResults
+  - nextSite
+  - completed

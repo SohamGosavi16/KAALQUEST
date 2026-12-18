@@ -1,0 +1,12 @@
+### Wikimedia Commons monument image with photographer and license attribution.
+class: HeritageImage
+fields:
+  title: String
+  thumbnailUrl: String
+  originalUrl: String
+  description: String?
+  photographer: String?
+  licenseName: String
+  licenseUrl: String?
+  commonsPageUrl: String
+  attributionText: String

@@ -1,0 +1,50 @@
+# Files and directories created by pub
+.dart_tool/
+.packages
+
+# Pubspec overrides
+pubspec_overrides.yaml
+
+# Agents
+.dart_skills/
+.agents/
+.claude/
+.gemini/
+.cursor/
+.vscode/mcp.json
+.codex/
+.mcp.json
+
+# Serverpod Cloud CLI
+.scloud/
+
+# Environment & Secret Files (never commit)
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/config/passwords.yaml
+**/config/firebase_service_account_key.json
+**/*credentials*.json
+*.token
+
+# Keystores, Signing & Private Certificates
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+**/android/key.properties
+
+# Build Outputs, Caches & Local IDE/Tooling Artifacts
+**/build/
+**/.gradle/
+**/.serverpod/
+.appstudio/
+.config/
+*.apk
+*.aab
+*.ipa
+*.log
+.DS_Store
+Thumbs.db

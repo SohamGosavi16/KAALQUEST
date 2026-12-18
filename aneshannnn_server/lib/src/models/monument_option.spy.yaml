@@ -1,0 +1,5 @@
+### Monument choice presented to the player during a Street View round.
+class: MonumentOption
+fields:
+  siteId: int
+  name: String

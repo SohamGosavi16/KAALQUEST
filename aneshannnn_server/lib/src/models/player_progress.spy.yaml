@@ -1,0 +1,38 @@
+### Aggregate player progression, XP, ranks, achievements, and site titles.
+class: PlayerProgress
+table: player_progress
+fields:
+  ### Owner user profile (1:1).
+  userProfile: UserProfile?, relation(onDelete=Cascade)
+  ### Total accumulated experience points.
+  totalXp: int, default=0
+  ### Current player level derived from XP.
+  level: int, default=1
+  ### Current rank title (e.g., Novice Explorer, Heritage Chronicler).
+  rankTitle: String, default='Novice Explorer'
+  ### Active player-selected display title.
+  selectedTitle: String?
+  ### JSON-encoded array of unlocked title names.
+  unlockedTitlesJson: String, default='["Novice Explorer"]'
+  ### Total distinct heritage sites discovered.
+  sitesDiscoveredCount: int, default=0
+  ### Total approved challenges completed.
+  challengesCompletedCount: int, default=0
+  ### Total expeditions completed.
+  expeditionsCompletedCount: int, default=0
+  ### JSON-encoded array of earned achievement IDs/objects.
+  achievementsJson: String, default='[]'
+  ### JSON-encoded map of siteId to earned site-specific title.
+  siteTitlesJson: String, default='{}'
+  ### Timestamp of most recent progress activity.
+  lastActivityAt: DateTime?
+  ### Creation timestamp.
+  createdAt: DateTime, default=now
+  ### Last update timestamp.
+  updatedAt: DateTime, default=now
+indexes:
+  player_progress_user_idx:
+    fields: userProfileId
+    unique: true
+  player_progress_xp_idx:
+    fields: totalXp

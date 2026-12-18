@@ -1,0 +1,18 @@
+### Sanitized Street View round view (omits answer and target coordinates).
+class: StreetViewRoundView
+fields:
+  roundId: int
+  gameId: int
+  roundNumber: int
+  totalRounds: int
+  panoramaId: String?
+  imagerySource: String?
+  imageUrl: String?
+  attribution: String?
+  isPanoramic: bool
+  imageryDate: String?
+  isStreetViewVerified: bool
+  options: List<MonumentOption>
+  startedAt: DateTime
+  expiresAt: DateTime
+  isLocked: bool

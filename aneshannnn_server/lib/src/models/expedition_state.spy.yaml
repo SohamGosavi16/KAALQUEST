@@ -1,0 +1,17 @@
+### Server-authoritative shared gameplay state for an expedition.
+class: ExpeditionState
+table: expedition_states
+fields:
+  expedition: Expedition?, relation(onDelete=Cascade)
+  stage: ExpeditionStage, default=lobby
+  currentDestinationIndex: int, default=0
+  currentHeritageSiteId: int?
+  currentChallengeId: int?
+  currentChallengeIndex: int, default=0
+  stageStartedAt: DateTime, default=now
+  stageDataJson: String?
+  updatedAt: DateTime, default=now
+indexes:
+  expedition_state_exp_idx:
+    fields: expeditionId
+    unique: true

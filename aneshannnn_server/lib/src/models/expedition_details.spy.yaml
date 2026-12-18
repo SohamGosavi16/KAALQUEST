@@ -1,0 +1,7 @@
+### Expedition details bundled with current member list, itinerary, and state.
+class: ExpeditionDetails
+fields:
+  expedition: Expedition
+  members: List<ExpeditionMemberInfo>
+  destinations: List<ExpeditionDestinationInfo>?
+  gameState: ExpeditionState?

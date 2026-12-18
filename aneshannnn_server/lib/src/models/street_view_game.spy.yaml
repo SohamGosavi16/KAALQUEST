@@ -1,0 +1,18 @@
+### A Street View Guess Challenge game session (single-player or expedition-linked).
+class: StreetViewGame
+table: street_view_games
+fields:
+  userProfile: UserProfile?, relation(onDelete=Cascade)
+  expeditionId: int?
+  status: StreetViewGameStatus, default=active
+  totalRounds: int, default=5
+  currentRoundIndex: int, default=1
+  totalScore: int, default=0
+  xpAwarded: int, default=0
+  startedAt: DateTime, default=now
+  completedAt: DateTime?
+indexes:
+  sv_game_user_status_idx:
+    fields: userProfileId, status
+  sv_game_expedition_idx:
+    fields: expeditionId

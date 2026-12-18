@@ -1,0 +1,34 @@
+### A multiplayer or solo expedition session at a heritage site.
+class: Expedition
+table: expeditions
+fields:
+  ### Unique room code used by players to join the expedition.
+  roomCode: String
+  ### Display title for the expedition.
+  title: String
+  ### Target heritage site for this expedition.
+  heritageSite: HeritageSite?, relation(onDelete=Cascade)
+  ### UserProfile who hosts and manages this expedition.
+  host: UserProfile?, relation(onDelete=Restrict)
+  ### Current lifecycle status of the expedition.
+  status: ExpeditionStatus, default=lobby
+  ### Maximum number of concurrent members allowed.
+  maxMembers: int, default=6
+  ### Whether the expedition is discoverable in public lobbies.
+  isPublic: bool, default=false
+  ### Timestamp when the expedition transitioned to active.
+  startedAt: DateTime?
+  ### Timestamp when the expedition ended.
+  endedAt: DateTime?
+  ### Creation timestamp.
+  createdAt: DateTime, default=now
+  ### Last update timestamp.
+  updatedAt: DateTime, default=now
+indexes:
+  expedition_room_code_idx:
+    fields: roomCode
+    unique: true
+  expedition_site_status_idx:
+    fields: heritageSiteId, status
+  expedition_host_idx:
+    fields: hostId

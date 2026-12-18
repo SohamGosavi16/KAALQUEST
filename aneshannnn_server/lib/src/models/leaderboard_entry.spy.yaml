@@ -1,0 +1,12 @@
+### Public-safe leaderboard entry for global, weekly, and party rankings.
+class: LeaderboardEntry
+fields:
+  rank: int
+  userProfileId: int
+  username: String
+  displayName: String
+  selectedTitle: String
+  totalXp: int
+  level: int
+  challengesCompleted: int
+  expeditionsCompleted: int

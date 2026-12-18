@@ -1,0 +1,18 @@
+### Suggested, voted, and host-confirmed heritage destination for an expedition.
+class: ExpeditionDestination
+table: expedition_destinations
+fields:
+  expedition: Expedition?, relation(onDelete=Cascade)
+  heritageSite: HeritageSite?, relation(onDelete=Cascade)
+  suggestedByProfileId: int
+  isSelected: bool, default=false
+  orderIndex: int, default=0
+  voterIdsJson: String, default='[]'
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  expedition_dest_unique_idx:
+    fields: expeditionId, heritageSiteId
+    unique: true
+  expedition_dest_order_idx:
+    fields: expeditionId, isSelected, orderIndex

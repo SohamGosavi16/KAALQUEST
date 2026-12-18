@@ -1,0 +1,25 @@
+### Catalogue entry for a Street View mystery location linked to a HeritageSite.
+class: MysteryLocation
+table: mystery_locations
+fields:
+  heritageSite: HeritageSite?, relation(onDelete=Cascade)
+  title: String
+  latitude: double
+  longitude: double
+  panoramaId: String?
+  imagerySource: String?
+  mapillaryImageId: String?
+  imageUrl: String?
+  attribution: String?
+  isPanoramic: bool, default=false
+  imageryDate: String?
+  isStreetViewVerified: bool, default=false
+  isActive: bool, default=true
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  mystery_location_site_idx:
+    fields: heritageSiteId
+    unique: true
+  mystery_location_active_idx:
+    fields: isActive

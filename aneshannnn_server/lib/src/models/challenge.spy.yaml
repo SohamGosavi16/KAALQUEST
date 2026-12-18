@@ -1,0 +1,53 @@
+### A photo, quiz, riddle, or GPS challenge tied to a heritage site.
+class: Challenge
+table: challenges
+fields:
+  ### Heritage site this challenge belongs to.
+  heritageSite: HeritageSite?, relation(onDelete=Cascade)
+  ### Short display title of the challenge.
+  title: String
+  ### Prompt or instructions shown to players.
+  prompt: String
+  ### Mission type (photo, quiz, riddle, or gps).
+  type: ChallengeType
+  ### Difficulty rating (e.g., 1 to 5).
+  difficulty: int, default=1
+  ### XP awarded upon approved completion.
+  xpReward: int, default=50
+  ### Optional hint text.
+  hint: String?
+  ### Expected answer for quiz/riddle challenges.
+  expectedAnswer: String?
+  ### JSON-encoded array of answer options for quiz challenges.
+  optionsJson: String?
+  ### Optional target latitude for GPS challenges.
+  targetLatitude: double?
+  ### Optional target longitude for GPS challenges.
+  targetLongitude: double?
+  ### Optional target radius in meters for GPS challenges.
+  targetRadiusMeters: double?
+  ### Optional object storage reference for a reference image.
+  referenceImageStoragePath: String?
+  ### Optional remote image URL (e.g., Wikimedia/UNESCO) for observation challenges.
+  referenceImageUrl: String?
+  ### Educational explanation revealed after submitting an answer.
+  explanation: String?
+  ### Source attribution for historical/factual verification.
+  sourceAttribution: String?
+  ### Gameplay mode scope: 'shared', 'individual_only', or 'expedition_only'.
+  mode: String?
+  ### Fine-grained subtype: 'multiple_choice', 'true_false', 'image_identification', 'riddle', 'mystery', 'architecture', 'observation', 'rapid_fire', 'team_knowledge'.
+  challengeSubtype: String?
+  ### Whether this challenge is active.
+  isActive: bool, default=true
+  ### Display order index within the heritage site.
+  orderIndex: int, default=0
+  ### Creation timestamp.
+  createdAt: DateTime, default=now
+  ### Last update timestamp.
+  updatedAt: DateTime, default=now
+indexes:
+  challenge_site_type_idx:
+    fields: heritageSiteId, type
+  challenge_site_order_idx:
+    fields: heritageSiteId, orderIndex

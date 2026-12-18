@@ -1,0 +1,17 @@
+### Final persisted result for a completed StreetViewGame.
+class: StreetViewGameResult
+table: street_view_game_results
+fields:
+  game: StreetViewGame?, relation(onDelete=Cascade)
+  userProfile: UserProfile?, relation(onDelete=Cascade)
+  totalScore: int
+  correctMonumentsCount: int
+  averageDistanceMeters: double
+  xpAwarded: int
+  completedAt: DateTime, default=now
+indexes:
+  sv_result_game_idx:
+    fields: gameId
+    unique: true
+  sv_result_score_idx:
+    fields: totalScore

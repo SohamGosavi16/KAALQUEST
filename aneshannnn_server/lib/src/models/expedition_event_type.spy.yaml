@@ -1,0 +1,13 @@
+enum: ExpeditionEventType
+serialized: byName
+values:
+  - memberJoined
+  - memberLeft
+  - presenceChanged
+  - locationUpdated
+  - statusChanged
+  - challengeCompleted
+  - leaderboardUpdated
+  - itineraryUpdated
+  - stageChanged
+  - geoGuessSubmitted

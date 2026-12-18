@@ -1,0 +1,5 @@
+### Client-facing exception thrown when a referenced heritage site is missing or inactive.
+exception: HeritageSiteNotFoundException
+fields:
+  message: String
+  heritageSiteId: int

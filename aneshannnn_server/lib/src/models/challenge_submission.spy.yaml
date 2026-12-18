@@ -1,0 +1,43 @@
+### A player's submission for a challenge (solo or within an expedition).
+class: ChallengeSubmission
+table: challenge_submissions
+fields:
+  ### Challenge being answered.
+  challenge: Challenge?, relation(onDelete=Cascade)
+  ### Player who submitted the attempt.
+  userProfile: UserProfile?, relation(onDelete=Cascade)
+  ### Optional expedition ID for multiplayer scoring.
+  expeditionId: int?
+  ### Optional expedition context for multiplayer scoring.
+  expedition: Expedition?, relation(field=expeditionId, onDelete=SetNull)
+  ### Text answer for quiz or riddle challenges.
+  answerText: String?
+  ### Object storage reference path for photo evidence (never raw bytes).
+  photoStoragePath: String?
+  ### Submitted latitude for GPS or geotagged photo verification.
+  submittedLatitude: double?
+  ### Submitted longitude for GPS or geotagged photo verification.
+  submittedLongitude: double?
+  ### Verification status of the submission.
+  verificationStatus: SubmissionStatus, default=pending
+  ### Optional notes explaining verification outcome.
+  verificationNotes: String?
+  ### Educational explanation revealed after submission.
+  explanation: String?
+  ### Source attribution for the verified answer.
+  sourceAttribution: String?
+  ### Correct answer revealed after submission.
+  correctAnswer: String?
+  ### XP actually awarded for this submission.
+  xpAwarded: int, default=0
+  ### Timestamp when the submission was created.
+  submittedAt: DateTime, default=now
+  ### Timestamp when the submission was verified.
+  verifiedAt: DateTime?
+indexes:
+  submission_challenge_user_idx:
+    fields: challengeId, userProfileId
+  submission_expedition_idx:
+    fields: expeditionId
+  submission_status_idx:
+    fields: verificationStatus

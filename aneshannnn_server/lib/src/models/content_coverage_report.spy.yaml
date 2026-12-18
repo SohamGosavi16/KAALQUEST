@@ -1,0 +1,14 @@
+### Content coverage and quality report across all heritage sites and challenges.
+class: ContentCoverageReport
+fields:
+  totalSites: int
+  totalMainSites: int
+  sitesWithAtLeastThreeQuizChallenges: int
+  sitesWithExpeditionContent: int
+  sitesWithExpeditionOnlyChallenges: int
+  sitesMissingImages: int
+  sitesAwaitingContentGeneration: int
+  totalChallenges: int
+  duplicateQuestionsCount: int
+  invalidQuestionsCount: int
+  generatedAt: DateTime

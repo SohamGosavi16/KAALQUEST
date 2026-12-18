@@ -1,0 +1,18 @@
+### Aggregated player statistics and progression summary.
+class: PlayerStats
+fields:
+  userProfileId: int
+  username: String
+  displayName: String
+  totalXp: int
+  level: int
+  rankTitle: String
+  selectedTitle: String?
+  unlockedTitlesJson: String?
+  sitesDiscoveredCount: int
+  challengesCompletedCount: int
+  expeditionsCompletedCount: int
+  achievementsJson: String
+  siteTitlesJson: String
+  totalSubmissions: int
+  approvedSubmissions: int

@@ -1,0 +1,9 @@
+### Clustered or paginated global heritage map query result.
+class: GlobalHeritageResult
+fields:
+  ### Individual heritage sites (returned when zoomed in or searching).
+  sites: List<HeritageSite>
+  ### Geographic clusters (returned at low zoom levels).
+  clusters: List<HeritageCluster>
+  ### Total matching records before pagination.
+  totalCount: int

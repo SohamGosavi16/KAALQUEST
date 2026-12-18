@@ -1,0 +1,7 @@
+enum: VerificationStatus
+serialized: byName
+values:
+  - pending
+  - verified
+  - rejected
+  - needsReview

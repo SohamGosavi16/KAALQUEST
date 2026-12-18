@@ -1,0 +1,21 @@
+### Post-submission reveal containing actual location, distance, and score breakdown.
+class: StreetViewRoundReveal
+fields:
+  roundId: int
+  gameId: int
+  roundNumber: int
+  correctSiteId: int
+  correctSiteName: String
+  actualLatitude: double
+  actualLongitude: double
+  guessedSiteId: int?
+  guessedLatitude: double?
+  guessedLongitude: double?
+  distanceMeters: double?
+  monumentScore: int
+  locationScore: int
+  totalScore: int
+  isCorrectMonument: bool
+  isTimedOut: bool
+  gameCompleted: bool
+  finalResult: StreetViewGameResult?

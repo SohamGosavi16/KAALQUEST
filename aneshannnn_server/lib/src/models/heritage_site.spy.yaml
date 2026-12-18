@@ -1,0 +1,88 @@
+### A discoverable heritage site with geolocation and geofence radius.
+class: HeritageSite
+table: heritage_sites
+fields:
+  ### Name of the heritage site.
+  name: String
+  ### URL-friendly unique identifier.
+  slug: String
+  ### Curated description of the site.
+  description: String
+  ### City where the site is located.
+  city: String
+  ### District where the site is located.
+  district: String?
+  ### Taluka / tehsil where the site is located.
+  taluka: String?
+  ### State or province where the site is located.
+  state: String
+  ### Country where the site is located.
+  country: String, default='India'
+  ### WGS84 latitude in decimal degrees.
+  latitude: double
+  ### WGS84 longitude in decimal degrees.
+  longitude: double
+  ### Geofence radius in meters for location-based discovery.
+  geofenceRadiusMeters: double, default=150.0
+  ### Historical era label (e.g., Mughal, Chola, Colonial).
+  era: String?
+  ### Site category (e.g., monument, temple, fort, cave, archaeological_site, museum, historic_structure).
+  category: String
+  ### Protection / verification classification (e.g., ASI Centrally Protected, State Protected).
+  protectionCategory: String?
+  ### Whether this site is UNESCO World Heritage inscribed.
+  isUnesco: bool, default=false
+  ### Official UNESCO World Heritage ID (or component ref like '569-001').
+  unescoId: String?
+  ### Parent UNESCO ID when this record is a component location.
+  parentUnescoId: String?
+  ### UNESCO geographic region (e.g., Europe and North America).
+  region: String?
+  ### UNESCO category: Cultural, Natural, or Mixed.
+  unescoCategory: String?
+  ### Year of UNESCO inscription.
+  yearInscribed: int?
+  ### Official UNESCO World Heritage reference URL.
+  unescoUrl: String?
+  ### JSON-encoded component locations metadata for multi-component properties.
+  componentsJson: String?
+  ### Source attribution and license (e.g., UNESCO CC BY-SA 4.0).
+  attribution: String?
+  ### Whether this record represents an individual component of a multi-component property.
+  isComponent: bool, default=false
+  ### Verified external image URL (e.g., UNESCO main image).
+  externalImageUrl: String?
+  ### Authoritative source reference for this site's metadata.
+  sourceReference: String?
+  ### Architectural style summary.
+  architecturalStyle: String?
+  ### Historical significance summary.
+  historicalSignificance: String?
+  ### Object storage reference path for the site cover image.
+  coverImageStoragePath: String?
+  ### Whether the site is active for gameplay.
+  isActive: bool, default=true
+  ### Whether site metadata and coordinates have been verified.
+  isVerified: bool, default=false
+  ### Creation timestamp.
+  createdAt: DateTime, default=now
+  ### Last update timestamp.
+  updatedAt: DateTime, default=now
+indexes:
+  heritage_site_slug_idx:
+    fields: slug
+    unique: true
+  heritage_site_city_idx:
+    fields: city
+  heritage_site_district_idx:
+    fields: district
+  heritage_site_country_idx:
+    fields: country
+  heritage_site_unesco_idx:
+    fields: unescoId
+  heritage_site_unesco_cat_idx:
+    fields: unescoCategory
+  heritage_site_geo_idx:
+    fields: latitude, longitude
+  heritage_site_active_idx:
+    fields: isActive

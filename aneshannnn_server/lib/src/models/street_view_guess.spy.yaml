@@ -1,0 +1,20 @@
+### Player's submitted monument & map coordinate guess for a StreetViewRound.
+class: StreetViewGuess
+table: street_view_guesses
+fields:
+  round: StreetViewRound?, relation(onDelete=Cascade)
+  userProfile: UserProfile?, relation(onDelete=Cascade)
+  guessedSiteId: int?
+  guessedLatitude: double?
+  guessedLongitude: double?
+  distanceMeters: double?
+  monumentScore: int, default=0
+  locationScore: int, default=0
+  totalScore: int, default=0
+  isCorrectMonument: bool, default=false
+  isTimedOut: bool, default=false
+  submittedAt: DateTime, default=now
+indexes:
+  sv_guess_round_user_idx:
+    fields: roundId, userProfileId
+    unique: true

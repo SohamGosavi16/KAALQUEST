@@ -1,0 +1,37 @@
+### Sourced, verifiable historical fact kept separate from AI narration.
+class: HistoricalFact
+table: historical_facts
+fields:
+  ### Associated heritage site.
+  heritageSite: HeritageSite?, relation(onDelete=Cascade)
+  ### Short title of the historical fact.
+  title: String
+  ### Verified historical fact body text.
+  content: String
+  ### Optional era or year label for this fact.
+  eraLabel: String?
+  ### Mandatory source title for attribution.
+  sourceTitle: String
+  ### Optional source author or institution.
+  sourceAuthor: String?
+  ### Optional reference URL for the source.
+  sourceUrl: String?
+  ### Optional formal citation text (book, page, archive ref).
+  sourceCitation: String?
+  ### Verification workflow status.
+  verificationStatus: VerificationStatus, default=pending
+  ### Optional UserProfile ID of the reviewer who verified this fact.
+  verifiedByUserProfileId: int?
+  ### Timestamp when the fact was verified.
+  verifiedAt: DateTime?
+  ### Whether this fact is approved for player display.
+  isPublished: bool, default=false
+  ### Creation timestamp.
+  createdAt: DateTime, default=now
+  ### Last update timestamp.
+  updatedAt: DateTime, default=now
+indexes:
+  historical_fact_site_status_idx:
+    fields: heritageSiteId, verificationStatus
+  historical_fact_published_idx:
+    fields: isPublished

@@ -1,0 +1,18 @@
+### Cached Wikipedia and Wikidata historical metadata for a HeritageSite.
+class: HeritageEnrichment
+table: heritage_enrichments
+fields:
+  heritageSite: HeritageSite?, relation(onDelete=Cascade)
+  wikipediaTitle: String?
+  wikipediaUrl: String?
+  summary: String?
+  wikidataId: String?
+  constructionPeriod: String?
+  historicalEra: String?
+  architectOrBuilder: String?
+  unescoDesignation: String?
+  fetchedAt: DateTime, default=now
+indexes:
+  heritage_enrichment_site_idx:
+    fields: heritageSiteId
+    unique: true

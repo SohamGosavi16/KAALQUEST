@@ -1,0 +1,8 @@
+enum: ExpeditionStatus
+serialized: byName
+values:
+  - lobby
+  - active
+  - paused
+  - completed
+  - cancelled
