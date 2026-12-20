@@ -16,7 +16,7 @@ jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 30
     permissions:
       security-events: write
       packages: read
@@ -30,17 +30,17 @@ jobs:
           - language: actions
             build-mode: none
           - language: c-cpp
-            build-mode: autobuild
+            build-mode: none
           - language: java-kotlin
             build-mode: manual
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java 17
         if: matrix.language == 'java-kotlin'
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -50,12 +50,17 @@ jobs:
         if: matrix.language == 'java-kotlin'
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.4'
+          flutter-version: '3.50.3'
           cache: true
 
       - name: Install Flutter dependencies
         if: matrix.language == 'java-kotlin'
         run: flutter pub get
+
+      - name: Generate Android Flutter config
+        if: matrix.language == 'java-kotlin'
+        working-directory: aneshannnn_flutter
+        run: flutter build apk --debug --config-only --no-pub
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
@@ -63,10 +68,20 @@ jobs:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
 
-      - name: Build Android project (debug) for CodeQL
+      - name: Compile Android Java/Kotlin (debug) for CodeQL
         if: matrix.language == 'java-kotlin'
-        working-directory: aneshannnn_flutter
-        run: flutter build apk --debug --target-platform android-arm64 --no-pub
+        working-directory: aneshannnn_flutter/android
+        env:
+          JAVA_TOOL_OPTIONS: -Xmx4G -XX:MaxMetaspaceSize=1G
+        run: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew :app:compileDebugJavaWithJavac :app:compileDebugKotlin --no-daemon --stacktrace -Dorg.gradle.jvmargs="-Xmx4G -XX:MaxMetaspaceSize=1G"
+          else
+            echo "::notice::gradlew not found; using Flutter Gradle build"
+            cd ..
+            flutter build apk --debug --target-platform android-arm64 --no-pub
+          fi
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
