@@ -29,11 +29,12 @@ class WikimediaCommonsService {
   Future<WikimediaImageResult?> findMonumentPhoto(
     Session session, {
     required String siteName,
+    String? city,
   }) async {
     final gallery = await findMonumentGallery(
       session,
       siteName: siteName,
-      city: 'India',
+      city: (city != null && city.trim().isNotEmpty) ? city.trim() : '',
       limit: 1,
     );
     if (gallery.isEmpty) return null;
@@ -52,10 +53,15 @@ class WikimediaCommonsService {
     int limit = 8,
   }) async {
     final clamped = limit.clamp(1, 15);
+    final queryParts = [
+      siteName.trim(),
+      if (city.trim().isNotEmpty) city.trim(),
+      'monument',
+    ].join(' ');
     final uri = Uri.https('commons.wikimedia.org', '/w/api.php', {
       'action': 'query',
       'generator': 'search',
-      'gsrsearch': '$siteName $city monument',
+      'gsrsearch': queryParts,
       'gsrnamespace': '6',
       'gsrlimit': '${clamped * 2}',
       'prop': 'imageinfo',
@@ -64,18 +70,27 @@ class WikimediaCommonsService {
       'format': 'json',
     });
 
-    final http = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+    final http = HttpClient()..connectionTimeout = const Duration(seconds: 8);
     try {
-      final req = await http.getUrl(uri);
+      final req = await http.getUrl(uri).timeout(const Duration(seconds: 8));
       req.headers.set(HttpHeaders.userAgentHeader, _userAgent);
-      final res = await req.close();
-      if (res.statusCode != 200) return const [];
+      final res = await req.close().timeout(const Duration(seconds: 8));
+      if (res.statusCode != 200) {
+        session.log(
+          'Wikimedia Commons API returned HTTP ${res.statusCode}.',
+          level: LogLevel.warning,
+        );
+        return const [];
+      }
 
-      final body = await res.transform(utf8.decoder).join();
+      final body = await res
+          .transform(utf8.decoder)
+          .join()
+          .timeout(const Duration(seconds: 8));
       return parseCommonsGallery(body, limit: clamped);
     } catch (e) {
       session.log(
-        'Wikimedia Commons gallery lookup failed: $e',
+        'Wikimedia Commons gallery lookup failed (${e.runtimeType}).',
         level: LogLevel.warning,
       );
       return const [];

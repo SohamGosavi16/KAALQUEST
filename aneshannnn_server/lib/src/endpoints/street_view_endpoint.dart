@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:serverpod/serverpod.dart';
 
 import '../generated/protocol.dart';
+import '../services/mapillary_service.dart';
 import '../services/mystery_location_seeder.dart';
 import '../utils/auth_utils.dart';
 import '../utils/geo_utils.dart';
@@ -164,35 +165,12 @@ class StreetViewEndpoint extends Endpoint {
     final now = DateTime.now().toUtc();
     await Future.wait(
       List.generate(chosenLocations.length, (i) async {
-        var loc = chosenLocations[i];
-        final isStaleMapillary =
-            loc.imagerySource == 'mapillary' &&
-            now.difference(loc.updatedAt).inHours >= 12;
-        if (loc.imageUrl == null ||
-            loc.imageUrl!.trim().isEmpty ||
-            isStaleMapillary) {
-          try {
-            loc = await MysteryLocationSeeder.refreshLocationImagery(
-              session,
-              loc,
-            ).timeout(const Duration(seconds: 6));
-          } catch (_) {}
-          if (loc.imageUrl == null || loc.imageUrl!.trim().isEmpty) {
-            final site = siteById[loc.heritageSiteId];
-            final extUrl = site?.externalImageUrl?.trim();
-            if (extUrl != null && extUrl.isNotEmpty) {
-              loc
-                ..imageUrl = extUrl
-                ..imagerySource = 'unesco'
-                ..attribution =
-                    site?.attribution ?? 'UNESCO World Heritage Centre'
-                ..isPanoramic = false
-                ..updatedAt = now;
-              loc = await MysteryLocation.db.updateRow(session, loc);
-            }
-          }
-          chosenLocations[i] = loc;
-        }
+        chosenLocations[i] = await _ensureFreshImagery(
+          session,
+          chosenLocations[i],
+          site: siteById[chosenLocations[i].heritageSiteId],
+          now: now,
+        );
       }),
     );
 
@@ -283,13 +261,27 @@ class StreetViewEndpoint extends Endpoint {
       }
     }
 
-    final location = await MysteryLocation.db.findById(
+    var location = await MysteryLocation.db.findById(
       session,
       round.mysteryLocationId,
     );
     if (location == null) {
       throw StateError('Mystery location missing.');
     }
+    final site = await HeritageSite.db.findById(
+      session,
+      location.heritageSiteId,
+    );
+    location = await _ensureFreshImagery(
+      session,
+      location,
+      site: site,
+      now: DateTime.now().toUtc(),
+    );
+    session.log(
+      'StreetView round served: game=${game.id} round=${round.roundNumber} source=${location.imagerySource ?? 'none'} isPano=${location.isPanoramic} host=${MapillaryService.safeUrlHost(location.imageUrl)}',
+      level: LogLevel.info,
+    );
     return _toSanitizedView(round, location, totalRounds: game.totalRounds);
   }
 
@@ -544,6 +536,66 @@ class StreetViewEndpoint extends Endpoint {
       throw StateError('Game not found or access denied.');
     }
     return game;
+  }
+
+  Future<MysteryLocation> _ensureFreshImagery(
+    Session session,
+    MysteryLocation loc, {
+    required HeritageSite? site,
+    required DateTime now,
+  }) async {
+    final trimmedUrl = loc.imageUrl?.trim();
+    final isMissing = trimmedUrl == null || trimmedUrl.isEmpty;
+    final isMapillary = loc.imagerySource == 'mapillary';
+    final isExpiredMapillary =
+        isMapillary && MapillaryService.isUrlExpired(trimmedUrl, now: now);
+    final isStaleMapillary =
+        isMapillary && now.difference(loc.updatedAt).inHours >= 12;
+
+    if (!isMissing && !isExpiredMapillary && !isStaleMapillary) {
+      return loc;
+    }
+
+    var refreshed = loc;
+    final previousUrl = trimmedUrl;
+    try {
+      refreshed = await MysteryLocationSeeder.refreshLocationImagery(
+        session,
+        loc,
+        cityHint: site?.city,
+      ).timeout(const Duration(seconds: 10));
+    } catch (e) {
+      session.log(
+        'StreetView imagery refresh failed for locationId=${loc.id} (${e.runtimeType}).',
+        level: LogLevel.warning,
+      );
+    }
+
+    final refreshedUrl = refreshed.imageUrl?.trim();
+    final stillExpiredMapillary =
+        isExpiredMapillary &&
+        refreshed.imagerySource == 'mapillary' &&
+        (refreshedUrl == previousUrl ||
+            MapillaryService.isUrlExpired(refreshedUrl, now: now));
+
+    if (refreshedUrl == null || refreshedUrl.isEmpty || stillExpiredMapillary) {
+      final extUrl = site?.externalImageUrl?.trim();
+      if (extUrl != null && extUrl.isNotEmpty) {
+        refreshed
+          ..imageUrl = extUrl
+          ..imagerySource = 'unesco'
+          ..attribution = site?.attribution ?? 'UNESCO World Heritage Centre'
+          ..isPanoramic = false
+          ..updatedAt = now;
+        refreshed = await MysteryLocation.db.updateRow(session, refreshed);
+      } else if (stillExpiredMapillary) {
+        refreshed
+          ..imageUrl = null
+          ..updatedAt = now;
+        refreshed = await MysteryLocation.db.updateRow(session, refreshed);
+      }
+    }
+    return refreshed;
   }
 
   StreetViewRoundView _toSanitizedView(

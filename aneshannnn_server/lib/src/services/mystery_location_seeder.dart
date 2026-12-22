@@ -79,8 +79,9 @@ class MysteryLocationSeeder {
   /// and updates [location] with verified metadata.
   static Future<MysteryLocation> refreshLocationImagery(
     Session session,
-    MysteryLocation location,
-  ) async {
+    MysteryLocation location, {
+    String? cityHint,
+  }) async {
     final now = DateTime.now().toUtc();
     final mapillaryHit = await _mapillary.findNearestImagery(
       session,
@@ -105,6 +106,7 @@ class MysteryLocationSeeder {
     final wikiHit = await _wikimedia.findMonumentPhoto(
       session,
       siteName: location.title,
+      city: cityHint,
     );
     if (wikiHit != null) {
       location
