@@ -795,7 +795,8 @@ class EndpointHeritage extends _isc.EndpointRef {
     },
   );
 
-  /// Lists distinct countries represented in active heritage sites.
+  /// Lists distinct countries represented in active heritage sites using a
+  /// lightweight column-only query instead of transferring full site rows.
   _ida.Future<List<String>> listCountries() =>
       caller.callServerEndpoint<List<String>>(
         'heritage',
