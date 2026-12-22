@@ -113,6 +113,18 @@ class HeritageEndpoint extends Endpoint {
         if (minLon != null && maxLon != null && minLon <= maxLon) {
           expr = expr & t.longitude.between(minLon, maxLon);
         }
+        if (trimmedUnescoCat.isNotEmpty) {
+          expr = expr & t.unescoCategory.ilike(trimmedUnescoCat);
+        }
+        if (trimmedAppCat.isNotEmpty) {
+          expr = expr & t.category.ilike(trimmedAppCat);
+        }
+        if (trimmedCountry.isNotEmpty) {
+          expr = expr & t.country.ilike('%$trimmedCountry%');
+        }
+        if (trimmedDistrict.isNotEmpty) {
+          expr = expr & t.district.ilike(trimmedDistrict);
+        }
         return expr;
       },
       orderBy: (t) => t.name,
@@ -212,15 +224,17 @@ class HeritageEndpoint extends Endpoint {
     );
   }
 
-  /// Lists distinct countries represented in active heritage sites.
+  /// Lists distinct countries represented in active heritage sites using a
+  /// lightweight column-only query instead of transferring full site rows.
   Future<List<String>> listCountries(Session session) async {
-    final rows = await HeritageSite.db.find(
-      session,
-      where: (t) => t.isActive.equals(true) & t.isComponent.equals(false),
+    final rows = await session.db.unsafeQuery(
+      'SELECT DISTINCT "country" FROM "heritage_sites" '
+      'WHERE "isActive" = true AND "isComponent" = false',
     );
     final set = <String>{};
-    for (final r in rows) {
-      for (final part in r.country.split(',')) {
+    for (final row in rows) {
+      final raw = row.first?.toString() ?? '';
+      for (final part in raw.split(',')) {
         final trimmed = part.trim();
         if (trimmed.isNotEmpty) set.add(trimmed);
       }

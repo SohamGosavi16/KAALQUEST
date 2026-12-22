@@ -8,6 +8,7 @@ class AnveshanService {
   const AnveshanService();
 
   static const Duration _reqTimeout = Duration(seconds: 15);
+  static const Duration _streetViewTimeout = Duration(seconds: 25);
 
   // --- Player ---
   Future<UserProfile> ensureMyProfile() =>
@@ -327,29 +328,37 @@ class AnveshanService {
   Future<StreetViewRoundView> startStreetViewGame({
     int rounds = 5,
     int? expeditionId,
-  }) => client.streetView.startGame(rounds: rounds, expeditionId: expeditionId);
+  }) => client.streetView
+      .startGame(rounds: rounds, expeditionId: expeditionId)
+      .timeout(_streetViewTimeout);
 
   Future<StreetViewRoundView> getStreetViewRound(
     int gameId,
     int roundNumber,
-  ) => client.streetView.getRound(gameId, roundNumber);
+  ) => client.streetView
+      .getRound(gameId, roundNumber)
+      .timeout(_streetViewTimeout);
 
   Future<StreetViewRoundReveal> submitStreetViewGuess({
     required int roundId,
     int? guessedSiteId,
     double? guessedLatitude,
     double? guessedLongitude,
-  }) => client.streetView.submitGuess(
-    roundId: roundId,
-    guessedSiteId: guessedSiteId,
-    guessedLatitude: guessedLatitude,
-    guessedLongitude: guessedLongitude,
-  );
+  }) => client.streetView
+      .submitGuess(
+        roundId: roundId,
+        guessedSiteId: guessedSiteId,
+        guessedLatitude: guessedLatitude,
+        guessedLongitude: guessedLongitude,
+      )
+      .timeout(_streetViewTimeout);
 
   Future<List<StreetViewGameResult>> getStreetViewHistory({int limit = 20}) =>
-      client.streetView.getMyHistory(limit: limit);
+      client.streetView.getMyHistory(limit: limit).timeout(_streetViewTimeout);
 
   Future<List<StreetViewGameResult>> getStreetViewLeaderboard({
     int limit = 20,
-  }) => client.streetView.getLeaderboard(limit: limit);
+  }) => client.streetView
+      .getLeaderboard(limit: limit)
+      .timeout(_streetViewTimeout);
 }

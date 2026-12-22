@@ -107,6 +107,12 @@ void main() {
           ImageProxyRoute.isBlockedIpAddress(InternetAddress('8.8.8.8')),
           isFalse,
         );
+        expect(
+          ImageProxyRoute.isBlockedIpAddress(
+            InternetAddress('2405:200:1630:b88:face:b00c:0:a7'),
+          ),
+          isFalse,
+        );
       },
     );
 

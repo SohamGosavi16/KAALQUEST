@@ -23,6 +23,7 @@ class ImageProxyRoute extends Route {
   static const int maxRedirects = 3;
   static const Duration connectTimeout = Duration(seconds: 8);
   static const Duration requestTimeout = Duration(seconds: 12);
+  static const Duration overallDeadline = Duration(seconds: 20);
 
   static const Set<String> allowedMimeTypes = {
     'image/jpeg',
@@ -190,23 +191,46 @@ class ImageProxyRoute extends Route {
     return Headers.fromMap(map);
   }
 
-  Future<bool> _resolvesToSafePublicIps(String host) async {
+  /// Resolves [host] and distinguishes DNS lookup failure from blocked
+  /// private/loopback/link-local IP addresses.
+  Future<_DnsCheckResult> _checkSafePublicIps(String host) async {
     try {
       final addresses = await InternetAddress.lookup(
         host,
       ).timeout(connectTimeout);
-      if (addresses.isEmpty) return false;
+      if (addresses.isEmpty) return _DnsCheckResult.dnsError;
       for (final addr in addresses) {
-        if (isBlockedIpAddress(addr)) return false;
+        if (isBlockedIpAddress(addr)) return _DnsCheckResult.blockedIp;
       }
-      return true;
+      return _DnsCheckResult.allowed;
+    } on TimeoutException {
+      return _DnsCheckResult.dnsError;
+    } on SocketException {
+      return _DnsCheckResult.dnsError;
     } catch (_) {
-      return false;
+      return _DnsCheckResult.dnsError;
     }
+  }
+
+  void _logProxyResult(
+    Session session, {
+    required String host,
+    required int status,
+    required String cache,
+    required String outcome,
+    required int durationMs,
+    int bytes = 0,
+    LogLevel level = LogLevel.info,
+  }) {
+    session.log(
+      'ImageProxy host=$host status=$status cache=$cache bytes=$bytes durationMs=$durationMs outcome=$outcome',
+      level: level,
+    );
   }
 
   @override
   Future<Result> handleCall(Session session, Request request) async {
+    final stopwatch = Stopwatch()..start();
     final origin = request.headers['origin']?.first;
     final allowedOrigin = resolveAllowedOrigin(origin);
 
@@ -217,6 +241,15 @@ class ImageProxyRoute extends Route {
     final rawUrl = request.queryParameters.raw['url'];
     var currentUri = validateTargetUrl(rawUrl);
     if (currentUri == null) {
+      _logProxyResult(
+        session,
+        host: 'disallowed',
+        status: 400,
+        cache: 'NONE',
+        outcome: 'invalid_url',
+        durationMs: stopwatch.elapsedMilliseconds,
+        level: LogLevel.warning,
+      );
       return Response.badRequest(
         headers: _corsHeaders(allowedOrigin),
         body: Body.fromString(
@@ -229,6 +262,15 @@ class ImageProxyRoute extends Route {
     final cacheKey = currentUri.removeFragment().toString();
     final cached = _cache[cacheKey];
     if (cached != null && DateTime.now().toUtc().isBefore(cached.expiresAt)) {
+      _logProxyResult(
+        session,
+        host: currentUri.host,
+        status: 200,
+        cache: 'HIT',
+        outcome: 'ok',
+        bytes: cached.bytes.length,
+        durationMs: stopwatch.elapsedMilliseconds,
+      );
       return Response.ok(
         headers: _corsHeaders(
           allowedOrigin,
@@ -256,15 +298,40 @@ class ImageProxyRoute extends Route {
         redirectCount++
       ) {
         final safeHost = currentUri!.host;
-        if (!await _resolvesToSafePublicIps(safeHost)) {
-          session.log(
-            'ImageProxy blocked non-public target host=$safeHost',
+        final dnsCheck = await _checkSafePublicIps(safeHost);
+        if (dnsCheck == _DnsCheckResult.blockedIp) {
+          _logProxyResult(
+            session,
+            host: safeHost,
+            status: 403,
+            cache: 'MISS',
+            outcome: 'blocked_ip',
+            durationMs: stopwatch.elapsedMilliseconds,
             level: LogLevel.warning,
           );
           return Response.forbidden(
             headers: _corsHeaders(allowedOrigin),
             body: Body.fromString(
               'Target host is not permitted.',
+              mimeType: MimeType.plainText,
+            ),
+          );
+        }
+        if (dnsCheck == _DnsCheckResult.dnsError) {
+          _logProxyResult(
+            session,
+            host: safeHost,
+            status: 502,
+            cache: 'MISS',
+            outcome: 'dns_error',
+            durationMs: stopwatch.elapsedMilliseconds,
+            level: LogLevel.warning,
+          );
+          return Response(
+            502,
+            headers: _corsHeaders(allowedOrigin),
+            body: Body.fromString(
+              'Unable to resolve image host.',
               mimeType: MimeType.plainText,
             ),
           );
@@ -287,6 +354,15 @@ class ImageProxyRoute extends Route {
           );
           await upstreamRes.drain<void>().timeout(connectTimeout);
           if (location == null || redirectCount >= maxRedirects) {
+            _logProxyResult(
+              session,
+              host: safeHost,
+              status: 502,
+              cache: 'MISS',
+              outcome: 'too_many_redirects',
+              durationMs: stopwatch.elapsedMilliseconds,
+              level: LogLevel.warning,
+            );
             return Response(
               502,
               headers: _corsHeaders(allowedOrigin),
@@ -299,8 +375,13 @@ class ImageProxyRoute extends Route {
           final resolved = currentUri.resolve(location);
           final validated = validateTargetUrl(resolved.toString());
           if (validated == null) {
-            session.log(
-              'ImageProxy blocked disallowed redirect from host=$safeHost',
+            _logProxyResult(
+              session,
+              host: safeHost,
+              status: 403,
+              cache: 'MISS',
+              outcome: 'redirect_blocked',
+              durationMs: stopwatch.elapsedMilliseconds,
               level: LogLevel.warning,
             );
             return Response.forbidden(
@@ -320,6 +401,15 @@ class ImageProxyRoute extends Route {
       }
 
       if (finalResponse == null) {
+        _logProxyResult(
+          session,
+          host: currentUri?.host ?? 'unknown',
+          status: 502,
+          cache: 'MISS',
+          outcome: 'upstream_empty',
+          durationMs: stopwatch.elapsedMilliseconds,
+          level: LogLevel.warning,
+        );
         return Response(
           502,
           headers: _corsHeaders(allowedOrigin),
@@ -334,12 +424,20 @@ class ImageProxyRoute extends Route {
       final statusCode = finalResponse.statusCode;
       if (statusCode != 200) {
         await finalResponse.drain<void>().timeout(connectTimeout);
-        session.log(
-          'ImageProxy upstream HTTP $statusCode (host=$safeHost)',
+        final mappedStatus = statusCode == 404 || statusCode == 410
+            ? statusCode
+            : 502;
+        _logProxyResult(
+          session,
+          host: safeHost,
+          status: mappedStatus,
+          cache: 'MISS',
+          outcome: 'upstream_http_$statusCode',
+          durationMs: stopwatch.elapsedMilliseconds,
           level: LogLevel.warning,
         );
         return Response(
-          statusCode == 404 || statusCode == 410 ? statusCode : 502,
+          mappedStatus,
           headers: _corsHeaders(allowedOrigin),
           body: Body.fromString(
             'Upstream image unavailable.',
@@ -352,8 +450,13 @@ class ImageProxyRoute extends Route {
           finalResponse.headers.contentType?.mimeType.toLowerCase() ?? '';
       if (!allowedMimeTypes.contains(rawContentType)) {
         await finalResponse.drain<void>().timeout(connectTimeout);
-        session.log(
-          'ImageProxy rejected unsupported content-type=$rawContentType (host=$safeHost)',
+        _logProxyResult(
+          session,
+          host: safeHost,
+          status: 502,
+          cache: 'MISS',
+          outcome: 'bad_mime_$rawContentType',
+          durationMs: stopwatch.elapsedMilliseconds,
           level: LogLevel.warning,
         );
         return Response(
@@ -368,6 +471,16 @@ class ImageProxyRoute extends Route {
 
       if (finalResponse.contentLength > maxImageBytes) {
         await finalResponse.drain<void>().timeout(connectTimeout);
+        _logProxyResult(
+          session,
+          host: safeHost,
+          status: 413,
+          cache: 'MISS',
+          outcome: 'too_large',
+          bytes: finalResponse.contentLength,
+          durationMs: stopwatch.elapsedMilliseconds,
+          level: LogLevel.warning,
+        );
         return Response(
           413,
           headers: _corsHeaders(allowedOrigin),
@@ -380,7 +493,20 @@ class ImageProxyRoute extends Route {
 
       final builder = BytesBuilder(copy: false);
       await for (final chunk in finalResponse.timeout(requestTimeout)) {
+        if (stopwatch.elapsed > overallDeadline) {
+          throw TimeoutException('ImageProxy exceeded overall deadline.');
+        }
         if (builder.length + chunk.length > maxImageBytes) {
+          _logProxyResult(
+            session,
+            host: safeHost,
+            status: 413,
+            cache: 'MISS',
+            outcome: 'too_large',
+            bytes: builder.length + chunk.length,
+            durationMs: stopwatch.elapsedMilliseconds,
+            level: LogLevel.warning,
+          );
           return Response(
             413,
             headers: _corsHeaders(allowedOrigin),
@@ -409,6 +535,15 @@ class ImageProxyRoute extends Route {
         );
       }
 
+      _logProxyResult(
+        session,
+        host: safeHost,
+        status: 200,
+        cache: 'MISS',
+        outcome: 'ok',
+        bytes: bytes.length,
+        durationMs: stopwatch.elapsedMilliseconds,
+      );
       return Response.ok(
         headers: _corsHeaders(
           allowedOrigin,
@@ -419,9 +554,32 @@ class ImageProxyRoute extends Route {
         ),
         body: Body.fromData(bytes, mimeType: mimeType),
       );
+    } on TimeoutException {
+      _logProxyResult(
+        session,
+        host: currentUri?.host ?? 'unknown',
+        status: 504,
+        cache: 'MISS',
+        outcome: 'timeout',
+        durationMs: stopwatch.elapsedMilliseconds,
+        level: LogLevel.warning,
+      );
+      return Response(
+        504,
+        headers: _corsHeaders(allowedOrigin),
+        body: Body.fromString(
+          'Image fetch timed out.',
+          mimeType: MimeType.plainText,
+        ),
+      );
     } catch (e) {
-      session.log(
-        'ImageProxy fetch failed (host=${currentUri?.host ?? 'unknown'}, error=${e.runtimeType})',
+      _logProxyResult(
+        session,
+        host: currentUri?.host ?? 'unknown',
+        status: 502,
+        cache: 'MISS',
+        outcome: 'error_${e.runtimeType}',
+        durationMs: stopwatch.elapsedMilliseconds,
         level: LogLevel.warning,
       );
       return Response(
@@ -437,6 +595,8 @@ class ImageProxyRoute extends Route {
     }
   }
 }
+
+enum _DnsCheckResult { allowed, blockedIp, dnsError }
 
 class _CachedImage {
   final Uint8List bytes;

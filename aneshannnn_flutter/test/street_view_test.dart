@@ -247,36 +247,66 @@ void main() {
   );
 
   testWidgets(
-      'StreetViewPanorama handles long UNESCO/Wikimedia attribution without overflow on narrow mobile and desktop widths',
-      (tester) async {
-    const longAttr =
-        'UNESCO World Heritage Centre (https://whc.unesco.org/en/list/252) • Photograph by Very Long Photographer Name • CC BY-SA 4.0';
+    'StreetViewPanorama handles long UNESCO/Wikimedia attribution without overflow on narrow mobile and desktop widths',
+    (tester) async {
+      const longAttr =
+          'UNESCO World Heritage Centre (https://whc.unesco.org/en/list/252) • Photograph by Very Long Photographer Name • CC BY-SA 4.0';
 
-    for (final width in const [320.0, 900.0]) {
-      for (final source in const ['unesco', 'wikimedia', 'mapillary']) {
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AnveshanTheme.buildDarkTheme(),
-            home: Scaffold(
-              body: Center(
-                child: SizedBox(
-                  width: width,
-                  height: 210,
-                  child: StreetViewPanorama(
-                    imageUrl: 'https://example.com/photo.jpg',
-                    imagerySource: source,
-                    attribution: longAttr,
-                    imageryDate: '2026-12-18',
+      for (final width in const [320.0, 900.0]) {
+        for (final source in const ['unesco', 'wikimedia', 'mapillary']) {
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AnveshanTheme.buildDarkTheme(),
+              home: Scaffold(
+                body: Center(
+                  child: SizedBox(
+                    width: width,
+                    height: 210,
+                    child: StreetViewPanorama(
+                      imageUrl: 'https://example.com/photo.jpg',
+                      imagerySource: source,
+                      attribution: longAttr,
+                      imageryDate: '2026-12-18',
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        );
-        await tester.pump();
-        expect(tester.takeException(), isNull);
-        expect(find.textContaining('UNESCO World Heritage'), findsWidgets);
+          );
+          await tester.pump();
+          expect(tester.takeException(), isNull);
+          expect(find.textContaining('UNESCO World Heritage'), findsWidgets);
+        }
       }
-    }
-  });
+    },
+  );
+
+  testWidgets(
+    'StreetViewPanorama shows Retry control on load failure without crashing',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AnveshanTheme.buildDarkTheme(),
+          home: const Scaffold(
+            body: SizedBox(
+              width: 360,
+              height: 210,
+              child: StreetViewPanorama(
+                imageUrl: 'https://whc.unesco.org/document/141290',
+                imagerySource: 'unesco',
+                attribution: 'UNESCO World Heritage Centre',
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Unable to load imagery'), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
+      await tester.tap(find.text('Retry'));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

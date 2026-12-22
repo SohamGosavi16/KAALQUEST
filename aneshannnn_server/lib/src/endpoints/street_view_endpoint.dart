@@ -163,16 +163,14 @@ class StreetViewEndpoint extends Endpoint {
     }
 
     final now = DateTime.now().toUtc();
-    await Future.wait(
-      List.generate(chosenLocations.length, (i) async {
-        chosenLocations[i] = await _ensureFreshImagery(
-          session,
-          chosenLocations[i],
-          site: siteById[chosenLocations[i].heritageSiteId],
-          now: now,
-        );
-      }),
-    );
+    if (chosenLocations.isNotEmpty) {
+      chosenLocations[0] = await _ensureFreshImagery(
+        session,
+        chosenLocations[0],
+        site: siteById[chosenLocations[0].heritageSiteId],
+        now: now,
+      );
+    }
 
     final firstRound = await session.db.transaction((transaction) async {
       final game = await StreetViewGame.db.insertRow(

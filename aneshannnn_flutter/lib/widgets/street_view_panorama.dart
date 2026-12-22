@@ -69,7 +69,8 @@ class _StreetViewPanoramaState extends State<StreetViewPanorama> {
 
   bool _requiresWebProxy(String url) {
     if (!kIsWeb) return false;
-    return _isProxyEligible(url);
+    final host = Uri.tryParse(url)?.host.toLowerCase() ?? '';
+    return host == 'whc.unesco.org';
   }
 
   bool _isProxyEligible(String url) {
@@ -187,6 +188,9 @@ class _StreetViewPanoramaState extends State<StreetViewPanorama> {
                     subtitle:
                         'Check network connectivity. You can still submit your monument and map guess.',
                     onRetry: () => _retryLoad(rawUrl, effectiveUrl),
+                    reserveOverlaySpace:
+                        widget.attribution != null &&
+                        widget.attribution!.isNotEmpty,
                   );
                 },
               ),
@@ -252,11 +256,13 @@ class _FallbackView extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback? onRetry;
+  final bool reserveOverlaySpace;
 
   const _FallbackView({
     required this.title,
     required this.subtitle,
     this.onRetry,
+    this.reserveOverlaySpace = false,
   });
 
   @override
@@ -267,34 +273,64 @@ class _FallbackView extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AnveshanTheme.border),
       ),
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.fromLTRB(
+        14,
+        reserveOverlaySpace ? 34 : 12,
+        14,
+        reserveOverlaySpace ? 34 : 12,
+      ),
       child: Center(
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.streetview,
-                size: 40,
-                color: AnveshanTheme.goldDim,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.streetview,
+                    size: 20,
+                    color: AnveshanTheme.goldDim,
+                  ),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      title,
+                      style: Theme.of(context).textTheme.titleMedium,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 10),
-              Text(
-                title,
-                style: Theme.of(context).textTheme.titleMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 2),
               Text(
                 subtitle,
                 style: Theme.of(context).textTheme.bodySmall,
                 textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
               if (onRetry != null) ...[
-                const SizedBox(height: 10),
+                const SizedBox(height: 4),
                 TextButton.icon(
+                  style: TextButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    minimumSize: const Size(0, 30),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 2,
+                    ),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                   onPressed: onRetry,
-                  icon: const Icon(Icons.refresh, color: AnveshanTheme.gold),
+                  icon: const Icon(
+                    Icons.refresh,
+                    size: 16,
+                    color: AnveshanTheme.gold,
+                  ),
                   label: const Text(
                     'Retry',
                     style: TextStyle(color: AnveshanTheme.gold),
