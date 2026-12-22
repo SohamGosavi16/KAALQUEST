@@ -15,6 +15,7 @@ import 'src/services/mystery_location_seeder.dart';
 import 'src/services/unesco_global_seeder.dart';
 import 'src/services/unesco_quiz_seeder.dart';
 import 'src/web/routes/app_config_route.dart';
+import 'src/web/routes/image_proxy_route.dart';
 
 /// The starting point of the Serverpod server.
 void run(List<String> args) async {
@@ -109,6 +110,14 @@ void run(List<String> args) async {
   pod.webServer.addRoute(
     AppConfigRoute(apiConfig: pod.config.apiServer),
     '/assets/assets/config.json',
+  );
+
+  // Secure HTTPS image proxy for Flutter Web (primarily for UNESCO images
+  // that omit CORS headers). Registered before FlutterRoute so the SPA
+  // fallback never shadows it.
+  pod.webServer.addRoute(
+    ImageProxyRoute(),
+    '/image-proxy',
   );
 
   // Checks if the flutter web app has been built and serves it if it has.
