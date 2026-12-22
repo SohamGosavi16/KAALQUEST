@@ -5,9 +5,10 @@ import '../theme/anveshan_theme.dart';
 import 'anveshan_widgets.dart';
 
 /// Displays Mapillary street-level imagery (interactive pan/zoom when
-/// panoramic) or a clearly labeled Wikimedia Commons monument photograph
-/// fallback. Never scrapes, caches locally, or exposes target coordinates.
-class StreetViewPanorama extends StatelessWidget {
+/// panoramic) or a clearly labeled Wikimedia Commons / UNESCO monument
+/// photograph fallback. Never scrapes, caches persistently, or exposes
+/// target coordinates or secret tokens.
+class StreetViewPanorama extends StatefulWidget {
   final String? imageUrl;
   final String? imagerySource;
   final String? attribution;
@@ -24,23 +25,70 @@ class StreetViewPanorama extends StatelessWidget {
   });
 
   @override
+  State<StreetViewPanorama> createState() => _StreetViewPanoramaState();
+}
+
+class _StreetViewPanoramaState extends State<StreetViewPanorama> {
+  static const Map<String, String> _wikimediaHeaders = {
+    'User-Agent':
+        'KaalQuestHeritageApp/1.0 (https://kaalquest.local; heritage-education)',
+  };
+
+  int _retryCount = 0;
+
+  @override
+  void didUpdateWidget(covariant StreetViewPanorama oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.imageUrl != widget.imageUrl) {
+      _retryCount = 0;
+    }
+  }
+
+  Map<String, String>? _headersForUrl(String url) {
+    final host = Uri.tryParse(url)?.host.toLowerCase() ?? '';
+    if (host.endsWith('wikimedia.org') || host.endsWith('unesco.org')) {
+      return _wikimediaHeaders;
+    }
+    return null;
+  }
+
+  String _safeHost(String url) {
+    final parsed = Uri.tryParse(url);
+    return (parsed != null && parsed.host.isNotEmpty) ? parsed.host : 'invalid';
+  }
+
+  void _retryLoad(String url) {
+    final headers = _headersForUrl(url);
+    PaintingBinding.instance.imageCache.evict(
+      ResizeImage.resizeIfNeeded(
+        1080,
+        null,
+        NetworkImage(url, headers: headers),
+      ),
+    );
+    if (mounted) {
+      setState(() => _retryCount++);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final url = imageUrl?.trim();
+    final url = widget.imageUrl?.trim();
     if (url == null || url.isEmpty) {
       return const _FallbackView(
         title: 'Street-level imagery unavailable',
         subtitle:
-            'No Mapillary panorama or Wikimedia Commons photograph is available for this site yet. Use the monument choices and map below.',
+            'No Mapillary panorama or verified monument photograph is available for this site yet. Use the monument choices and map below.',
       );
     }
 
-    final isWikimedia = imagerySource == 'wikimedia';
-    final isUnesco = imagerySource == 'unesco';
+    final isWikimedia = widget.imagerySource == 'wikimedia';
+    final isUnesco = widget.imagerySource == 'unesco';
     final sourceLabel = isWikimedia
         ? 'Wikimedia Commons Photograph (Not a 360° panorama)'
         : isUnesco
         ? 'UNESCO World Heritage Photograph'
-        : isPanoramic
+        : widget.isPanoramic
         ? 'Mapillary 360° Street-Level Panorama'
         : 'Mapillary Street-Level Photo';
 
@@ -53,9 +101,11 @@ class StreetViewPanorama extends StatelessWidget {
           children: [
             InteractiveViewer(
               minScale: 1.0,
-              maxScale: isPanoramic ? 4.5 : 3.0,
+              maxScale: widget.isPanoramic ? 4.5 : 3.0,
               child: Image.network(
                 url,
+                key: ValueKey('$_retryCount:$url'),
+                headers: _headersForUrl(url),
                 fit: BoxFit.cover,
                 cacheWidth: 1080,
                 loadingBuilder: (context, child, progress) {
@@ -64,11 +114,21 @@ class StreetViewPanorama extends StatelessWidget {
                     child: CircularProgressIndicator(color: AnveshanTheme.gold),
                   );
                 },
-                errorBuilder: (context, error, stackTrace) => const _FallbackView(
-                  title: 'Unable to load imagery',
-                  subtitle:
-                      'Check network connectivity. You can still submit your monument and map guess.',
-                ),
+                errorBuilder: (context, error, stackTrace) {
+                  debugPrint(
+                    'StreetViewPanorama load failed '
+                    '(source=${widget.imagerySource ?? 'unknown'}, '
+                    'host=${_safeHost(url)}, '
+                    'error=${error.runtimeType}, '
+                    'retry=$_retryCount)',
+                  );
+                  return _FallbackView(
+                    title: 'Unable to load imagery',
+                    subtitle:
+                        'Check network connectivity. You can still submit your monument and map guess.',
+                    onRetry: () => _retryLoad(url),
+                  );
+                },
               ),
             ),
             Positioned(
@@ -82,11 +142,13 @@ class StreetViewPanorama extends StatelessWidget {
                   color: isWikimedia
                       ? AnveshanTheme.goldBright
                       : AnveshanTheme.info,
-                  icon: isPanoramic ? Icons.threesixty : Icons.photo_outlined,
+                  icon: widget.isPanoramic
+                      ? Icons.threesixty
+                      : Icons.photo_outlined,
                 ),
               ),
             ),
-            if (attribution != null && attribution!.isNotEmpty)
+            if (widget.attribution != null && widget.attribution!.isNotEmpty)
               Positioned(
                 left: 10,
                 bottom: 10,
@@ -104,9 +166,9 @@ class StreetViewPanorama extends StatelessWidget {
                       border: Border.all(color: AnveshanTheme.border),
                     ),
                     child: Text(
-                      imageryDate != null
-                          ? '$attribution • $imageryDate'
-                          : attribution!,
+                      widget.imageryDate != null
+                          ? '${widget.attribution} • ${widget.imageryDate}'
+                          : widget.attribution!,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       softWrap: true,
@@ -129,8 +191,13 @@ class StreetViewPanorama extends StatelessWidget {
 class _FallbackView extends StatelessWidget {
   final String title;
   final String subtitle;
+  final VoidCallback? onRetry;
 
-  const _FallbackView({required this.title, required this.subtitle});
+  const _FallbackView({
+    required this.title,
+    required this.subtitle,
+    this.onRetry,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -163,6 +230,17 @@ class _FallbackView extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall,
                 textAlign: TextAlign.center,
               ),
+              if (onRetry != null) ...[
+                const SizedBox(height: 10),
+                TextButton.icon(
+                  onPressed: onRetry,
+                  icon: const Icon(Icons.refresh, color: AnveshanTheme.gold),
+                  label: const Text(
+                    'Retry',
+                    style: TextStyle(color: AnveshanTheme.gold),
+                  ),
+                ),
+              ],
             ],
           ),
         ),
