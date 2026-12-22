@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
@@ -6,8 +7,14 @@ import 'anveshan_widgets.dart';
 
 /// Displays Mapillary street-level imagery (interactive pan/zoom when
 /// panoramic) or a clearly labeled Wikimedia Commons / UNESCO monument
-/// photograph fallback. Never scrapes, caches persistently, or exposes
-/// target coordinates or secret tokens.
+/// photograph fallback.
+///
+/// On **Android / native**: loads directly with a descriptive `User-Agent`
+/// header for Wikimedia/UNESCO hosts.
+/// On **Flutter Web**: never sends forbidden browser `User-Agent` headers;
+/// routes hosts without CORS headers (`whc.unesco.org`) through the secure
+/// Serverpod `/image-proxy` endpoint, and allows falling back to the proxy on
+/// retry if a direct CDN fetch fails.
 class StreetViewPanorama extends StatefulWidget {
   final String? imageUrl;
   final String? imagerySource;
@@ -31,20 +38,28 @@ class StreetViewPanorama extends StatefulWidget {
 class _StreetViewPanoramaState extends State<StreetViewPanorama> {
   static const Map<String, String> _wikimediaHeaders = {
     'User-Agent':
-        'KaalQuestHeritageApp/1.0 (https://kaalquest.local; heritage-education)',
+        'KaalQuestHeritageApp/1.0 (https://kaalquest.serverpod.space; heritage-education)',
   };
 
+  static const String _prodProxyBase =
+      'https://kaalquest.serverpod.space/image-proxy';
+
   int _retryCount = 0;
+  bool _forceProxyOnWeb = false;
 
   @override
   void didUpdateWidget(covariant StreetViewPanorama oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.imageUrl != widget.imageUrl) {
       _retryCount = 0;
+      _forceProxyOnWeb = false;
     }
   }
 
+  /// Never send custom `User-Agent` headers on Flutter Web: browsers forbid
+  /// setting `User-Agent` in Fetch/XHR and sending it triggers CORS preflight.
   Map<String, String>? _headersForUrl(String url) {
+    if (kIsWeb) return null;
     final host = Uri.tryParse(url)?.host.toLowerCase() ?? '';
     if (host.endsWith('wikimedia.org') || host.endsWith('unesco.org')) {
       return _wikimediaHeaders;
@@ -52,29 +67,71 @@ class _StreetViewPanoramaState extends State<StreetViewPanorama> {
     return null;
   }
 
+  bool _requiresWebProxy(String url) {
+    if (!kIsWeb) return false;
+    return _isProxyEligible(url);
+  }
+
+  bool _isProxyEligible(String url) {
+    final host = Uri.tryParse(url)?.host.toLowerCase() ?? '';
+    return host == 'whc.unesco.org' ||
+        host == 'upload.wikimedia.org' ||
+        host.endsWith('.fbcdn.net') ||
+        host.endsWith('.mapillary.com');
+  }
+
+  String _resolveWebProxyBase() {
+    final base = Uri.base;
+    if (base.host == 'kaalquest.serverpod.space') {
+      return '${base.origin}/image-proxy';
+    }
+    if (kReleaseMode) {
+      return _prodProxyBase;
+    }
+    if (base.host == 'localhost' || base.host == '127.0.0.1') {
+      return 'http://${base.host}:8082/image-proxy';
+    }
+    return _prodProxyBase;
+  }
+
+  String _effectiveUrl(String rawUrl) {
+    if (kIsWeb &&
+        (_requiresWebProxy(rawUrl) ||
+            (_forceProxyOnWeb && _isProxyEligible(rawUrl)))) {
+      final proxyBase = _resolveWebProxyBase();
+      return '$proxyBase?url=${Uri.encodeQueryComponent(rawUrl)}';
+    }
+    return rawUrl;
+  }
+
   String _safeHost(String url) {
     final parsed = Uri.tryParse(url);
     return (parsed != null && parsed.host.isNotEmpty) ? parsed.host : 'invalid';
   }
 
-  void _retryLoad(String url) {
-    final headers = _headersForUrl(url);
+  void _retryLoad(String rawUrl, String effectiveUrl) {
+    final headers = _headersForUrl(effectiveUrl);
     PaintingBinding.instance.imageCache.evict(
       ResizeImage.resizeIfNeeded(
         1080,
         null,
-        NetworkImage(url, headers: headers),
+        NetworkImage(effectiveUrl, headers: headers),
       ),
     );
     if (mounted) {
-      setState(() => _retryCount++);
+      setState(() {
+        if (kIsWeb && !_forceProxyOnWeb && _isProxyEligible(rawUrl)) {
+          _forceProxyOnWeb = true;
+        }
+        _retryCount++;
+      });
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final url = widget.imageUrl?.trim();
-    if (url == null || url.isEmpty) {
+    final rawUrl = widget.imageUrl?.trim();
+    if (rawUrl == null || rawUrl.isEmpty) {
       return const _FallbackView(
         title: 'Street-level imagery unavailable',
         subtitle:
@@ -82,6 +139,7 @@ class _StreetViewPanoramaState extends State<StreetViewPanorama> {
       );
     }
 
+    final effectiveUrl = _effectiveUrl(rawUrl);
     final isWikimedia = widget.imagerySource == 'wikimedia';
     final isUnesco = widget.imagerySource == 'unesco';
     final sourceLabel = isWikimedia
@@ -103,9 +161,9 @@ class _StreetViewPanoramaState extends State<StreetViewPanorama> {
               minScale: 1.0,
               maxScale: widget.isPanoramic ? 4.5 : 3.0,
               child: Image.network(
-                url,
-                key: ValueKey('$_retryCount:$url'),
-                headers: _headersForUrl(url),
+                effectiveUrl,
+                key: ValueKey('$_retryCount:$effectiveUrl'),
+                headers: _headersForUrl(effectiveUrl),
                 fit: BoxFit.cover,
                 cacheWidth: 1080,
                 loadingBuilder: (context, child, progress) {
@@ -117,8 +175,10 @@ class _StreetViewPanoramaState extends State<StreetViewPanorama> {
                 errorBuilder: (context, error, stackTrace) {
                   debugPrint(
                     'StreetViewPanorama load failed '
-                    '(source=${widget.imagerySource ?? 'unknown'}, '
-                    'host=${_safeHost(url)}, '
+                    '(platform=${kIsWeb ? 'web' : 'native'}, '
+                    'source=${widget.imagerySource ?? 'unknown'}, '
+                    'proxied=${effectiveUrl != rawUrl}, '
+                    'host=${_safeHost(rawUrl)}, '
                     'error=${error.runtimeType}, '
                     'retry=$_retryCount)',
                   );
@@ -126,7 +186,7 @@ class _StreetViewPanoramaState extends State<StreetViewPanorama> {
                     title: 'Unable to load imagery',
                     subtitle:
                         'Check network connectivity. You can still submit your monument and map guess.',
-                    onRetry: () => _retryLoad(url),
+                    onRetry: () => _retryLoad(rawUrl, effectiveUrl),
                   );
                 },
               ),
