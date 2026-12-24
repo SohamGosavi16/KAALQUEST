@@ -38,12 +38,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Set up Java 17
+      - name: Set up Java 21
         if: matrix.language == 'java-kotlin'
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
           cache: gradle
 
       - name: Set up Flutter
@@ -71,8 +71,6 @@ jobs:
       - name: Compile Android Java/Kotlin (debug) for CodeQL
         if: matrix.language == 'java-kotlin'
         working-directory: aneshannnn_flutter/android
-        env:
-          JAVA_TOOL_OPTIONS: -Xmx4G -XX:MaxMetaspaceSize=1G
         run: |
           if [ -f ./gradlew ]; then
             chmod +x ./gradlew
