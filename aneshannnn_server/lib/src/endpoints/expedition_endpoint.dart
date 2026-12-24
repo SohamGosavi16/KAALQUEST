@@ -1289,7 +1289,12 @@ class ExpeditionEndpoint extends Endpoint {
           source = 'Mapillary';
           attribution = street.attribution;
         }
-      } catch (_) {}
+      } catch (e) {
+        session.log(
+          'Expedition GeoGuessr Mapillary lookup failed for siteId=${site.id} (${e.runtimeType}).',
+          level: LogLevel.warning,
+        );
+      }
 
       if (imageUrl == null) {
         try {
@@ -1307,7 +1312,12 @@ class ExpeditionEndpoint extends Endpoint {
             source = 'Wikimedia Commons';
             attribution = commons.attributionText;
           }
-        } catch (_) {}
+        } catch (e) {
+          session.log(
+            'Expedition GeoGuessr Wikimedia lookup failed for siteId=${site.id} (${e.runtimeType}).',
+            level: LogLevel.warning,
+          );
+        }
       }
     }
 

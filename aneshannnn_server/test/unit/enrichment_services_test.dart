@@ -183,5 +183,144 @@ void main() {
       );
       expect(empty, isEmpty);
     });
+
+    test('rejects non-HTTPS image URLs during parsing', () {
+      final payload = jsonEncode({
+        'data': [
+          {
+            'id': '111',
+            'thumb_2048_url': 'http://scontent.xx/insecure.jpg',
+            'is_pano': false,
+          },
+          {
+            'id': '222',
+            'thumb_2048_url': 'https://scontent.xx/secure.jpg',
+            'is_pano': false,
+          },
+        ],
+      });
+
+      final items = MapillaryService.parseMapillaryImages(
+        payload,
+        fallbackLat: 28.5245,
+        fallbackLon: 77.1855,
+      );
+      expect(items, hasLength(1));
+      expect(items.first.imageId, '222');
+    });
+
+    test(
+      'detects expired signed Mapillary URLs and strips query strings in logs',
+      () {
+        final now = DateTime.utc(2026, 12, 24, 12, 0);
+        final futureHex =
+            (now.add(const Duration(hours: 2)).millisecondsSinceEpoch ~/ 1000)
+                .toRadixString(16);
+        final nearExpiryHex =
+            (now.add(const Duration(minutes: 10)).millisecondsSinceEpoch ~/
+                    1000)
+                .toRadixString(16);
+        final pastHex =
+            (now.subtract(const Duration(hours: 1)).millisecondsSinceEpoch ~/
+                    1000)
+                .toRadixString(16);
+
+        expect(
+          MapillaryService.isUrlExpired(
+            'https://scontent.xx.fbcdn.net/img.jpg?oe=$futureHex&oh=secret',
+            now: now,
+          ),
+          isFalse,
+        );
+        expect(
+          MapillaryService.isUrlExpired(
+            'https://scontent.xx.fbcdn.net/img.jpg?oe=$nearExpiryHex&oh=secret',
+            now: now,
+          ),
+          isTrue,
+        );
+        expect(
+          MapillaryService.isUrlExpired(
+            'https://scontent.xx.fbcdn.net/img.jpg?oe=$pastHex',
+            now: now,
+          ),
+          isTrue,
+        );
+        expect(MapillaryService.isUrlExpired(null, now: now), isTrue);
+        expect(
+          MapillaryService.safeUrlHost(
+            'https://scontent.xx.fbcdn.net/m1/v/img.jpg?oh=secret&oe=$futureHex',
+          ),
+          'scontent.xx.fbcdn.net',
+        );
+      },
+    );
+
+    test('rejects non-HTTPS image URLs during parsing', () {
+      final payload = jsonEncode({
+        'data': [
+          {
+            'id': '111',
+            'thumb_2048_url': 'http://scontent.xx/insecure.jpg',
+            'is_pano': false,
+          },
+          {
+            'id': '222',
+            'thumb_2048_url': 'https://scontent.xx/secure.jpg',
+            'is_pano': false,
+          },
+        ],
+      });
+
+      final items = MapillaryService.parseMapillaryImages(
+        payload,
+        fallbackLat: 28.5245,
+        fallbackLon: 77.1855,
+      );
+      expect(items, hasLength(1));
+      expect(items.first.imageId, '222');
+    });
+
+    test('detects expired signed Mapillary URLs and strips query strings in logs', () {
+      final now = DateTime.utc(2026, 12, 24, 12, 0);
+      final futureHex =
+          (now.add(const Duration(hours: 2)).millisecondsSinceEpoch ~/ 1000)
+              .toRadixString(16);
+      final nearExpiryHex =
+          (now.add(const Duration(minutes: 10)).millisecondsSinceEpoch ~/ 1000)
+              .toRadixString(16);
+      final pastHex =
+          (now.subtract(const Duration(hours: 1)).millisecondsSinceEpoch ~/ 1000)
+              .toRadixString(16);
+
+      expect(
+        MapillaryService.isUrlExpired(
+          'https://scontent.xx.fbcdn.net/img.jpg?oe=$futureHex&oh=secret',
+          now: now,
+        ),
+        isFalse,
+      );
+      expect(
+        MapillaryService.isUrlExpired(
+          'https://scontent.xx.fbcdn.net/img.jpg?oe=$nearExpiryHex&oh=secret',
+          now: now,
+        ),
+        isTrue,
+      );
+      expect(
+        MapillaryService.isUrlExpired(
+          'https://scontent.xx.fbcdn.net/img.jpg?oe=$pastHex',
+          now: now,
+        ),
+        isTrue,
+      );
+      expect(MapillaryService.isUrlExpired(null, now: now), isTrue);
+      expect(
+        MapillaryService.safeUrlHost(
+          'https://scontent.xx.fbcdn.net/m1/v/img.jpg?oh=secret&oe=$futureHex',
+        ),
+        'scontent.xx.fbcdn.net',
+      );
+    });
   });
 }

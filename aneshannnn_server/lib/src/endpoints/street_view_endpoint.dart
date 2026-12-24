@@ -202,7 +202,6 @@ class StreetViewEndpoint extends Endpoint {
           ...distractors.take(3),
         ]..shuffle(_random);
 
-        final roundStarted = i == 0 ? now : now;
         final inserted = await StreetViewRound.db.insertRow(
           session,
           StreetViewRound(
@@ -211,8 +210,8 @@ class StreetViewEndpoint extends Endpoint {
             mysteryLocationId: target.id!,
             optionSiteIdsJson: jsonEncode(options.map((o) => o.id!).toList()),
             optionNamesJson: jsonEncode(options.map((o) => o.name).toList()),
-            startedAt: roundStarted,
-            expiresAt: roundStarted.add(
+            startedAt: now,
+            expiresAt: now.add(
               const Duration(seconds: roundDurationSeconds),
             ),
             isLocked: false,

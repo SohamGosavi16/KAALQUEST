@@ -333,11 +333,10 @@ Full technical details are documented in [docs/TROUBLESHOOTING.md](docs/TROUBLES
 
 ## Testing & Validation
 
-- **Server (`aneshannnn_server`)**: `dart analyze` (`No issues found!`) and `dart test` → **49/49 passed** (authentication, Argon2id, Gmail SMTP templates, global UNESCO seeding, deduplication, Indian/Maharashtra/global quizzes, 2-player multiplayer expeditions, GeoGuessr Haversine & coordinate-hiding).
-- **Client (`aneshannnn_client`)**: `dart analyze` → `No issues found!`.
-- **Flutter (`aneshannnn_flutter`)**: `flutter analyze` (`No issues found!`) and `flutter test` → **27/27 passed** (map markers, style switcher, overflow checks, GeoGuessr attribution, iOS-inspired navigation transitions).
-- **Android Build**: `flutter build apk --debug` and `flutter build apk --release` both compiled cleanly.
-- **Physical Device**: Redmi Note 14 5G (`CYZXDUSCUKLV9H79`) verified APK install and clean launch (`0` `Mbgl:E` style errors); full interactive multi-account and two-phone walk-through remains manual.
+- **Server (`aneshannnn_server`)**: `dart analyze` (`No issues found!`) and `dart test` → **58/58 passed** (authentication, Argon2id, Gmail SMTP templates, global UNESCO seeding, deduplication, Indian/Maharashtra/global quizzes, 2-player multiplayer expeditions, GeoGuessr Haversine & coordinate-hiding, Mapillary expiry/HTTPS validation, and `ImageProxyRoute` SSRF/CORS security).
+- **Flutter (`aneshannnn_flutter`)**: `flutter analyze` (`No issues found!`) and `flutter test` → **27/27 passed** (map markers, style switcher, overflow checks, GeoGuessr attribution, Retry fallback, iOS-inspired navigation transitions).
+- **Web Build**: `flutter build web --release` compiled cleanly (Wasm dry run succeeded).
+- **Android Build**: `flutter build apk --debug` and `flutter build apk --release` compiled cleanly; `main/AndroidManifest.xml` explicitly declares `INTERNET`.
 
 ---
 
@@ -349,28 +348,24 @@ All credentials (`database`, `redis`, `serviceSecret`, `emailSecretHashPepper`, 
 
 ## Cloud Deployment
 
-- **Local Backend**: Operational (`Serverpod 4.2.0` + Docker PostgreSQL/Redis)
-- **GitHub Repository**: Local Git initialized (`main` branch, awaiting initial commit/push approval)
-- **Serverpod Cloud CLI**: Installed (`4.2.0`)
-- **Cloud Auth, Project Launch, Secrets & Deploy**: Pending interactive `serverpod cloud auth login` → `serverpod cloud launch` → `serverpod cloud password set` → `serverpod cloud deploy`. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+- **Web App**: `https://kaalquest.serverpod.space` (serves Flutter Web SPA and same-origin `/image-proxy`)
+- **API Server**: `https://kaalquest.api.serverpod.space`
+- **GitHub Repository**: `https://github.com/SohamGosavi16/KAALQUEST` (`main` branch)
+- **Serverpod Cloud**: Deployed with managed PostgreSQL and secrets (`mapillaryAccessToken`, email, and auth keys configured via `scloud password`). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ---
 
 ## Screenshots
 
-> Add real device captures here after your final physical-device walk-through:
-> - `[Explore Map — Default & Satellite]` (`docs/screenshots/explore_map.png` — placeholder)
-> - `[Heritage Detail & Wikimedia Gallery]` (`docs/screenshots/heritage_detail.png` — placeholder)
-> - `[Challenges & Explanations]` (`docs/screenshots/challenges.png` — placeholder)
-> - `[Global GeoGuessr]` (`docs/screenshots/geoguessr.png` — placeholder)
-> - `[Multiplayer Expedition Room]` (`docs/screenshots/multiplayer_expedition.png` — placeholder)
-> - `[Explorer Profile & Leaderboards]` (`docs/screenshots/profile.png` — placeholder)
+> No screenshot images are committed in this repository yet. Live web preview is available at `https://kaalquest.serverpod.space`.
 
 ---
 
 ## Documentation
 
 - [System Architecture](docs/ARCHITECTURE.md)
+- [Engineering Decisions (ADR Summary)](docs/ENGINEERING_DECISIONS.md)
+- [AI Usage & Dependency Disclosure](docs/AI_USAGE_DISCLOSURE.md)
 - [Database Schema & Seeders](docs/DATABASE.md)
 - [Backend API Reference](docs/API.md)
 - [Local Development Guide](docs/DEVELOPMENT.md)

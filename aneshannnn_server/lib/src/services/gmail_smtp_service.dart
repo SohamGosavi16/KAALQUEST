@@ -17,14 +17,14 @@ class GmailSmtpException implements Exception {
       : 'GmailSmtpException ($statusCode): $message';
 }
 
-/// Purpose of the outgoing ANVESHAN verification email.
+/// Purpose of the outgoing KAALQUEST verification email.
 enum VerificationEmailKind {
   registration,
   passwordReset,
   otpLogin,
 }
 
-/// Sends ANVESHAN verification emails over Gmail SMTP (smtp.gmail.com:587, STARTTLS).
+/// Sends KAALQUEST verification emails over Gmail SMTP (smtp.gmail.com:587, STARTTLS).
 class GmailSmtpService {
   static const String smtpHost = 'smtp.gmail.com';
   static const int smtpPort = 587;
@@ -222,7 +222,7 @@ If you did not request this email, you can safely ignore it.
     var client = _SmtpConnection(rawSocket);
     try {
       await client.expectCode(220);
-      await client.sendCommand('EHLO anveshan.local', 250);
+      await client.sendCommand('EHLO kaalquest.local', 250);
       await client.sendCommand('STARTTLS', 220);
 
       final secureSocket = await SecureSocket.secure(
@@ -231,7 +231,7 @@ If you did not request this email, you can safely ignore it.
       );
       client = _SmtpConnection(secureSocket);
 
-      await client.sendCommand('EHLO anveshan.local', 250);
+      await client.sendCommand('EHLO kaalquest.local', 250);
       await client.sendCommand('AUTH LOGIN', 334);
       await client.sendCommand(base64Encode(utf8.encode(username)), 334);
       await client.sendCommand(base64Encode(utf8.encode(appPassword)), 235);
